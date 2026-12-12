@@ -506,6 +506,45 @@ globalThis.OspreyPolicyService = (() => {
         return document;
     };
 
+    // The same envelope checked under the same key and config URL always gives the same answer, so the
+    // last two checks are kept: a worker start reads the stored envelope more than once, and a refresh
+    // checks the fetched one, the stored one it replaces, and the fetched one again once it is stored.
+    const verifiedEnvelopes = [];
+    const verifiedEnvelopeLimit = 2;
+
+    const verifyRemoteDocumentOnce = (envelope, managed) => {
+        if (!isPlainObject(envelope) || typeof envelope.payload !== 'string' || typeof envelope.signature !== 'string') {
+            return verifyRemoteDocument(envelope, managed);
+        }
+
+        const publicKey = managed.ManagedConfigPublicKey;
+        const configUrl = resolveConfigUrl(managed);
+        const known = verifiedEnvelopes.find(entry => entry.payload === envelope.payload &&
+            entry.signature === envelope.signature && entry.publicKey === publicKey && entry.configUrl === configUrl);
+
+        if (known) {
+            return known.result;
+        }
+
+        const entry = {payload: envelope.payload, signature: envelope.signature, publicKey, configUrl};
+        // A failed check is not kept, so a later read tries again.
+        entry.result = verifyRemoteDocument(envelope, managed).catch(error => {
+            const index = verifiedEnvelopes.indexOf(entry);
+
+            if (index !== -1) {
+                verifiedEnvelopes.splice(index, 1);
+            }
+            throw error;
+        });
+
+        verifiedEnvelopes.push(entry);
+
+        if (verifiedEnvelopes.length > verifiedEnvelopeLimit) {
+            verifiedEnvelopes.shift();
+        }
+        return entry.result;
+    };
+
     const readStoredRemoteConfig = async managed => {
         const stored = await browserAPI.storageGet('local', remoteConfigStorageKey);
         const envelope = stored?.[remoteConfigStorageKey];
@@ -515,7 +554,7 @@ globalThis.OspreyPolicyService = (() => {
         }
 
         try {
-            return sanitizeRemoteDocument(await verifyRemoteDocument(envelope, managed));
+            return sanitizeRemoteDocument(await verifyRemoteDocumentOnce(envelope, managed));
         } catch (error) {
             console.warn('OspreyPolicyService rejected unverified stored remote config', error);
             return emptyRemoteConfig();
@@ -813,7 +852,7 @@ globalThis.OspreyPolicyService = (() => {
 
         try {
             envelope = await fetchConfigDocument(url);
-            document = await verifyRemoteDocument(envelope, managed);
+            document = await verifyRemoteDocumentOnce(envelope, managed);
         } catch (error) {
             console.warn('OspreyPolicyService remote config fetch or verification failed; keeping last-known-good', error);
             return {ok: false, reason: 'fetch-failed'};
@@ -832,7 +871,7 @@ globalThis.OspreyPolicyService = (() => {
             const stored = await browserAPI.storageGet('local', remoteConfigStorageKey);
 
             if (stored?.[remoteConfigStorageKey]) {
-                storedSequence = (await verifyRemoteDocument(stored[remoteConfigStorageKey], managed)).sequence;
+                storedSequence = (await verifyRemoteDocumentOnce(stored[remoteConfigStorageKey], managed)).sequence;
             }
         } catch {
             storedSequence = -1;

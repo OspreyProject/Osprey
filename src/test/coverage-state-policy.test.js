@@ -1425,6 +1425,71 @@ test('policy: remote config without a usable signature or key is rejected', asyn
     }
 });
 
+test('policy: a signed remote config is verified once however often it is read, and again under another key', async () => {
+    const keys = await generateKeys();
+    let verifies = 0;
+    const subtle = {
+        importKey: (...args) => webcrypto.subtle.importKey(...args),
+        verify: (...args) => {
+            verifies++;
+            return webcrypto.subtle.verify(...args);
+        },
+    };
+    const first = await sign(keys, {audience: configUrl, sequence: 1, policies: {LockUserAllowlist: true}});
+    const fixture = createPolicy({
+        managed: await signedManaged(keys),
+        local: {osprey_remote_config: first},
+        globals: {crypto: {subtle}},
+    });
+    let served = first;
+    fixture.context.fetch = async () => jsonResponse(JSON.stringify(served));
+    const storedChanged = async () => {
+        fixture.fire({osprey_remote_config: {newValue: fixture.local.osprey_remote_config}}, 'local');
+        await fixture.policy.ensureCustomProviders();
+    };
+
+    // A worker start reads the stored config for the provider state and for remote config setup.
+    await Promise.all([fixture.policy.ensureCustomProviders(), fixture.policy.initRemoteConfig()]);
+    assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, true);
+    assert.equal(verifies, 1, 'the stored config is verified once at worker start');
+
+    // The hourly refresh fetches the same document: nothing new to verify, before or after it is stored.
+    assert.equal((await fixture.policy.refreshRemoteConfig()).ok, true);
+    await storedChanged();
+    assert.equal(verifies, 1, 'an unchanged document is not verified again');
+
+    // A new document is verified once; the stored one it replaces is already known.
+    served = await sign(keys, {audience: configUrl, sequence: 2, policies: {LockUserAllowlist: false}});
+    assert.equal((await fixture.policy.refreshRemoteConfig()).ok, true);
+    await storedChanged();
+    assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, false);
+    assert.equal(verifies, 2);
+
+    // Under another public key, the stored document is verified again, and fails.
+    fixture.managed.ManagedConfigPublicKey = JSON.stringify(await webcrypto.subtle.exportKey('jwk', (await generateKeys()).publicKey));
+    fixture.fire({}, 'managed');
+    await fixture.policy.initRemoteConfig();
+    assert.equal(verifies > 2, true);
+    assert.ok(fixture.logs.warn.some(line => line.includes('rejected unverified stored remote config')));
+});
+
+test('policy: a refresh whose config URL changes while it fetches stores nothing', async () => {
+    const {keys, fixture} = await remoteFixture();
+    const envelope = await sign(keys, {audience: configUrl, sequence: 1, policies: {LockUserAllowlist: true}});
+    let release;
+    fixture.context.fetch = () => new Promise(resolve => {
+        release = () => resolve(jsonResponse(JSON.stringify(envelope)));
+    });
+
+    const refresh = fixture.policy.refreshRemoteConfig();
+    await new Promise(resolve => setImmediate(resolve));
+    fixture.managed.ManagedConfigUrl = 'https://other.example/policy';
+    release();
+
+    assert.deepEqual(copy(await refresh), {ok: false, reason: 'policy-changed'});
+    assert.equal(fixture.local.osprey_remote_config, undefined);
+});
+
 test('policy: a missing or malformed config URL clears stored remote config', async () => {
     const keys = await generateKeys();
     const cases = [

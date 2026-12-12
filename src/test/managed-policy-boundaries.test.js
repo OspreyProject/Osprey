@@ -165,6 +165,11 @@ test('signed remote config is reverified on load and removed on offboarding', as
     assert.equal((await fixture.policy.getProxyOrigin()), 'https://proxy.example');
     assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, true);
 
+    // The server is unreachable from here on, so the refresh a policy change starts cannot replace the
+    // tampered stored document with the valid one before it is read.
+    fixture.context.fetch = async () => {
+        throw new Error('offline');
+    };
     fixture.local.osprey_remote_config = {...envelope, payload: JSON.stringify({audience: 'https://config.example/policy', sequence: 1, policies: {LockUserAllowlist: false}})};
     fixture.changeManaged({...managed});
     assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, false);
