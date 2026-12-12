@@ -512,9 +512,9 @@ test('cache: legacy migration handles odd metadata, missing shards, and failed w
     assert.deepEqual(nullShards.records.get(metaKey), v3(['a']));
     assert.equal(nullShards.records.has(shardKey('a')), false);
 
-    // A failed shard read does not stop the service from loading (see the report for what it removes).
+    // A failed shard read does not stop the service from loading, and keeps the legacy copy for the next attempt.
     const failedShards = createCache({
-        local: {[metaKey]: v3(['a'])},
+        local: {[metaKey]: v3(['a'], ['*.x.example']), [shardKey('a')]: {allowed: {}, blocked: {}}},
         storage: {
             get: keys => {
                 if (Array.isArray(keys)) {
@@ -526,6 +526,12 @@ test('cache: legacy migration handles odd metadata, missing shards, and failed w
     });
     await settle();
     assert.equal(failedShards.logs.error.length, 0);
+    assert.equal(failedShards.localStore.has(metaKey), true);
+    assert.equal(failedShards.localStore.has(shardKey('a')), true);
+    assert.equal(failedShards.storageCalls.some(call => call[0] === 'remove'), false);
+    assert.equal(failedShards.records.has(metaKey), false);
+    assert.ok(failedShards.logs.warn.some(args =>
+        args[0] === 'OspreyCacheService failed to read legacy cache shards; keeping them for the next attempt'));
     assert.deepEqual(plain(await failedShards.cache.listExclusions()), {globalAllowPatterns: [], providers: {}});
 
     const failedWrite = createCache({

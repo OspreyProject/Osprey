@@ -464,8 +464,10 @@ globalThis.OspreyCacheService = (() => {
         if (legacyShardKeys.length > 0) {
             try {
                 shardStored = await browserAPI.storageGet('local', legacyShardKeys) || {};
-            } catch {
-                shardStored = {};
+            } catch (error) {
+                // Migrating without the shards would then delete them, so leave everything for the next attempt.
+                console.warn('OspreyCacheService failed to read legacy cache shards; keeping them for the next attempt', error);
+                return;
             }
         }
 
