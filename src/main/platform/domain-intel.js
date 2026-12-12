@@ -190,10 +190,26 @@ globalThis.OspreyDomainIntel = (() => {
         }).join('.');
     };
 
+    // An IP literal has no name to imitate or generate. URL parsing writes IPv4 as dotted decimal.
+    const isIpLiteral = hostname => {
+        const host = String(hostname || '').replace(/\.$/, '');
+        return host.startsWith('[') || /^\d{1,3}(\.\d{1,3}){3}$/.test(host);
+    };
+
+    // Vowel letters of the scripts that write vowels; accents are stripped before matching.
+    const regexVowel = /[aeiouаеиоуыэюяіїєαεηιουω]/g;
+    const regexMark = /\p{M}/gu;
+    const regexLetter = /\p{L}/gu;
+    const regexVoweledScript = /[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}]/u;
+
     /**
      * Shannon-entropy and shape heuristic for DGA-looking hostnames; a score from 0 to 1.
      */
     const dgaScore = hostname => {
+        if (isIpLiteral(hostname)) {
+            return 0;
+        }
+
         const label = registrable(hostname).split('.')[0] || '';
 
         if (label.length < 8) {
@@ -214,13 +230,16 @@ globalThis.OspreyDomainIntel = (() => {
         }
 
         const digits = (label.match(/[0-9]/g) || []).length / label.length;
-        const vowels = (label.match(/[aeiou]/g) || []).length / label.length;
+        const bare = label.normalize('NFD').replace(regexMark, '');
+        const vowels = (bare.match(regexVowel) || []).length / [...bare].length;
+        // Scripts without separate vowel letters (CJK, Arabic, Hebrew) say nothing through this signal.
+        const voweledScript = (bare.match(regexLetter) || []).every(ch => regexVoweledScript.test(ch));
         const consonantRun = (new RegExp(/[bcdfghjklmnpqrstvwxz]{5,}/).exec(label) || [''])[0].length;
 
         let score = 0;
         score += entropy > 3.4 ? 0.4 : entropy > 3.0 ? 0.2 : 0;
         score += digits > 0.3 ? 0.2 : 0;
-        score += vowels < 0.15 ? 0.2 : 0;
+        score += voweledScript && vowels < 0.15 ? 0.2 : 0;
         score += consonantRun >= 5 ? 0.2 : 0;
         return Math.min(1, score);
     };
@@ -231,6 +250,10 @@ globalThis.OspreyDomainIntel = (() => {
      * under block mode), 'mixed_script', or 'dga'.
      */
     const analyze = (hostname, protectedDomains) => {
+        if (isIpLiteral(hostname)) {
+            return null;
+        }
+
         const decoded = decodeHost(hostname);
         const host = registrable(decoded);
         const hostSkeleton = skeleton(host);

@@ -976,6 +976,29 @@ test('domain-intel analyze reports DGA-shaped hostnames as a signal', () => {
     assert.ok(Math.abs(Number(signal.detail) - 0.8) < 1e-9);
 });
 
+test('domain-intel analyze skips IP literals and counts vowels in every script', () => {
+    const intel = loadDomainIntel();
+
+    // An IP literal has no name to imitate: a long IPv6 address is not a DGA label, and an
+    // IPv4 address is not a near miss of a short protected name.
+    assert.equal(intel.analyze('[2001:db8::1]', ['paypal.com']), null);
+    assert.equal(intel.analyze('[2001:db8:85a3::8a2e:370:7334]', []), null);
+    assert.equal(intel.analyze('10.0.0.1', ['x.com']), null);
+    assert.equal(intel.dgaScore('[2001:db8::1]'), 0);
+
+    // Navigation hostnames arrive in punycode. Cyrillic and Greek words have vowels, just not
+    // ASCII ones, and Japanese is not written with separate vowel letters at all.
+    for (const host of ['министерствоздравоохранения.рф', 'электроснабжение.рф', 'φιλοξενίαιστοσελίδων.gr',
+        'ηλεκτρονικήδιακυβέρνηση.gr', '東京都立産業技術研究センター.jp']) {
+        assert.equal(intel.analyze(domainToASCII(host), []), null, host);
+    }
+
+    // A label with no letters keeps the no-vowel signal it always had.
+    assert.ok(Math.abs(intel.dgaScore('1234567890.com') - 0.6) < 1e-9);
+    assert.equal(intel.analyze('xkqjzvbt7r2m.com', []).kind, 'dga');
+    assert.equal(intel.analyze(domainToASCII('бвгджзклмнпрст.рф'), []).kind, 'dga');
+});
+
 // ---------------------------------------------------------------------------
 // platform/response-rule-engine.js
 // ---------------------------------------------------------------------------
