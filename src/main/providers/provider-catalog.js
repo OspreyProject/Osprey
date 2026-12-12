@@ -22,7 +22,8 @@ globalThis.OspreyProviderCatalog = (() => {
     const protectionResult = globalThis.OspreyProtectionResult;
     const proxyBuiltins = globalThis.OspreyProxyBuiltins || [];
 
-    const apiKeyPattern = /\{api_?key}/;
+    // The same placeholders request-builder substitutes.
+    const apiKeyPattern = /\{(?:apiKey|api_key)}/;
 
     const builtinsLen = proxyBuiltins.length;
     const allDefinitions = Array.from({length: builtinsLen});

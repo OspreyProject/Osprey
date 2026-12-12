@@ -270,9 +270,13 @@ test('requiresApiKey detects key placeholders only on direct providers', () => {
         [{kind: 'direct_static', tags: ['api_key_required']}, true],
         [{kind: 'direct_static', tags: 'api_key_required'}, false],
         [direct(undefined), false],
-        // {apiKey} is left out here: see the report (provider-catalog.js apiKeyPattern is case-sensitive).
+        // Exactly the placeholders request-builder substitutes: {apiKey} and {api_key}.
+        [direct({urlTemplate: 'https://x.example/?key={apiKey}'}), true],
         [direct({urlTemplate: 'https://x.example/?key={api_key}'}), true],
+        [direct({urlTemplate: 'https://x.example/?key={apikey}'}), false],
         [direct({urlTemplate: 'https://x.example/?key={APIKEY}'}), false],
+        [direct({bodyTemplate: '{"k":"{apiKey}"}'}), true],
+        [direct({headers: [{value: 'Bearer {apiKey}'}]}), true],
         [direct({urlTemplate: 42, bodyTemplate: '{"k":"{api_key}"}'}), true],
         [direct({urlTemplate: '', bodyTemplate: 7}), false],
         [direct({headers: [null, {value: 5}, {value: 'plain'}, {value: 'Bearer {api_key}'}]}), true],
