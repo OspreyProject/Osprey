@@ -785,6 +785,12 @@ globalThis.OspreyPolicyService = (() => {
         const url = resolveConfigUrl(managed);
 
         if (!url || !managed.ManagedConfigPublicKey) {
+            // A fallback after a failed managed read does not show the admin removed the config URL,
+            // so the stored signed config and its rollback sequence stay until a read succeeds.
+            if (managedFallbacks.has(managed)) {
+                return {ok: false, reason: 'managed-unavailable'};
+            }
+
             await browserAPI.storageRemove('local', remoteConfigStorageKey);
             invalidateRemote();
             await seedCustomProviders();

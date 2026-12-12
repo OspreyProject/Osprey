@@ -1418,6 +1418,39 @@ test('policy: a missing or malformed config URL clears stored remote config', as
     }
 });
 
+test('policy: a managed-storage read failure keeps the stored remote config', async () => {
+    const stored = {payload: '{}', signature: 'kept'};
+    let failing = true;
+    const keys = await generateKeys();
+    const managed = await signedManaged(keys);
+    const fixture = createPolicy({
+        local: {osprey_remote_config: stored},
+        browser: {
+            storageGet: async (area, key) => {
+                if (area === 'managed') {
+                    if (failing) {
+                        throw new Error('managed storage busy');
+                    }
+                    return {...managed};
+                }
+                return {[key]: fixture.local[key]};
+            },
+        },
+    });
+
+    // A fresh worker has no earlier read to fall back on, so the fallback policy is empty.
+    const result = copy(await fixture.policy.refreshRemoteConfig());
+    assert.deepEqual(fixture.local.osprey_remote_config, stored);
+    assert.deepEqual(fixture.customSets, []);
+    assert.deepEqual(result, {ok: false, reason: 'managed-unavailable'});
+
+    // Once the read succeeds, a policy without a config URL still clears it.
+    failing = false;
+    delete managed.ManagedConfigUrl;
+    assert.deepEqual(copy(await fixture.policy.refreshRemoteConfig()), {ok: false, reason: 'no-url'});
+    assert.equal(fixture.local.osprey_remote_config, undefined);
+});
+
 test('policy: config fetch failures keep the last-known-good config', async () => {
     const big = 512 * 1024 + 1;
     const cases = [
