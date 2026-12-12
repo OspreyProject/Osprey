@@ -28,6 +28,31 @@ const T0 = 1_700_000_000_000;
 const DAY = 24 * 60 * 60 * 1000;
 const metaKey = 'osprey_cache';
 const shardKey = id => `osprey_cache::p::${id}`;
+const bucketKeyPattern = /^osprey_cache::b\d+::(.*)$/;
+
+// Bucket records holding the provider's entries, in either layout's records.
+const providerBuckets = (records, id) => Array.from(records)
+    .filter(([key]) => key.match(bucketKeyPattern)?.[1] === id)
+    .map(([, value]) => value);
+
+// The provider's stored entries in the old one-record layout or merged from its buckets; undefined
+// when nothing is stored for it and the index does not name it.
+const storedProvider = (records, id) => {
+    if (records.has(shardKey(id))) {
+        return records.get(shardKey(id));
+    }
+
+    const buckets = providerBuckets(records, id);
+
+    if (buckets.length === 0 && !records.get(metaKey)?.providerIds?.includes(id)) {
+        return undefined;
+    }
+    return {
+        allowed: Object.assign({}, ...buckets.map(bucket => bucket.allowed)),
+        blocked: Object.assign({}, ...buckets.map(bucket => bucket.blocked)),
+    };
+};
+const hasStoredProvider = (records, id) => storedProvider(records, id) !== undefined;
 const logKey = 'osprey_event_log';
 
 // Timers the test fires by hand, so backoff delays can be read and long waits skipped.
@@ -83,7 +108,7 @@ const drive = async (promise, timers) => {
 const createFakeIdb = ({records = new Map(), upgrade = false, hasStore = true} = {}) => {
     const ctl = {
         records, upgrade, hasStore,
-        opens: [], openFailures: [], txFailures: [], createdStores: [], dbs: [], modes: [],
+        opens: [], openFailures: [], txFailures: [], createdStores: [], dbs: [], modes: [], puts: [],
         lastOpenError: null,
     };
 
@@ -113,6 +138,7 @@ const createFakeIdb = ({records = new Map(), upgrade = false, hasStore = true} =
                         put: (value, key) => {
                             if (!failure) {
                                 records.set(key, plain(value));
+                                ctl.puts.push([key, plain(value)]);
                             }
                         },
                         delete: key => {
@@ -270,6 +296,83 @@ const createCache = ({
 };
 
 const v3 = (providerIds = [], globalAllowPatterns = []) => ({version: 3, providerIds, globalAllowPatterns});
+// Loads the cache and lets the one-time rewrite of old-layout records into buckets finish.
+const settleMigration = async h => {
+    await settle();
+    h.timers.fire();
+    await settle();
+};
+
+// The index record a flush writes, which names the bucket layout.
+const stored3 = (providerIds = [], globalAllowPatterns = []) => ({...v3(providerIds, globalAllowPatterns), layout: 2});
+
+// Cache entries in the records a flush put, skipping the index record.
+const writtenEntries = puts => puts.reduce((sum, [key, value]) => key === metaKey ? sum :
+    sum + Object.keys(value?.allowed ?? {}).length + Object.keys(value?.blocked ?? {}).length, 0);
+
+test('cache: a removed entry rewrites only its bucket, and a bucket left empty is deleted', async () => {
+    const h = createCache();
+    await settle();
+    const keys = Array.from({length: 40}, (_, i) => `k${i}`);
+
+    for (const key of keys) {
+        await h.cache.markBlocked('a', key, 'malicious', 60);
+    }
+
+    h.timers.fire();
+    await settle();
+    const bucketsBefore = providerBuckets(h.records, 'a').length;
+    assert.ok(bucketsBefore > 1);
+
+    h.ctl.puts.length = 0;
+    await h.cache.clearBlockedForProviderLookup('a', 'k0');
+    h.timers.fire();
+    await settle();
+    assert.ok(h.ctl.puts.length <= 1, 'at most the one bucket holding k0 is rewritten');
+    assert.deepEqual(Object.keys(storedProvider(h.records, 'a').blocked).sort(), keys.slice(1).sort());
+
+    // Removing every entry leaves the provider indexed with no bucket records.
+    for (const key of keys.slice(1)) {
+        await h.cache.clearBlockedForProviderLookup('a', key);
+    }
+
+    h.timers.fire();
+    await settle();
+    assert.deepEqual(providerBuckets(h.records, 'a'), []);
+    assert.deepEqual(h.records.get(metaKey), stored3(['a']));
+});
+
+test('cache: new verdicts rewrite only a small part of each provider\'s stored entries', async t => {
+    const providerIds = Array.from({length: 19}, (_, i) => `p${i}`);
+    const allowed = Object.fromEntries(Array.from({length: 500}, (_, i) => [`https://site${i}.example/`, {exp: T0 + DAY}]));
+    const records = new Map([[metaKey, v3(providerIds)], ...providerIds.map(id => [shardKey(id), {allowed, blocked: {}}])]);
+    const h = createCache({records});
+    await settle();
+    // Let any start-up write (a cleanup or a format migration) finish first.
+    h.timers.fire();
+    await settle();
+    h.ctl.puts.length = 0;
+
+    // One navigation to an uncached URL: every provider stores one verdict.
+    await h.cache.storeOutcomes(providerIds.map(providerId =>
+        ({providerId, lookupKey: 'https://new.example/', outcome: 'malicious'})), 60);
+    h.timers.fire();
+    await settle();
+    const written = writtenEntries(h.ctl.puts);
+    const bytes = h.ctl.puts.reduce((sum, [, value]) => sum + JSON.stringify(value).length, 0);
+    t.diagnostic(`19 providers x 500 entries, one new verdict each: ${written} entries, ${bytes} bytes written`);
+    assert.ok(written >= providerIds.length && written <= providerIds.length * 80, `wrote ${written} entries`);
+
+    // Nothing was lost: a fresh start reads every old entry and the new verdicts.
+    const reloaded = createCache({records: h.records});
+    await settle();
+
+    for (const id of providerIds) {
+        assert.equal((await reloaded.cache.getBlockedEntry(id, 'https://new.example/'))?.result, 'malicious', id);
+        assert.ok(await reloaded.cache.getAllowedEntry(id, 'https://site0.example/'), id);
+        assert.ok(await reloaded.cache.getAllowedEntry(id, 'https://site499.example/'), id);
+    }
+});
 
 test('cache: the store is created only when missing, and a closed or replaced connection is reopened', async () => {
     const h = createCache({idb: {upgrade: true, hasStore: false}});
@@ -282,7 +385,7 @@ test('cache: the store is created only when missing, and a closed or replaced co
     h.timers.fire();
     await settle();
     assert.equal(h.ctl.opens.length, 2);
-    assert.equal(h.records.get(shardKey('a')).blocked.k1.result, 'malicious');
+    assert.equal(storedProvider(h.records, 'a').blocked.k1.result, 'malicious');
 
     h.ctl.dbs[1].onversionchange();
     assert.equal(h.ctl.dbs[1].closed, true);
@@ -290,7 +393,7 @@ test('cache: the store is created only when missing, and a closed or replaced co
     h.timers.fire();
     await settle();
     assert.equal(h.ctl.opens.length, 3);
-    assert.equal(h.records.get(shardKey('a')).blocked.k2.result, 'phishing');
+    assert.equal(storedProvider(h.records, 'a').blocked.k2.result, 'phishing');
 
     const existing = createCache({idb: {upgrade: true, hasStore: true}});
     await settle();
@@ -362,8 +465,8 @@ test('cache: a failed write keeps every change dirty and retries with capped exp
 
     h.timers.fire();
     await settle();
-    assert.deepEqual(h.records.get(metaKey), v3(['a']));
-    assert.equal(h.records.get(shardKey('a')).blocked.k.result, 'malicious');
+    assert.deepEqual(h.records.get(metaKey), stored3(['a']));
+    assert.equal(storedProvider(h.records, 'a').blocked.k.result, 'malicious');
     assert.deepEqual(h.timers.delays(), []);
 
     // A successful write resets the backoff.
@@ -381,9 +484,9 @@ test('cache: clearAll waits for a running flush, then cancels the pending timer 
 
     assert.deepEqual(plain(await h.cache.clearAll()), {ok: true});
     assert.deepEqual(h.timers.delays(), []);
-    assert.deepEqual(h.records.get(metaKey), v3([]));
-    assert.equal(h.records.has(shardKey('a')), false);
-    assert.equal(h.records.has(shardKey('b')), false);
+    assert.deepEqual(h.records.get(metaKey), stored3([]));
+    assert.equal(hasStoredProvider(h.records, 'a'), false);
+    assert.equal(hasStoredProvider(h.records, 'b'), false);
     assert.equal(await h.cache.getBlockedEntry('a', 'k'), null);
 });
 
@@ -400,12 +503,12 @@ test('cache: clearAll refuses under a locked allowlist, skips an empty cache, an
     h.policyState.restrictions.lockUserAllowlist = false;
     h.ctl.txFailures.push({mode: 'readwrite', kind: 'abort', error: new Error('disk full')});
     assert.deepEqual(plain(await h.cache.clearAll()), {ok: false, reason: 'storage'});
-    assert.equal(h.records.get(shardKey('a')).allowed.u.userAllowed, true);
+    assert.equal(storedProvider(h.records, 'a').allowed.u.userAllowed, true);
     assert.equal(h.timers.delays().length, 1);
     h.timers.fire();
     await settle();
-    assert.deepEqual(h.records.get(metaKey), v3([]));
-    assert.equal(h.records.has(shardKey('a')), false);
+    assert.deepEqual(h.records.get(metaKey), stored3([]));
+    assert.equal(hasStoredProvider(h.records, 'a'), false);
 
     const writes = h.ctl.modes.filter(mode => mode === 'readwrite').length;
     assert.deepEqual(plain(await h.cache.clearAll()), {ok: true});
@@ -427,7 +530,7 @@ test('cache: clearAll called while the cache is still loading clears what was lo
     const pending = h.cache.getBlockedEntry('a', 'k');
     assert.deepEqual(plain(await h.cache.clearAll()), {ok: true});
     assert.equal(await h.cache.getBlockedEntry('a', 'k'), null);
-    assert.equal(h.records.has(shardKey('a')), false);
+    assert.equal(hasStoredProvider(h.records, 'a'), false);
     // A read that started before the clear still saw the loaded state.
     assert.equal((await pending)?.result, 'malicious');
 });
@@ -442,6 +545,7 @@ test('cache: a legacy cache in storage.local moves into IndexedDB', async () => 
     });
     await settle();
     assert.deepEqual(h.records.get(metaKey), {version: 3, providerIds: ['a', '', 5, 'b'], globalAllowPatterns: ['*.legacy.example']});
+    // Copied as-is, in the old layout; the first flush rewrites it as buckets.
     assert.deepEqual(h.records.get(shardKey('a')), {allowed: {}, blocked: {k: {exp, result: 'malicious'}}});
     assert.equal(h.records.has(shardKey('b')), false);
     assert.deepEqual(h.storageCalls, [
@@ -591,12 +695,12 @@ test('cache: a whole-snapshot record from an old version is split into shards, k
 
     // The startup cleanup dropped the entry without an expiry and wrote the new layout right away.
     assert.deepEqual(h.timers.delays(), []);
-    assert.deepEqual(h.records.get(metaKey), v3(['a', 'c'], ['*.ok.example']));
-    assert.deepEqual(h.records.get(shardKey('a')), {
+    assert.deepEqual(h.records.get(metaKey), stored3(['a', 'c'], ['*.ok.example']));
+    assert.deepEqual(storedProvider(h.records, 'a'), {
         allowed: {user: {exp: future, userAllowed: true}},
         blocked: {b: {exp: future, result: 'malicious'}},
     });
-    assert.deepEqual(h.records.get(shardKey('c')), {allowed: {}, blocked: {}});
+    assert.deepEqual(storedProvider(h.records, 'c'), {allowed: {}, blocked: {}});
 });
 
 test('cache: whole-snapshot records at version 3 keep cached verdicts, and an array of providers yields none', async () => {
@@ -609,14 +713,14 @@ test('cache: whole-snapshot records at version 3 keep cached verdicts, and an ar
     assert.deepEqual(current.timers.delays(), [500]);
     current.timers.fire();
     await settle();
-    assert.deepEqual(current.records.get(metaKey), v3(['a']));
-    assert.deepEqual(current.records.get(shardKey('a')), {allowed: {cached: {exp: future}}, blocked: {}});
+    assert.deepEqual(current.records.get(metaKey), stored3(['a']));
+    assert.deepEqual(storedProvider(current.records, 'a'), {allowed: {cached: {exp: future}}, blocked: {}});
 
     const arrayProviders = createCache({records: new Map([[metaKey, {version: 3, providers: [{allowed: {}}]}]])});
     await settle();
     arrayProviders.timers.fire();
     await settle();
-    assert.deepEqual(arrayProviders.records.get(metaKey), v3([]));
+    assert.deepEqual(arrayProviders.records.get(metaKey), stored3([]));
 });
 
 test('cache: sharded records from old versions drop cached verdicts, and current ones load as stored', async () => {
@@ -633,9 +737,9 @@ test('cache: sharded records from old versions drop cached verdicts, and current
     assert.deepEqual(legacy.timers.delays(), [500]);
     legacy.timers.fire();
     await settle();
-    assert.deepEqual(legacy.records.get(metaKey), v3(['a', 'missing']));
-    assert.deepEqual(legacy.records.get(shardKey('a')), {allowed: {user: {exp: future, userAllowed: true}}, blocked: {}});
-    assert.deepEqual(legacy.records.get(shardKey('missing')), {allowed: {}, blocked: {}});
+    assert.deepEqual(legacy.records.get(metaKey), stored3(['a', 'missing']));
+    assert.deepEqual(storedProvider(legacy.records, 'a'), {allowed: {user: {exp: future, userAllowed: true}}, blocked: {}});
+    assert.deepEqual(storedProvider(legacy.records, 'missing'), {allowed: {}, blocked: {}});
 
     const current = createCache({
         records: new Map([
@@ -645,11 +749,24 @@ test('cache: sharded records from old versions drop cached verdicts, and current
     });
     await settle();
     assert.deepEqual(plain(await current.cache.getAllowedEntry('a', 'cached')), {exp: future});
-    assert.deepEqual(current.timers.delays(), []);
+
+    // The one-record-per-provider layout is rewritten once as buckets, and its record removed.
+    assert.deepEqual(current.timers.delays(), [500]);
+    current.timers.fire();
+    await settle();
+    assert.deepEqual(current.records.get(metaKey), stored3(['a']));
+    assert.equal(current.records.has(shardKey('a')), false);
+    assert.deepEqual(providerBuckets(current.records, 'a'), [{allowed: {cached: {exp: future}}, blocked: {}}]);
+
+    // The bucket layout loads as stored, with nothing to rewrite.
+    const bucketed = createCache({records: new Map(current.records)});
+    await settle();
+    assert.deepEqual(plain(await bucketed.cache.getAllowedEntry('a', 'cached')), {exp: future});
+    assert.deepEqual(bucketed.timers.delays(), []);
 
     const noIds = createCache({records: new Map([[metaKey, {version: 3, globalAllowPatterns: ['*.a.example']}]])});
     await settle();
-    assert.deepEqual(noIds.timers.delays(), []);
+    assert.deepEqual(noIds.timers.delays(), [500]);
     assert.equal(await noIds.cache.matchesGlobalPattern('https://a.example/'), true);
 
     // A corrupt metadata record is replaced by a valid empty one.
@@ -657,7 +774,7 @@ test('cache: sharded records from old versions drop cached verdicts, and current
     await settle();
     corrupt.timers.fire();
     await settle();
-    assert.deepEqual(corrupt.records.get(metaKey), v3([]));
+    assert.deepEqual(corrupt.records.get(metaKey), stored3([]));
 });
 
 test('cache: managed allow and block lists parse hosts, ports, paths, and wildcards', async () => {
@@ -915,7 +1032,7 @@ test('cache: removing exclusions and blocked verdicts touches only the named ent
             [shardKey('b'), {allowed: {}, blocked: {k: {exp: future, result: 'phishing'}}}],
         ]),
     });
-    await settle();
+    await settleMigration(h);
 
     h.policyState.restrictions.lockUserAllowlist = true;
     assert.deepEqual(plain(await h.cache.removeProviderAllowed('a', 'user')), {ok: false, reason: 'managed'});
@@ -930,7 +1047,7 @@ test('cache: removing exclusions and blocked verdicts touches only the named ent
     assert.equal(await h.cache.getAllowedEntry('a', 'user'), null);
     h.timers.fire();
     await settle();
-    assert.deepEqual(h.records.get(shardKey('a')).allowed, {});
+    assert.deepEqual(storedProvider(h.records, 'a').allowed, {});
 
     await h.cache.clearBlockedForProviderLookup('a', 'k');
     assert.equal(await h.cache.getBlockedEntry('a', 'k'), null);
@@ -940,8 +1057,8 @@ test('cache: removing exclusions and blocked verdicts touches only the named ent
     assert.equal(await h.cache.getBlockedEntry('b', 'k'), null);
     h.timers.fire();
     await settle();
-    assert.deepEqual(h.records.get(shardKey('a')).blocked, {});
-    assert.deepEqual(h.records.get(shardKey('b')).blocked, {});
+    assert.deepEqual(storedProvider(h.records, 'a').blocked, {});
+    assert.deepEqual(storedProvider(h.records, 'b').blocked, {});
 
     await h.cache.clearBlockedForLookup('none');
     assert.deepEqual(h.timers.delays(), []);
@@ -959,7 +1076,7 @@ test('cache: clearProviderCache drops cached verdicts, keeps exclusions, and rem
             [shardKey('b'), {allowed: {cached: {exp: future}}, blocked: {k: {exp: future, result: 'malicious'}}}],
         ]),
     });
-    await settle();
+    await settleMigration(h);
 
     assert.deepEqual(plain(await h.cache.clearProviderCache('zzz')), {ok: true});
     assert.deepEqual(h.timers.delays(), []);
@@ -973,9 +1090,9 @@ test('cache: clearProviderCache drops cached verdicts, keeps exclusions, and rem
     assert.deepEqual(plain(await h.cache.clearProviderCache('b')), {ok: true});
     h.timers.fire();
     await settle();
-    assert.deepEqual(h.records.get(metaKey), v3(['a']));
-    assert.equal(h.records.has(shardKey('b')), false);
-    assert.deepEqual(h.records.get(shardKey('a')), {allowed: {user: {exp: future, userAllowed: true}}, blocked: {}});
+    assert.deepEqual(h.records.get(metaKey), stored3(['a']));
+    assert.equal(hasStoredProvider(h.records, 'b'), false);
+    assert.deepEqual(storedProvider(h.records, 'a'), {allowed: {user: {exp: future, userAllowed: true}}, blocked: {}});
 });
 
 test('cache: lookups in flight are tracked per tab and expire after a minute', async () => {
@@ -1047,9 +1164,9 @@ test('cache: the periodic cleanup drops expired lookups and verdicts and persist
     h.clock.now = T0 + 60001;
 
     await h.intervals[0].fn();
-    assert.deepEqual(h.records.get(shardKey('a')), {allowed: {later: {exp: T0 + DAY}}, blocked: {}});
-    assert.deepEqual(h.records.get(shardKey('b')), {allowed: {}, blocked: {}});
-    assert.deepEqual(h.records.get(shardKey('c')).blocked, {later: {exp: T0 + DAY, result: 'malicious'}});
+    assert.deepEqual(storedProvider(h.records, 'a'), {allowed: {later: {exp: T0 + DAY}}, blocked: {}});
+    assert.deepEqual(storedProvider(h.records, 'b'), {allowed: {}, blocked: {}});
+    assert.deepEqual(storedProvider(h.records, 'c').blocked, {later: {exp: T0 + DAY, result: 'malicious'}});
 
     h.clock.now = T0;
 
@@ -1078,7 +1195,7 @@ test('cache: storeOutcomes caches verdicts, skips failures and bad entries, and 
             }],
         ]),
     });
-    await settle();
+    await settleMigration(h);
 
     for (const entries of [null, [], 'x']) {
         await h.cache.storeOutcomes(entries, 60);
@@ -1120,8 +1237,8 @@ test('cache: storeOutcomes caches verdicts, skips failures and bad entries, and 
 
     h.timers.fire();
     await settle();
-    assert.deepEqual(h.records.get(metaKey), v3(['a', 'b', 'c']));
-    assert.deepEqual(h.records.get(shardKey('b')), {allowed: {}, blocked: {new: {exp: T0 + 120000, result: 'phishing'}}});
+    assert.deepEqual(h.records.get(metaKey), stored3(['a', 'b', 'c']));
+    assert.deepEqual(storedProvider(h.records, 'b'), {allowed: {}, blocked: {new: {exp: T0 + 120000, result: 'phishing'}}});
 });
 
 test('cache: a full provider map evicts cached verdicts before user exclusions, oldest first', async () => {
@@ -1169,9 +1286,9 @@ test('cache: a provider map at the prune threshold drops expired entries before 
     await h.cache.markBlocked('small', 'new', 'malicious', 60);
     h.timers.fire();
     await settle();
-    assert.deepEqual(Object.keys(h.records.get(shardKey('a')).blocked), ['new']);
+    assert.deepEqual(Object.keys(storedProvider(h.records, 'a').blocked), ['new']);
     // Below the threshold, expired entries wait for the periodic cleanup.
-    assert.deepEqual(Object.keys(h.records.get(shardKey('small')).blocked), ['old', 'new']);
+    assert.deepEqual(Object.keys(storedProvider(h.records, 'small').blocked), ['old', 'new']);
 });
 
 // ---------------------------------------------------------------------------------------------------------

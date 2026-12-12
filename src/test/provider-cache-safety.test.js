@@ -25,6 +25,16 @@ const deferred = () => {
 };
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
+// A provider's stored entries merged from its bucket records (osprey_cache::b<n>::<id>).
+const storedEntries = (records, id) => {
+    const buckets = Array.from(records).filter(([key]) => key.match(/^osprey_cache::b\d+::(.*)$/)?.[1] === id).map(([, value]) => value);
+    return {
+        allowed: Object.assign({}, ...buckets.map(bucket => bucket.allowed)),
+        blocked: Object.assign({}, ...buckets.map(bucket => bucket.blocked)),
+        buckets: buckets.length,
+    };
+};
+
 const createEngine = ({shared = false, proxy = false, categories = null, realResults = false} = {}) => {
     const requests = [];
     const allowed = [];
@@ -296,7 +306,8 @@ test('legacy allowed verdicts are invalidated and failed shared outcomes do not 
     assert.equal(await cache.getAllowedEntry('a', 'outage'), null);
     await new Promise(resolve => setTimeout(resolve, 550));
     assert.equal(records.get('osprey_cache').version, 3);
-    assert.equal(records.get('osprey_cache::p::a').allowed.legacy, undefined);
+    assert.equal(records.has('osprey_cache::p::a'), false);
+    assert.equal(storedEntries(records, 'a').allowed.legacy, undefined);
 });
 
 const createCacheService = (records, managedListConfig = null) => {
@@ -391,8 +402,9 @@ test('a block-category change clears cached verdicts but keeps the user exclusio
     assert.equal(await cache.getAllowedEntry('b', 'cached'), null);
 
     await new Promise(resolve => setTimeout(resolve, 50));
-    assert.deepEqual(Object.keys(records.get('osprey_cache::p::a').allowed), ['user']);
-    assert.deepEqual(Object.keys(records.get('osprey_cache::p::a').blocked), []);
+    assert.deepEqual(Object.keys(storedEntries(records, 'a').allowed), ['user']);
+    assert.deepEqual(Object.keys(storedEntries(records, 'a').blocked), []);
+    assert.equal(storedEntries(records, 'b').buckets, 0);
     assert.equal(records.has('osprey_cache::p::b'), false);
 });
 

@@ -28,6 +28,24 @@ globalThis.OspreyCacheService = (() => {
     const shardPrefix = `${cacheKey}::p::`;
     const shardKey = providerId => `${shardPrefix}${providerId}`;
 
+    // A provider's entries are spread over buckets by lookup key, each stored under its own key, so a
+    // flush rewrites only the buckets whose entries changed rather than the provider's whole cache.
+    // The index record names this layout; without it, each provider is one record under shardKey.
+    const bucketLayout = 2;
+    const bucketCount = 16;
+    const bucketKey = (providerId, bucket) => `${cacheKey}::b${bucket}::${providerId}`;
+
+    // FNV-1a, so an entry stays in the same bucket across worker restarts.
+    const bucketOf = lookupKey => {
+        let hash = 0x811c9dc5;
+
+        for (let i = 0; i < lookupKey.length; i++) {
+            hash ^= lookupKey.charCodeAt(i);
+            hash = Math.imul(hash, 0x01000193);
+        }
+        return (hash >>> 0) % bucketCount;
+    };
+
     const flushDelay = 500;
     const maxFlushRetryDelay = 5 * 60 * 1000;
     let flushFailures = 0;
@@ -136,6 +154,12 @@ globalThis.OspreyCacheService = (() => {
 
     const dirtyProviders = new Set();
     let metaDirty = false;
+
+    // What storage holds for each provider, as the record objects the snapshot held when they were
+    // written. Records are replaced, never changed in place, so another object means a changed entry.
+    const persistedProviders = new Map();
+    // Records in the older one-per-provider layout, removed once their entries are stored in buckets.
+    let legacyShardKeys = [];
 
     const processing = new Map();
     const processingTabs = new Map();
@@ -316,9 +340,76 @@ globalThis.OspreyCacheService = (() => {
 
     const buildMetaRecord = () => ({
         version: cacheSnapshot.version,
+        layout: bucketLayout,
         globalAllowPatterns: cacheSnapshot.globalAllowPatterns,
         providerIds: Array.from(cacheSnapshot.providers.keys()),
     });
+
+    const entryTypes = ['allowed', 'blocked'];
+
+    const copyProvider = provider => ({allowed: new Map(provider.allowed), blocked: new Map(provider.blocked)});
+
+    // Buckets holding an entry that was added, replaced or removed since the provider was last stored.
+    const changedBuckets = (stored, current) => {
+        const buckets = new Set();
+
+        for (const type of entryTypes) {
+            const before = stored?.[type];
+
+            for (const [key, entry] of current[type]) {
+                if (before?.get(key) !== entry) {
+                    buckets.add(bucketOf(key));
+                }
+            }
+
+            for (const key of before?.keys() ?? []) {
+                if (!current[type].has(key)) {
+                    buckets.add(bucketOf(key));
+                }
+            }
+        }
+        return buckets;
+    };
+
+    // Adds the provider's changed buckets to the write, and returns what storage will hold for it.
+    const addProviderWrites = (providerId, payload, removeKeys) => {
+        const current = cacheSnapshot?.providers.get(providerId);
+
+        if (!current) {
+            for (let bucket = 0; bucket < bucketCount; bucket++) {
+                removeKeys.push(bucketKey(providerId, bucket));
+            }
+            return null;
+        }
+
+        const contents = new Map();
+
+        for (const bucket of changedBuckets(persistedProviders.get(providerId), current)) {
+            contents.set(bucket, {allowed: {}, blocked: {}, size: 0});
+        }
+
+        if (contents.size > 0) {
+            for (const type of entryTypes) {
+                for (const [key, entry] of current[type]) {
+                    const content = contents.get(bucketOf(key));
+
+                    if (content) {
+                        content[type][key] = entry;
+                        content.size++;
+                    }
+                }
+            }
+        }
+
+        for (const [bucket, {allowed, blocked, size}] of contents) {
+            if (size > 0) {
+                payload[bucketKey(providerId, bucket)] = {allowed, blocked};
+            } else {
+                removeKeys.push(bucketKey(providerId, bucket));
+            }
+        }
+        return copyProvider(current);
+    };
 
     const persistFlush = async () => {
         if (flushTimer) {
@@ -336,23 +427,19 @@ globalThis.OspreyCacheService = (() => {
 
         const payload = {};
         const removeKeys = [];
+        const stored = new Map();
 
         if (writeMeta) {
             payload[metaKey] = buildMetaRecord();
         }
 
         for (const providerId of providersToWrite) {
-            const record = cacheSnapshot?.providers.get(providerId);
-
-            if (record) {
-                payload[shardKey(providerId)] = {
-                    allowed: Object.fromEntries(record.allowed),
-                    blocked: Object.fromEntries(record.blocked),
-                };
-            } else {
-                removeKeys.push(shardKey(providerId));
-            }
+            stored.set(providerId, addProviderWrites(providerId, payload, removeKeys));
         }
+
+        // Old-layout records go only after the index naming the bucket layout has been written.
+        const legacyKeys = writeMeta ? legacyShardKeys : [];
+        removeKeys.push(...legacyKeys);
 
         let ok = true;
 
@@ -363,6 +450,18 @@ globalThis.OspreyCacheService = (() => {
 
             if (removeKeys.length > 0) {
                 await idb.removeMany(removeKeys);
+            }
+
+            for (const [providerId, provider] of stored) {
+                if (provider) {
+                    persistedProviders.set(providerId, provider);
+                } else {
+                    persistedProviders.delete(providerId);
+                }
+            }
+
+            if (legacyKeys.length > 0) {
+                legacyShardKeys = [];
             }
 
             flushFailures = 0;
@@ -508,15 +607,47 @@ globalThis.OspreyCacheService = (() => {
         const providerIds = meta && Array.isArray(meta.providerIds) ?
             meta.providerIds.filter(id => typeof id === 'string' && id.length > 0) : [];
 
-        const keys = providerIds.map(shardKey);
-        const shardStored = keys.length > 0 ? await idb.getMany(keys) : {};
+        // Only this version writes the bucket layout, so its entries already follow version 3 rules.
+        const bucketed = meta?.layout === bucketLayout;
+        const discardLegacyAllowed = !bucketed && meta?.version !== 3;
+        const providerBucketKeys = providerId => Array.from({length: bucketCount}, (_, bucket) => bucketKey(providerId, bucket));
+        const keys = bucketed ? providerIds.flatMap(providerBucketKeys) : providerIds.map(shardKey);
+        const stored = keys.length > 0 ? await idb.getMany(keys) : {};
         const providers = new Map();
 
         for (const providerId of providerIds) {
-            providers.set(providerId, normalizeProvider(shardStored?.[shardKey(providerId)], meta?.version !== 3));
+            if (!bucketed) {
+                providers.set(providerId, normalizeProvider(stored?.[shardKey(providerId)], discardLegacyAllowed));
+                continue;
+            }
+
+            const provider = {allowed: new Map(), blocked: new Map()};
+
+            for (const key of providerBucketKeys(providerId)) {
+                const part = normalizeProvider(stored?.[key]);
+
+                for (const type of entryTypes) {
+                    for (const [lookupKey, entry] of part[type]) {
+                        provider[type].set(lookupKey, entry);
+                    }
+                }
+            }
+
+            providers.set(providerId, provider);
         }
 
-        if (meta?.version !== 3 && meta) {
+        persistedProviders.clear();
+
+        if (bucketed) {
+            for (const [providerId, provider] of providers) {
+                persistedProviders.set(providerId, copyProvider(provider));
+            }
+        } else if (meta) {
+            // The old layout is rewritten as buckets on the next flush, which then removes these records.
+            legacyShardKeys = keys;
+        }
+
+        if (meta && !bucketed) {
             markMetaDirty();
 
             for (const providerId of providers.keys()) {
