@@ -335,6 +335,34 @@ test('expired verdicts are ignored and disabled user allowlists hide stored excl
     assert.ok(await managed.getAllowedEntry('a', 'cached'));
 });
 
+test('a block-category change clears cached verdicts but keeps the user exclusions', async () => {
+    const future = Date.now() + 600000;
+    const records = new Map([
+        ['osprey_cache', {version: 3, providerIds: ['a', 'b'], globalAllowPatterns: []}],
+        ['osprey_cache::p::a', {
+            allowed: {cached: {exp: future}, user: {exp: future, userAllowed: true}},
+            blocked: {bad: {exp: future, result: 'malicious'}},
+        }],
+        ['osprey_cache::p::b', {allowed: {cached: {exp: future}}, blocked: {}}],
+    ]);
+    const cache = createCacheService(records);
+
+    // policy-service syncEffectiveCategories calls this when a provider's categories change.
+    await cache.clearProviderCache('a');
+    await cache.clearProviderCache('b');
+
+    assert.equal((await cache.getAllowedEntry('a', 'user'))?.userAllowed, true);
+    assert.deepEqual(Array.from((await cache.listExclusions()).providers.a ?? [], entry => entry.lookupKey), ['user']);
+    assert.equal(await cache.getAllowedEntry('a', 'cached'), null);
+    assert.equal(await cache.getBlockedEntry('a', 'bad'), null);
+    assert.equal(await cache.getAllowedEntry('b', 'cached'), null);
+
+    await new Promise(resolve => setTimeout(resolve, 50));
+    assert.deepEqual(Object.keys(records.get('osprey_cache::p::a').allowed), ['user']);
+    assert.deepEqual(Object.keys(records.get('osprey_cache::p::a').blocked), []);
+    assert.equal(records.has('osprey_cache::p::b'), false);
+});
+
 test('capacity eviction drops cached verdicts before user exclusions', async () => {
     const cache = createCacheService(new Map());
     await cache.markAllowed('a', 'user', 600, true);

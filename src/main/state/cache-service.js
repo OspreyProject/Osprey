@@ -997,18 +997,33 @@ globalThis.OspreyCacheService = (() => {
     };
 
     /**
-     * Drops every cached entry for one provider, so a block-category change takes effect
-     * immediately instead of waiting out the TTL on verdicts cached under the old policy.
+     * Drops one provider's cached verdicts, so a block-category change takes effect immediately
+     * instead of waiting out the TTL on verdicts cached under the old policy. The user's own
+     * exclusions are not verdicts: they stay, and only the Exclusions page removes them.
      */
     const clearProviderCache = async providerId => {
         const snapshot = await getSnapshot();
+        const provider = snapshot.providers.get(providerId);
 
-        if (snapshot.providers.has(providerId)) {
+        if (!provider) {
+            return {ok: true};
+        }
+
+        for (const [key, entry] of provider.allowed) {
+            if (!entry?.userAllowed) {
+                provider.allowed.delete(key);
+            }
+        }
+
+        provider.blocked.clear();
+
+        if (provider.allowed.size === 0) {
             snapshot.providers.delete(providerId);
             markMetaDirty();
-            markProviderDirty(providerId);
-            scheduleFlush(0);
         }
+
+        markProviderDirty(providerId);
+        scheduleFlush(0);
         return {ok: true};
     };
 
