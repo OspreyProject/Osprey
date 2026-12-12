@@ -347,6 +347,7 @@ test('locked allowlist and hidden proceed reject direct background service calls
             getBlockedContext: () => ({
                 url: 'https://bad.example/', origins: ['provider'],
             }),
+            getOriginalUrl: () => '',
         },
     });
     load(context, 'platform/url-service.js');

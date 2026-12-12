@@ -78,14 +78,25 @@ globalThis.OspreyResultAggregationService = (() => {
             return null;
         }
 
-        return {
+        const serialized = {
             url: context.url,
             entries: Array.from(context.entries.entries()),
             redirected: context.redirected,
             retired: context.retired,
             total: context.total,
         };
+
+        if (context.originalUrl) {
+            serialized.originalUrl = context.originalUrl;
+        }
+        return serialized;
     };
+
+    // The URL the user navigated to, which proceeding past the warning returns to. It is kept only
+    // when it normalizes to the context's URL, so a stored value can never redirect elsewhere.
+    const matchingOriginalUrl = (originalUrl, url) =>
+        typeof originalUrl === 'string' && originalUrl.length > 0 && urlKeyFor(originalUrl) === urlKeyFor(url) ?
+            originalUrl : '';
 
     const serializeState = () => {
         pruneOrphans();
@@ -153,9 +164,11 @@ globalThis.OspreyResultAggregationService = (() => {
         }
 
         const storedTotal = Number(blocked.total);
+        const url = typeof blocked.url === 'string' ? blocked.url : '';
 
         return {
-            url: typeof blocked.url === 'string' ? blocked.url : '',
+            url,
+            originalUrl: matchingOriginalUrl(blocked.originalUrl, url),
             entries,
             redirected: blocked.redirected === true,
             retired: blocked.retired === true,
@@ -330,7 +343,7 @@ globalThis.OspreyResultAggregationService = (() => {
 
     const getFrameZeroUrl = tabId => frameZeroUrlByTab.get(tabId) || '';
 
-    const recordBlockingResult = (tabId, url, origin, result) => {
+    const recordBlockingResult = (tabId, url, origin, result, originalUrl = '') => {
         markBlockedAuthoritative(tabId);
 
         let context = blockedByTab.get(tabId);
@@ -351,6 +364,7 @@ globalThis.OspreyResultAggregationService = (() => {
 
             context = {
                 url,
+                originalUrl: matchingOriginalUrl(originalUrl, url),
                 entries: entriesMap,
                 redirected: false,
                 retired: false,
@@ -442,6 +456,8 @@ globalThis.OspreyResultAggregationService = (() => {
         const context = blockedByTab.get(tabId);
         return context === undefined ? null : cloneContext(context);
     };
+
+    const getOriginalUrl = tabId => blockedByTab.get(tabId)?.originalUrl || '';
 
     const removeOrigin = (tabId, origin) => {
         const current = blockedByTab.get(tabId);
@@ -569,6 +585,7 @@ globalThis.OspreyResultAggregationService = (() => {
         markRedirected,
         isRedirected,
         getBlockedContext,
+        getOriginalUrl,
         removeOrigin,
         clear,
         markWarningPageReady,

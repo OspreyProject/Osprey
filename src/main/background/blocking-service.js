@@ -353,6 +353,20 @@ globalThis.OspreyBlockingService = (() => {
         return failureResult;
     };
 
+    // Proceeding returns to the URL the user navigated to (www, trailing slash and fragment
+    // included) rather than the normalized one, but never with credentials, which the blocked
+    // context would otherwise keep in session storage. Callers pass a URL handleNavigation parsed.
+    const withoutCredentials = rawUrl => {
+        const url = new URL(rawUrl);
+        url.username = '';
+        url.password = '';
+        return url.href;
+    };
+
+    // The page only ever sends the normalized URL; use the tab's original URL when it is the same site.
+    const getProceedUrl = (tabId, blockedContext, normalizedUrl, blockedUrl) =>
+        blockedContext?.url === normalizedUrl ? resultAggregationService.getOriginalUrl(tabId) || blockedUrl : blockedUrl;
+
     const navigateWithSafetyFallback = async (tabId, targetUrl) => {
         try {
             await browserAPI.tabsUpdate(tabId, {url: targetUrl});
@@ -383,7 +397,8 @@ globalThis.OspreyBlockingService = (() => {
             return;
         }
 
-        resultAggregationService.recordBlockingResult(tabId, navigationUrl, protectionResult.origin, protectionResult.result);
+        resultAggregationService.recordBlockingResult(tabId, navigationUrl, protectionResult.origin, protectionResult.result,
+            withoutCredentials(originalUrl));
 
         if (runtime.effectiveState.app.notificationProtection === 'on') {
             globalThis.OspreyNotificationService?.blockForUrl?.(originalUrl).catch(error => {
@@ -566,6 +581,7 @@ globalThis.OspreyBlockingService = (() => {
 
         await resultAggregationService.ensureHydrated();
         const allowContext = resultAggregationService.getBlockedContext(tabId);
+        const proceedUrl = getProceedUrl(tabId, allowContext, normalizedUrl, blockedUrl);
 
         eventLogService?.recordOverride({
             action: 'allowWebsite',
@@ -627,7 +643,7 @@ globalThis.OspreyBlockingService = (() => {
         }
 
         rememberSuppressedNavigation(tabId, normalizedUrl);
-        const success = await navigateWithSafetyFallback(tabId, blockedUrl);
+        const success = await navigateWithSafetyFallback(tabId, proceedUrl);
 
         if (success) {
             cleanupAfterNavigation(tabId);
@@ -662,6 +678,8 @@ globalThis.OspreyBlockingService = (() => {
             };
         }
 
+        // Read before removeOrigin below can delete the context.
+        const proceedUrl = getProceedUrl(tabId, bypassContext, normalizedUrl, blockedUrl);
         const managedDecision = await cacheService.getManagedListDecision(normalizedUrl);
         const approved = managedDecision.allowed === true && managedDecision.blocked !== true;
 
@@ -741,7 +759,7 @@ globalThis.OspreyBlockingService = (() => {
 
         rememberSuppressedNavigation(tabId, normalizedUrl);
 
-        const success = await navigateWithSafetyFallback(tabId, blockedUrl);
+        const success = await navigateWithSafetyFallback(tabId, proceedUrl);
 
         if (success) {
             cleanupAfterNavigation(tabId);

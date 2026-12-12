@@ -218,6 +218,7 @@ const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSe
             ensureHydrated: async () => {
             },
             getBlockedContext: tabId => contextByTab.get(tabId),
+            getOriginalUrl: () => '',
             removeOrigin: (tabId, origin) => {
                 const current = contextByTab.get(tabId);
                 const remaining = current.origins.filter(id => id !== origin);

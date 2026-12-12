@@ -301,6 +301,40 @@ test('hydration restores valid tabs and orphans and skips malformed entries', as
     assert.deepEqual(snapshot.orphans, []);
 });
 
+test('the original navigation URL is persisted and restored only when it matches the context URL', async () => {
+    const normalizeUrl = value => String(value).replace('://www.', '://').replace(/#.*$/, '');
+    const recorder = aggregationFixture({normalizeUrl});
+    await recorder.service.ensureHydrated();
+    recorder.service.recordBlockingResult(1, 'https://a.example/', 'p', 'malicious', 'https://www.a.example/#x');
+    recorder.service.recordBlockingResult(1, 'https://a.example/', 'q', 'malicious', 'https://a.example/');
+    assert.equal(recorder.service.getOriginalUrl(1), 'https://www.a.example/#x', 'a later verdict keeps the first URL');
+    recorder.service.recordBlockingResult(2, 'https://b.example/', 'p', 'malicious');
+    assert.equal(recorder.service.getOriginalUrl(2), '');
+    assert.equal(recorder.service.getOriginalUrl(3), '');
+    await recorder.service.persist();
+    const snapshot = recorder.saved.at(-1).value[storageKey];
+    assert.equal(snapshot.tabs['1'].blocked.originalUrl, 'https://www.a.example/#x');
+
+    const {service} = aggregationFixture({
+        normalizeUrl,
+        stored: {
+            [storageKey]: {
+                tabs: {
+                    1: snapshot.tabs['1'],
+                    2: {blocked: entry('https://b.example/', [['p', 'malicious']], {originalUrl: 'https://evil.example/'})},
+                    3: {blocked: entry('https://c.example/', [['p', 'malicious']], {originalUrl: 42})},
+                    4: {blocked: entry('https://d.example/', [['p', 'malicious']])},
+                },
+            },
+        },
+    });
+    await service.ensureHydrated();
+    assert.equal(service.getOriginalUrl(1), 'https://www.a.example/#x');
+    for (const tabId of [2, 3, 4]) {
+        assert.equal(service.getOriginalUrl(tabId), '', String(tabId));
+    }
+});
+
 test('hydration tolerates missing, non-object and unreadable snapshots', async () => {
     for (const stored of [undefined, {[storageKey]: 'text'}, {[storageKey]: {tabs: 'x', orphans: 'y'}}]) {
         const {service, logs} = aggregationFixture({stored});
@@ -1099,6 +1133,34 @@ test('clearing a tab forgets its warning port', async () => {
     h.service.clearTab(1);
     await scan.onResult({isBlocking: true, origin: 'b', result: 'malicious'});
     assert.equal(port.posted.length, 1);
+});
+
+test('proceeding past a warning opens the URL the user navigated to, without its credentials', async () => {
+    const original = 'https://user:secret@www.bad.example/login/?token=abc#section';
+    const normalized = 'https://bad.example/login?token=abc';
+    const expected = 'https://www.bad.example/login/?token=abc#section';
+
+    for (const action of ['continue', 'allow']) {
+        const h = blockingHarness();
+        await h.service.handleNavigation({tabId: 1, url: original});
+        await h.scans.at(-1).onResult({isBlocking: true, origin: 'a', result: 'malicious'});
+        assert.equal(h.aggregation.getBlockedContext(1).url, normalized, 'the context keeps the normalized URL');
+
+        // The warning page sends back the normalized URL it was given.
+        const result = action === 'continue' ?
+            await h.service.continueToWebsite(1, normalized, 'a') :
+            await h.service.allowWebsite(1, normalized);
+        assert.equal(result.navigated, true, action);
+        assert.deepEqual(h.navigated.at(-1), [1, expected], action);
+        assert.equal(h.navigated.some(([, url]) => url.includes('secret')), false, `${action}: credentials are dropped`);
+    }
+
+    // Allowing a different site than the tab's blocked context goes to the URL the page sent.
+    const h = blockingHarness();
+    await h.service.handleNavigation({tabId: 1, url: original});
+    await h.scans.at(-1).onResult({isBlocking: true, origin: 'a', result: 'malicious'});
+    await h.service.allowWebsite(1, otherBlockedUrl);
+    assert.deepEqual(h.navigated.at(-1), [1, otherBlockedUrl]);
 });
 
 test('a verdict that lands after its tab closed or was cleared is dropped', async () => {
