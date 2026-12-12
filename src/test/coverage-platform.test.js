@@ -665,6 +665,40 @@ test('url-service normalizeUrl strips credentials, www, trailing slashes, defaul
     assert.equal(url.normalizeUrl('javascript:alert(1)'), null, 'cached failures stay null');
 });
 
+test('url-service does not keep very long URLs or hostnames in its caches', () => {
+    const context = vm.createContext({});
+    const {url} = loadUrlService(context);
+    let parses = 0;
+    context.URL = class extends URL {
+        constructor(...args) {
+            super(...args);
+            parses++;
+        }
+    };
+    const trims = {count: 0};
+    context.trims = trims;
+    vm.runInContext('const trim = String.prototype.trim; String.prototype.trim = function () { trims.count++; return trim.call(this); };', context);
+
+    const longUrl = `https://example.com/${'a'.repeat(9000)}`;
+    assert.equal(url.normalizeUrl(longUrl), longUrl);
+    assert.equal(url.normalizeUrl(longUrl), longUrl);
+    assert.equal(parses, 2, 'the long URL is parsed again rather than kept');
+
+    const shortUrl = 'https://example.com/short';
+    url.normalizeUrl(shortUrl);
+    url.normalizeUrl(shortUrl);
+    assert.equal(parses, 3, 'a short URL is still cached');
+
+    trims.count = 0;
+    const longHost = `${'h'.repeat(9000)}.example`;
+    assert.equal(url.canonicalizeHostname(longHost), longHost);
+    assert.equal(url.canonicalizeHostname(longHost), longHost);
+    assert.equal(trims.count, 2, 'the long hostname is canonicalized again rather than kept');
+    url.canonicalizeHostname('www.short.example');
+    url.canonicalizeHostname('www.short.example');
+    assert.equal(trims.count, 3, 'a short hostname is still cached');
+});
+
 test('url-service normalizeLookupUrl keeps only the query keys a retention rule names', () => {
     const {url} = loadUrlService();
 

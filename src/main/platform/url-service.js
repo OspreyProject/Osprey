@@ -42,6 +42,10 @@ globalThis.OspreyUrlService = (() => {
     const canonicalizeHostnameCache = new BoundedCache(4096);
     const normalizeUrlCache = new BoundedCache(4096);
 
+    // The caches bound their entry count, not their size, and a page can navigate to URLs of up to
+    // 2 MB, so longer values are worked out on each call rather than kept.
+    const maxCachedLength = 4096;
+
     const regexTrailingDots = /\.+$/;
     const regexIPvFour = /^\d+\.\d+\.\d+\.\d+$/;
     const regexIPvSix = /^\[|]$/g;
@@ -119,7 +123,9 @@ globalThis.OspreyUrlService = (() => {
             result = result.slice(4);
         }
 
-        canonicalizeHostnameCache.setToMap(hostname, result);
+        if (hostname.length <= maxCachedLength) {
+            canonicalizeHostnameCache.setToMap(hostname, result);
+        }
         return result;
     };
 
@@ -235,16 +241,16 @@ globalThis.OspreyUrlService = (() => {
         }
 
         const normalized = toComparableUrl(value);
+        let result = null;
 
-        if (!normalized) {
-            normalizeUrlCache.setToMap(cacheKey, null);
-            return null;
+        if (normalized) {
+            normalized.hash = '';
+            result = normalized.href;
         }
 
-        normalized.hash = '';
-
-        const result = normalized.href;
-        normalizeUrlCache.setToMap(cacheKey, result);
+        if (cacheKey.length <= maxCachedLength) {
+            normalizeUrlCache.setToMap(cacheKey, result);
+        }
         return result;
     };
 
