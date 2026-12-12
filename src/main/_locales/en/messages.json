@@ -239,6 +239,9 @@
   "exclusionsLockedNote": {
     "message": "Managing excluded websites is turned off by your administrator."
   },
+  "exclusionsDisabledNote": {
+    "message": "Your administrator has turned off excluded websites, so the websites below are still checked."
+  },
   "exclusionsLoadError": {
     "message": "Couldn't load your excluded websites. Try reopening this page."
   },

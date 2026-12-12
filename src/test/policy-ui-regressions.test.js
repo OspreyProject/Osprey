@@ -150,6 +150,91 @@ const quietConsole = {
     }
 };
 
+const createExclusionsFixture = ({app, responses}) => {
+    const container = new FakeElement('div');
+    const toasts = [];
+    const sent = [];
+    const dispatched = [];
+    const document = {
+        getElementById: id => id === 'exclusionsList' ? container : null,
+        createElement: tagName => new FakeElement(tagName),
+        createTextNode: text => ({textContent: text}),
+        dispatchEvent: event => dispatched.push(event.type),
+    };
+    const context = vm.createContext({
+        console: quietConsole,
+        document,
+        Node: FakeElement,
+        CustomEvent: class {
+            constructor(type) {
+                this.type = type;
+            }
+        },
+        LangUtil: createLangUtil(),
+        OspreyBrowserAPI: {
+            runtimeSendMessage: async message => {
+                sent.push(message);
+                return responses[message.messageType]?.(message) ?? {ok: true};
+            },
+        },
+        OspreyMessageBus: {
+            Messages: {
+                GET_EXCLUSIONS: 'get', ADD_GLOBAL_EXCLUSION: 'add', REMOVE_GLOBAL_EXCLUSION: 'removeGlobal',
+                REMOVE_PROVIDER_EXCLUSION: 'removeProvider', CLEAR_ALLOWED_WEBSITES: 'clear',
+            },
+        },
+        OspreyProviderCatalog: {getDefinition: () => null, resolveIconUrl: () => ''},
+        OspreyToast: {show: (message, isError = false) => toasts.push([message, isError])},
+        OspreyUrlService: {
+            parseHttpUrl: () => null,
+            canonicalizeHostname: host => String(host),
+        },
+    });
+    load(context, 'pages/settings/ui/form-helpers.js');
+    load(context, 'pages/settings/ui/exclusions-page.js');
+    return {
+        container, toasts, sent, dispatched,
+        page: context.OspreyExclusionsPage,
+        runtime: {effectiveState: {app}},
+    };
+};
+
+test('exclusions page hides adding under DisableUserAllowlist and says entries are not applied', async () => {
+    const fixture = createExclusionsFixture({
+        app: {disableUserAllowlist: true, lockUserAllowlist: false},
+        responses: {get: () => ({ok: true, data: {globalAllowPatterns: ['*.example.com'], providers: {}}})},
+    });
+
+    await fixture.page.render(fixture.runtime);
+
+    // The background refuses every add under this policy (cache-service addGlobalHost), so no add row.
+    assert.equal(fixture.container.querySelector('.excl-add'), null);
+    assert.equal(fixture.container.querySelector('.excl-locked-note')?.textContent, 'EXCLUSIONS_DISABLED_NOTE');
+    // Removing still works in the background (only LockUserAllowlist refuses it), so the controls stay.
+    assert.ok(fixture.container.querySelector('.excl-row-remove'));
+    assert.ok(fixture.container.querySelector('.excl-footer'));
+});
+
+test('exclusions page reports a policy refusal instead of an invalid address', async () => {
+    const fixture = createExclusionsFixture({
+        // The page was rendered before the policy arrived, so the add row is still offered.
+        app: {},
+        responses: {
+            get: () => ({ok: true, data: {globalAllowPatterns: [], providers: {}}}),
+            add: () => ({ok: false, reason: 'managed'}),
+            removeGlobal: () => ({ok: false, reason: 'managed'}),
+        },
+    });
+
+    await fixture.page.render(fixture.runtime);
+    fixture.container.querySelector('.excl-add-input').value = 'example.com';
+    fixture.container.querySelector('.excl-add-btn').click();
+    await settle();
+
+    assert.deepEqual(fixture.toasts[0], ['EXCLUSIONS_LOCKED_NOTE', true]);
+    assert.ok(fixture.dispatched.includes('osprey:settings-changed'));
+});
+
 test('allowWebsite refuses a URL on the managed blocklist before saving or navigating', async () => {
     const navigated = [];
     const allowed = [];

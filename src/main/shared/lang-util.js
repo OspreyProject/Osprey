@@ -132,6 +132,7 @@
         NO_TRUSTED_SITES: 'noTrustedSites',
         NO_BYPASSES: 'noBypasses',
         EXCLUSIONS_LOCKED_NOTE: 'exclusionsLockedNote',
+        EXCLUSIONS_DISABLED_NOTE: 'exclusionsDisabledNote',
         EXCLUSIONS_LOAD_ERROR: 'exclusionsLoadError',
         TOAST_EXCLUSION_REMOVED: 'toastExclusionRemoved',
         TOAST_EXCLUSION_INVALID: 'toastExclusionInvalid',

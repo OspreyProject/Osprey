@@ -43,6 +43,22 @@ globalThis.OspreyExclusionsPage = (() => {
 
     const isReadOnly = () => Boolean(currentRuntime?.effectiveState?.app?.lockUserAllowlist);
 
+    // DisableUserAllowlist refuses every add and ignores existing entries, but removing them is still allowed.
+    const isUserAllowlistDisabled = () => Boolean(currentRuntime?.effectiveState?.app?.disableUserAllowlist);
+
+    const emitSettingsChanged = () => document.dispatchEvent(new CustomEvent('osprey:settings-changed'));
+
+    // A managed refusal means a policy arrived after this page rendered: say so, and refresh the page from current policy.
+    const showFailure = response => {
+        if (response?.reason === 'managed') {
+            toast.show(LangUtil.EXCLUSIONS_LOCKED_NOTE, true);
+            emitSettingsChanged();
+            return;
+        }
+
+        toast.show(LangUtil.TOAST_FAILED_TO_SAVE, true);
+    };
+
     const patternToHost = pattern =>
         (typeof pattern === 'string' && pattern.startsWith('*.') ? pattern.slice(2) : String(pattern || ''));
 
@@ -104,7 +120,11 @@ globalThis.OspreyExclusionsPage = (() => {
             const response = await send(messages.ADD_GLOBAL_EXCLUSION, {host: value});
 
             if (!response?.ok) {
-                toast.show(LangUtil.TOAST_EXCLUSION_INVALID, true);
+                if (response?.reason === 'invalid') {
+                    toast.show(LangUtil.TOAST_EXCLUSION_INVALID, true);
+                } else {
+                    showFailure(response);
+                }
                 return;
             }
 
@@ -125,7 +145,7 @@ globalThis.OspreyExclusionsPage = (() => {
         if (response?.ok) {
             toast.show(LangUtil.TOAST_EXCLUSION_REMOVED);
         } else {
-            toast.show(LangUtil.TOAST_FAILED_TO_SAVE, true);
+            showFailure(response);
         }
 
         await render();
@@ -141,7 +161,8 @@ globalThis.OspreyExclusionsPage = (() => {
         if (results.every(result => result.status === 'fulfilled' && result.value?.ok)) {
             toast.show(LangUtil.TOAST_EXCLUSION_REMOVED);
         } else {
-            toast.show(LangUtil.TOAST_FAILED_TO_SAVE, true);
+            const refused = results.find(result => result.status === 'fulfilled' && result.value?.reason === 'managed');
+            showFailure(refused?.value);
         }
 
         await render();
@@ -153,7 +174,7 @@ globalThis.OspreyExclusionsPage = (() => {
         if (response?.ok) {
             toast.show(LangUtil.CLEAR_ALLOWED_WEBSITES_MESSAGE);
         } else {
-            toast.show(LangUtil.TOAST_FAILED_TO_SAVE, true);
+            showFailure(response);
         }
 
         await render();
@@ -311,14 +332,14 @@ globalThis.OspreyExclusionsPage = (() => {
         return row;
     };
 
-    const buildTrustedSection = (patterns, readOnly) => {
+    const buildTrustedSection = (patterns, readOnly, canAdd) => {
         const section = formHelpers.createElement('section', {
             className: 'excl-section'
         });
 
         section.appendChild(createSectionLabel(LangUtil.TRUSTED_SITES_LABEL));
 
-        if (!readOnly) {
+        if (canAdd) {
             section.appendChild(buildAddRow());
         }
 
@@ -487,22 +508,25 @@ globalThis.OspreyExclusionsPage = (() => {
         return footer;
     };
 
-    const buildContent = (data, readOnly) => {
+    const buildContent = (data, readOnly, allowlistDisabled) => {
         const wrapper = formHelpers.createElement('div', {
             className: 'exclusions'
         });
 
-        if (readOnly) {
+        // Disabled says more than locked (the entries are not applied), so it wins when both policies are set.
+        const note = allowlistDisabled ? LangUtil.EXCLUSIONS_DISABLED_NOTE : readOnly ? LangUtil.EXCLUSIONS_LOCKED_NOTE : '';
+
+        if (note) {
             wrapper.appendChild(formHelpers.createElement('p', {
                 className: 'excl-locked-note',
-                textContent: LangUtil.EXCLUSIONS_LOCKED_NOTE,
+                textContent: note,
             }));
         }
 
         const patterns = Array.isArray(data?.globalAllowPatterns) ? data.globalAllowPatterns : [];
         const providers = data?.providers && typeof data.providers === 'object' ? data.providers : {};
 
-        wrapper.appendChild(buildTrustedSection(patterns, readOnly));
+        wrapper.appendChild(buildTrustedSection(patterns, readOnly, !readOnly && !allowlistDisabled));
         wrapper.appendChild(buildBypassSection(providers, readOnly));
 
         if (!readOnly) {
@@ -529,6 +553,7 @@ globalThis.OspreyExclusionsPage = (() => {
         }
 
         const readOnly = isReadOnly();
+        const allowlistDisabled = isUserAllowlistDisabled();
         let data = null;
 
         try {
@@ -547,9 +572,9 @@ globalThis.OspreyExclusionsPage = (() => {
             return;
         }
 
-        container.replaceChildren(buildContent(data, readOnly));
+        container.replaceChildren(buildContent(data, readOnly, allowlistDisabled));
 
-        if (pendingFocusAdd && !readOnly) {
+        if (pendingFocusAdd && !readOnly && !allowlistDisabled) {
             pendingFocusAdd = false;
             container.querySelector('.excl-add-input')?.focus();
         }
