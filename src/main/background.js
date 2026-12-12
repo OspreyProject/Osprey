@@ -477,26 +477,83 @@ if (typeof importScripts === 'function') {
         }
     };
 
+    const removeAlarm = async (alarms, name) => {
+        try {
+            await alarms.clear(name);
+        } catch (error) {
+            console.error(`Failed to clear the ${name} alarm`, error);
+        }
+    };
+
+    // Both reporting handlers return at once without an endpoint, so their alarms exist only while one
+    // is configured; otherwise they would wake the worker every few minutes for nothing.
+    const applyReportingAlarms = async alarms => {
+        const config = await policyService.getReportingConfig();
+
+        if (!config?.endpoint) {
+            if (typeof alarms?.clear === 'function') {
+                await removeAlarm(alarms, eventLogService.reportFlushAlarmName);
+                await removeAlarm(alarms, eventLogService.heartbeatAlarmName);
+            }
+            return null;
+        }
+        return {
+            flush: await ensureAlarm(alarms, eventLogService.reportFlushAlarmName, eventLogService.reportFlushIntervalMinutes),
+            heartbeat: await ensureAlarm(alarms, eventLogService.heartbeatAlarmName, eventLogService.heartbeatIntervalMinutes),
+        };
+    };
+
+    // Runs one update at a time, so an older policy read cannot re-create alarms a newer one cleared.
+    let reportingAlarmQueue = Promise.resolve();
+
+    const syncReportingAlarms = alarms => {
+        const run = reportingAlarmQueue.then(() => applyReportingAlarms(alarms));
+        reportingAlarmQueue = run.catch(() => null);
+        return run;
+    };
+
     const setUpReporting = async (api, freshSession) => {
         if (!eventLogService || typeof eventLogService.flushToReporting !== 'function') {
             return;
         }
 
-        const createdFlush = await ensureAlarm(api.alarms, eventLogService.reportFlushAlarmName, eventLogService.reportFlushIntervalMinutes);
-        const createdHeartbeat = await ensureAlarm(api.alarms, eventLogService.heartbeatAlarmName, eventLogService.heartbeatIntervalMinutes);
+        const created = await syncReportingAlarms(api.alarms);
+
+        if (!created) {
+            return;
+        }
 
         // Idle wake-ups are covered by the alarms; only report immediately for a new browser session or a new alarm.
-        if (await freshSession || createdHeartbeat) {
+        if (await freshSession || created.heartbeat) {
             runHeartbeat().then(() => {
                 // ignored
             });
         }
 
-        if (await freshSession || createdFlush) {
+        if (await freshSession || created.flush) {
             runFlush().then(() => {
                 // ignored
             });
         }
+    };
+
+    // The reporting endpoint comes from managed policy or the signed remote config; re-check it when either changes.
+    const registerReportingPolicyListener = api => {
+        if (!eventLogService || typeof eventLogService.flushToReporting !== 'function') {
+            return;
+        }
+
+        api.storage?.onChanged?.addListener((changes, area) => {
+            const remoteConfigChanged = area === 'local' && Boolean(changes?.[policyService.remoteConfigStorageKey]);
+
+            if (area !== 'managed' && !remoteConfigChanged) {
+                return;
+            }
+
+            setUpReporting(api, false).catch(error => {
+                console.error('Failed to update reporting alarms', error);
+            });
+        });
     };
 
     const init = async () => {
@@ -525,6 +582,7 @@ if (typeof importScripts === 'function') {
         });
 
         registerAlarmListeners(api);
+        registerReportingPolicyListener(api);
         navigationService.register();
 
         const freshSession = detectFreshSession();

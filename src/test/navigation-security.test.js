@@ -194,6 +194,7 @@ test('navigation and alarm listeners are ready before startup storage resolves',
         OspreyPolicyService: {
             remoteConfigAlarmName: 'remote',
             remoteConfigRefreshMinutes: 5,
+            getReportingConfig: async () => ({endpoint: 'https://report.example/collect'}),
             initRemoteConfig: async () => {
             },
             refreshRemoteConfig: async () => {

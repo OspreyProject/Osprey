@@ -1513,10 +1513,15 @@ const backgroundHarness = (options = {}) => {
             setUninstallURL: resolving('setUninstallURL'),
         },
         tabs: {onRemoved: event('removed')},
+        storage: {onChanged: event('storageChanged')},
         alarms: {
             onAlarm: event('alarm'),
             get: async name => existingAlarms[name],
             create: (name, info) => calls.push(['createAlarm', name, info.periodInMinutes]),
+            clear: async name => {
+                calls.push(['clearAlarm', name]);
+                return delete existingAlarms[name];
+            },
         },
     };
     const defaults = {
@@ -1550,6 +1555,8 @@ const backgroundHarness = (options = {}) => {
         policy: {
             remoteConfigAlarmName: 'remote',
             remoteConfigRefreshMinutes: 30,
+            remoteConfigStorageKey: 'remoteConfig',
+            getReportingConfig: async () => ({endpoint: 'https://report.example/collect', authToken: ''}),
             initRemoteConfig: resolving('initRemoteConfig'),
             refreshRemoteConfig: resolving('refreshRemoteConfig'),
             isUninstallSurveyDisabled: resolving('isUninstallSurveyDisabled', false),
@@ -1660,7 +1667,7 @@ test('background bootstrap stops after three failed script imports', () => {
 test('a fresh browser session schedules alarms, refreshes config and reports right away', async () => {
     const h = await started();
     assert.deepEqual(h.logs.debug, ['Environment lacks importScripts; relying on HTML document script loading']);
-    assert.deepEqual(Object.keys(h.listeners).sort(), ['alarm', 'connect', 'installed', 'message', 'removed']);
+    assert.deepEqual(Object.keys(h.listeners).sort(), ['alarm', 'connect', 'installed', 'message', 'removed', 'storageChanged']);
     assert.equal(h.listeners.alarm.length, 2);
     assert.equal(h.named('navigation.register').length, 1);
     assert.deepEqual(h.named('storageSet'), [['storageSet', 'session', {[sessionMarker]: true}]]);
@@ -1818,6 +1825,92 @@ test('alarms refresh the remote config, flush events and send heartbeats by name
     h.fire('alarm', {name: 'remote'});
     await settle();
     assert.deepEqual(h.logs.error, ['Scheduled remote config refresh failed']);
+});
+
+test('reporting alarms exist only while a reporting endpoint is configured', async () => {
+    // A fresh install without an endpoint schedules only the remote config refresh.
+    const install = await started({services: {policy: {getReportingConfig: async () => ({endpoint: ''})}}});
+    assert.deepEqual(install.named('createAlarm'), [['createAlarm', 'remote', 30]]);
+    assert.equal(install.named('flush').length, 0);
+    assert.equal(install.named('heartbeat').length, 0);
+
+    const reporting = {endpoint: ''};
+    const h = await started({
+        existingAlarms: {flush: {periodInMinutes: 15}, heartbeat: {periodInMinutes: 60}},
+        services: {policy: {getReportingConfig: async () => ({...reporting})}},
+    });
+
+    // Without an endpoint nothing would be reported, so no reporting alarm wakes the worker,
+    // alarms left from an earlier configuration are cleared, and nothing is sent at startup.
+    assert.deepEqual(h.named('createAlarm'), [['createAlarm', 'remote', 30]]);
+    assert.deepEqual(h.named('clearAlarm'), [['clearAlarm', 'flush'], ['clearAlarm', 'heartbeat']]);
+    assert.equal(h.named('flush').length, 0);
+    assert.equal(h.named('heartbeat').length, 0);
+
+    // A managed policy change that sets an endpoint schedules both alarms and reports at once.
+    h.calls.length = 0;
+    reporting.endpoint = 'https://report.example/collect';
+    h.fire('storageChanged', {ReportingEndpoint: {newValue: reporting.endpoint}}, 'managed');
+    await settle();
+    assert.deepEqual(h.named('createAlarm'), [['createAlarm', 'flush', 15], ['createAlarm', 'heartbeat', 60]]);
+    assert.equal(h.named('flush').length, 1);
+    assert.equal(h.named('heartbeat').length, 1);
+
+    // Unrelated storage changes are ignored.
+    h.calls.length = 0;
+    reporting.endpoint = '';
+    h.fire('storageChanged', {osprey_state: {newValue: {}}}, 'local');
+    h.fire('storageChanged', undefined, 'local');
+    h.fire('storageChanged', {remoteConfig: {newValue: {}}}, 'sync');
+    await settle();
+    assert.deepEqual(h.calls, []);
+
+    // A remote config change that removes the endpoint clears both alarms.
+    h.fire('storageChanged', {remoteConfig: {newValue: {}}}, 'local');
+    await settle();
+    assert.deepEqual(h.named('clearAlarm'), [['clearAlarm', 'flush'], ['clearAlarm', 'heartbeat']]);
+    assert.deepEqual(h.named('createAlarm'), []);
+});
+
+test('policy-driven reporting alarm updates run in order and log their failures', async () => {
+    const pending = [];
+    const h = await started({session: {[sessionMarker]: true}, existingAlarms: {remote: {periodInMinutes: 30}}});
+    h.services.policy.getReportingConfig = () => new Promise(resolve => pending.push(resolve));
+    h.calls.length = 0;
+
+    // The endpoint is set and then removed: the second update reads the policy only after the
+    // first has finished, so an older read cannot re-create alarms a newer one cleared.
+    h.fire('storageChanged', {}, 'managed');
+    h.fire('storageChanged', {}, 'managed');
+    await settle();
+    assert.equal(pending.length, 1);
+    pending[0]({endpoint: 'https://report.example/collect'});
+    await settle();
+    assert.equal(pending.length, 2);
+    pending[1]({endpoint: ''});
+    await settle();
+    assert.deepEqual(h.calls.filter(call => /Alarm$/.test(call[0])), [
+        ['createAlarm', 'flush', 15], ['createAlarm', 'heartbeat', 60], ['clearAlarm', 'flush'], ['clearAlarm', 'heartbeat'],
+    ]);
+
+    // A failed policy read is logged, and the next change still runs.
+    h.services.policy.getReportingConfig = rejecting('policy unavailable');
+    h.fire('storageChanged', {}, 'managed');
+    await settle();
+    assert.deepEqual(h.logs.error, ['Failed to update reporting alarms']);
+    h.services.policy.getReportingConfig = async () => ({endpoint: ''});
+    h.calls.length = 0;
+    h.fire('storageChanged', {}, 'managed');
+    await settle();
+    assert.deepEqual(h.named('clearAlarm'), [['clearAlarm', 'flush'], ['clearAlarm', 'heartbeat']]);
+
+    // A clear that fails is logged without stopping the other.
+    h.api.alarms.clear = async name => {
+        throw new Error(`cannot clear ${name}`);
+    };
+    h.fire('storageChanged', {}, 'managed');
+    await settle();
+    assert.deepEqual(h.logs.error.slice(1), ['Failed to clear the flush alarm', 'Failed to clear the heartbeat alarm']);
 });
 
 test('warning ports and closed tabs reach their services', async () => {
