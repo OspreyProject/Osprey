@@ -74,11 +74,6 @@
                 template: 'https://radar.cloudflare.com/domains/feedback/{hostname}',
             });
 
-            const spamhausReport = Object.freeze({
-                type: 'external_url',
-                url: 'https://www.spamhaus.com/abuse-ch/#contact-us',
-            });
-
             const mailtoReport = (email, productName) => Object.freeze({
                 type: 'mailto_false_positive',
                 email,
@@ -188,19 +183,6 @@
                 }),
 
                 hostnameBuiltin({
-                    id: 'acomics',
-                    website: 'https://acomics.ru/?utm_source=osprey',
-                    aliases: ['acomics'],
-                    displayName: 'Acomics Anti-Spam',
-                    group: providerGroups.feeds.id,
-                    icon: 'assets/providers/acomics.avif',
-                    enabledByDefault: true,
-                    bypassBlockingThreshold: false, // keep this 'false'
-                    endpoint: 'acomics',
-                    report: mailtoReport('support@osprey.ac', 'Acomics Anti-Spam'),
-                }),
-
-                hostnameBuiltin({
                     id: 'cloudflare',
                     website: 'https://one.one.one.one/?utm_source=osprey',
                     aliases: ['cloudflare'],
@@ -302,32 +284,6 @@
                     bypassBlockingThreshold: false, // keep this 'false'
                     endpoint: 'switch-ch',
                     report: mailtoReport('dnsfirewall@switch.ch', 'Switch.ch Public DNS'),
-                }),
-
-                hostnameBuiltin({
-                    id: 'threatfox',
-                    website: 'https://threatfox.abuse.ch/?utm_source=osprey',
-                    aliases: ['threatfox'],
-                    displayName: 'THREATfox',
-                    group: providerGroups.feeds.id,
-                    icon: 'assets/providers/urlhaus.avif',
-                    enabledByDefault: true,
-                    bypassBlockingThreshold: true,
-                    endpoint: 'threatfox',
-                    report: spamhausReport,
-                }),
-
-                hostnameBuiltin({
-                    id: 'urlhaus',
-                    website: 'https://urlhaus.abuse.ch/?utm_source=osprey',
-                    aliases: ['urlhaus'],
-                    displayName: 'URLhaus',
-                    group: providerGroups.feeds.id,
-                    icon: 'assets/providers/urlhaus.avif',
-                    enabledByDefault: true,
-                    bypassBlockingThreshold: true,
-                    endpoint: 'urlhaus',
-                    report: spamhausReport,
                 }),
 
                 hostnameBuiltin({
