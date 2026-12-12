@@ -650,26 +650,50 @@ globalThis.OspreyCacheService = (() => {
             value = value.slice(0, suffixIndex);
         }
 
-        let host = value;
-        let pathPrefix = '';
+        let hostPort = value;
+        let path = '';
         const slashIndex = value.indexOf('/');
 
         if (slashIndex !== -1) {
-            host = value.slice(0, slashIndex);
-            pathPrefix = value.slice(slashIndex);
+            hostPort = value.slice(0, slashIndex);
+            path = value.slice(slashIndex);
         }
 
-        const colonIndex = host.indexOf(':');
-
-        if (colonIndex !== -1) {
-            host = host.slice(0, colonIndex);
-        }
-
-        host = urlService.canonicalizeHostname(host);
-
-        if (!host || !urlService.isAcceptableHost(host)) {
+        // URL parsing would read userinfo or a backslash as a different host, and it silently drops
+        // tabs and newlines, so the entry would match something other than what it shows.
+        if (/[\s@\\]/.test(hostPort) || /[\t\n\r]/.test(path)) {
             return null;
         }
+
+        // Matching ignores the port, so it is dropped, as is any port that would not parse.
+        // An IPv6 literal keeps the colons inside its brackets.
+        const portIndex = hostPort.indexOf(':', hostPort.startsWith('[') ? hostPort.indexOf(']') : 0);
+        const bareHost = portIndex === -1 ? hostPort : hostPort.slice(0, portIndex);
+
+        // Without a host, URL parsing would take the first path segment as one ("http:///x" is x).
+        if (!bareHost) {
+            return null;
+        }
+
+        // The entry is parsed the way navigation URLs are, so its host and path take the same form
+        // as the URLs it is compared with: IPv6 literals stay whole, Unicode hosts become punycode,
+        // and spaces and non-ASCII path characters are percent-encoded.
+        let parsedEntry;
+
+        try {
+            parsedEntry = new URL(`http://${bareHost}${path}`);
+        } catch {
+            return null;
+        }
+
+        const host = urlService.canonicalizeHostname(parsedEntry.hostname);
+
+        if (!urlService.isAcceptableHost(host)) {
+            return null;
+        }
+
+        // Matching lowercases the URL's path, percent-escapes included.
+        let pathPrefix = path ? parsedEntry.pathname.toLowerCase() : '';
 
         if (pathPrefix === '/') {
             pathPrefix = '';
@@ -703,6 +727,15 @@ globalThis.OspreyCacheService = (() => {
         return true;
     };
 
+    // An entry that names no valid host is dropped, with a warning so the admin can find it.
+    const keepParsedPattern = pattern => {
+        if (!pattern) {
+            console.warn('OspreyCacheService ignoring invalid managed list entry');
+            return false;
+        }
+        return true;
+    };
+
     let parsedManagedCache = null;
 
     const getParsedManaged = async () => {
@@ -724,11 +757,11 @@ globalThis.OspreyCacheService = (() => {
                     console.warn('OspreyCacheService ignoring managed allowlist entry with a query or fragment');
                     return false;
                 }
-                return Boolean(pattern);
+                return keepParsedPattern(pattern);
             }),
             // Blocklist entries always cover subdomains: matching more is the safe direction for a
             // block, and it keeps deployments written before exact-host matching fully covered.
-            block: config.blocklist.map(parseManagedPattern).filter(Boolean)
+            block: config.blocklist.map(parseManagedPattern).filter(keepParsedPattern)
                 .map(pattern => ({...pattern, includeSubdomains: true})),
             disableUserAllowlist: config.disableUserAllowlist === true,
         };

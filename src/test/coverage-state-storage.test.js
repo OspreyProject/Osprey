@@ -699,6 +699,54 @@ test('cache: managed allow and block lists parse hosts, ports, paths, and wildca
     assert.equal(ignored(), 2);
 });
 
+test('cache: managed lists match IPv6-literal and Unicode (IDN) hosts and report invalid entries', async () => {
+    const h = createCache({
+        managed: {
+            // URL parsing would read the last two as hosts other than the entry shows, or drop its path.
+            allowlist: ['[2001:db8::2]:8443/app', 'пример.рф', 'bad host!', 'wide.example\\path', 'user@wide.example'],
+            blocklist: ['[2001:DB8:0::1]', 'https://bücher.example/', '[not-an-address]'],
+            disableUserAllowlist: false,
+        },
+    });
+    await settle();
+    const decide = async url => plain(await h.cache.getManagedListDecision(url));
+
+    assert.deepEqual(await decide('http://[2001:db8::1]/'), {blocked: true, allowed: false});
+    assert.deepEqual(await decide('http://[2001:db8::3]/'), {blocked: false, allowed: false});
+    assert.deepEqual(await decide('https://bücher.example/x'), {blocked: true, allowed: false});
+    assert.deepEqual(await decide('https://shop.bücher.example/'), {blocked: true, allowed: false});
+    assert.deepEqual(await decide('https://[2001:db8::2]/app/x'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://[2001:db8::2]/other'), {blocked: false, allowed: false});
+    assert.deepEqual(await decide('https://пример.рф/'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://wide.example/'), {blocked: false, allowed: false});
+    assert.equal(h.logs.warn.filter(args => args[0] === 'OspreyCacheService ignoring invalid managed list entry').length, 4);
+});
+
+test('cache: managed path prefixes match the encoded paths of spaced and non-ASCII URLs', async () => {
+    const h = createCache({
+        managed: {
+            allowlist: ['example.com/Café', 'spaced.example/my page', 'dots.example/a/../b'],
+            // URL parsing would drop a tab or newline, so the entry would match a path it does not show.
+            // Without a host, URL parsing would read "x.example" as one.
+            // A host URL parsing accepts but bare host patterns do not ("$") is still refused.
+            blocklist: ['tab.example/a\tb', '/x.example', ':8080/x.example', 'a$b.example'],
+            disableUserAllowlist: false,
+        },
+    });
+    await settle();
+    const decide = async url => plain(await h.cache.getManagedListDecision(url));
+
+    assert.deepEqual(await decide('https://example.com/café/menu'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://example.com/cafe'), {blocked: false, allowed: false});
+    assert.deepEqual(await decide('https://spaced.example/my page'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://spaced.example/my%20page/x'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://dots.example/b'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://tab.example/ab'), {blocked: false, allowed: false});
+    assert.deepEqual(await decide('https://x.example/'), {blocked: false, allowed: false});
+    assert.deepEqual(await decide('https://a$b.example/'), {blocked: false, allowed: false});
+    assert.equal(h.logs.warn.filter(args => args[0] === 'OspreyCacheService ignoring invalid managed list entry').length, 4);
+});
+
 test('cache: without a policy service no URL is managed', async () => {
     const h = createCache({policy: false});
     await settle();
