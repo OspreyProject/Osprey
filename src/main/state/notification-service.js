@@ -202,19 +202,25 @@ globalThis.OspreyNotificationService = (() => {
             }
         });
 
-        let cleared = 0;
+        const reverted = [];
 
         for (const pattern of patterns) {
             if (await setNotificationSetting(pattern, null)) {
                 delete registry[pattern];
-                cleared++;
+                reverted.push(pattern);
             }
         }
 
-        if (cleared > 0) {
-            await writeRegistry(registry);
+        if (reverted.length > 0 && !await writeRegistry(registry)) {
+            // The stored registry still lists these origins, and blockForUrl skips a listed origin,
+            // so a reverted block would never be set again. Restore it, as blockForUrl undoes a block
+            // it cannot record.
+            for (const pattern of reverted) {
+                await setNotificationSetting(pattern, 'block');
+            }
+            return {ok: false, reason: 'registry_unavailable', cleared: 0};
         }
-        return {ok: cleared === patterns.length, cleared};
+        return {ok: reverted.length === patterns.length, cleared: reverted.length};
     });
 
     return Object.freeze({

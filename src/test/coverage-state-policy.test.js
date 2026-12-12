@@ -375,6 +375,28 @@ test('notification: resetForHost keeps entries the browser refused to revert', a
     assert.deepEqual(unchanged.writes, []);
 });
 
+test('notification: a reset whose registry write fails keeps the origin blocked and reports the failure', async () => {
+    // Storage hands out a copy on every read, so a failed write leaves the stored registry unchanged.
+    const stored = {'https://scam.example/*': 1, 'https://login.scam.example/*': 2};
+    const fixture = chromeNotification({storageGet: (key, done) => done({[key]: copy(stored)})});
+    fixture.local.set = (value, done) => {
+        fixture.runtime.lastError = {message: 'quota'};
+        done();
+        delete fixture.runtime.lastError;
+    };
+    const service = loadNotification(fixture.globals);
+    const lastSetting = pattern => fixture.settings.filter(([entry]) => entry === pattern).at(-1)?.[1];
+
+    const reset = copy(await service.resetForHost('scam.example'));
+
+    // A later verdict finds the origin still recorded, so the browser must still be blocking it.
+    const block = copy(await service.blockForUrl('https://scam.example/'));
+    assert.equal(lastSetting('https://scam.example/*'), 'block', 'notifications stay blocked for the flagged origin');
+    assert.equal(lastSetting('https://login.scam.example/*'), 'block');
+    assert.deepEqual(block, {ok: true, already: true});
+    assert.deepEqual(reset, {ok: false, reason: 'registry_unavailable', cleared: 0});
+});
+
 test('notification: a failed registry task does not stall later updates', async () => {
     const fixture = chromeNotification();
     const service = loadNotification(fixture.globals);
