@@ -34,10 +34,15 @@ globalThis.OspreyResponseRuleEngine = (() => {
         equals: (actual, expected) => actual === expected,
         not_equals: (actual, expected) => actual !== expected,
         contains: (actual, expected) => {
+            // A missing value or field contains nothing; otherwise every string would contain ''.
+            if (expected == null || actual == null) {
+                return false;
+            }
+
             if (Array.isArray(actual)) {
                 return actual.includes(expected);
             }
-            return String(actual ?? '').includes(String(expected ?? ''));
+            return String(actual).includes(String(expected));
         },
     }));
 

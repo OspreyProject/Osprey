@@ -1030,6 +1030,12 @@ test('rule-engine path rules apply each comparison operator', () => {
     assert.equal(check('text', 'contains', 'bad'), true);
     assert.equal(check('text', 'contains', 'good'), false);
     assert.equal(check('missing', 'contains', 'x'), false);
+    // A rule without a value, or with null, matches nothing rather than every string.
+    assert.equal(check('text', 'contains'), false);
+    assert.equal(check('text', 'contains', null), false);
+    assert.equal(check('missing', 'contains'), false);
+    assert.equal(check('missing', 'contains', ''), false, 'a missing field contains nothing');
+    assert.equal(check('text', 'contains', ''), true, 'an explicit empty string is a literal match');
     assert.equal(check('nested.list[0].v', 'equals', 'x'), true);
     assert.equal(check('score', 'between', 1), false);
 });
@@ -1135,8 +1141,11 @@ test('rule-engine compound conditions honor precedence and parentheses', () => {
     assert.equal(when('response.a exists && response.b falsy', {a: 1, b: 0}), true);
     assert.equal(when('response.s === "x && y" && response.t === \'it\\\'s\'', {s: 'x && y', t: "it\\'s"}), true);
     assert.equal(when('response.score > 9 && response.kind === bad-site', {score: 10, kind: 'bad-site'}), true);
-    // The contains operand is evaluated, but the rule's outcome is decided by the other clause.
     assert.equal(when('response.text contains null && response.b === 1', {text: 'abc', b: 2}), false);
+    // contains null matches no string and no missing field.
+    assert.equal(when('response.text contains null', {text: 'abc'}), false);
+    assert.equal(when('response.missing contains null', {}), false);
+    assert.equal(when('response.text contains null || response.b === 1', {text: 'abc', b: 2}), false);
 });
 
 test('rule-engine skips malformed conditions and caches the parse result', () => {
