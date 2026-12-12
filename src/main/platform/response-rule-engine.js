@@ -505,5 +505,7 @@ globalThis.OspreyResponseRuleEngine = (() => {
 
     return Object.freeze({
         evaluateRules,
+        // The catalog validator parses conditions at load, so a rule evaluateRules would skip is refused.
+        parseCondition: condition => getConditionAST(condition),
     });
 })();

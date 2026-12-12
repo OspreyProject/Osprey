@@ -228,6 +228,13 @@ globalThis.OspreyCatalogValidator = (() => {
         requireOneOf(String(rule.operator || 'equals'), validRuleOperators, `Invalid response rule operator for ${definition.id}`);
         requireString(rule.result, `Response rule result missing for ${definition.id}`);
 
+        // The rule engine skips a condition it cannot parse, so a typo would make a block rule
+        // never match. Without the engine loaded the condition cannot be checked, so it is refused.
+        if (rule.condition !== undefined && (typeof rule.condition !== 'string' ||
+            rule.condition.trim() && !globalThis.OspreyResponseRuleEngine?.parseCondition?.(rule.condition))) {
+            fail(`Invalid response rule condition for ${definition.id}`);
+        }
+
         if (String(rule.operator || '') === 'regex') {
             const pattern = String(rule.value == null ? '' : rule.value);
 

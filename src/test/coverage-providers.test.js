@@ -390,6 +390,35 @@ test('validate accepts well-formed catalogs and throws on the first invalid entr
         /Duplicate proxy endpoint: test-proxy/);
 });
 
+test('validateCustom rejects a response rule whose condition does not parse', () => {
+    // Background load order: the validator first, the rule engine later.
+    const context = vm.createContext({URL, console: createConsole().console});
+    load(context, 'providers/provider-groups.js');
+    load(context, 'catalog/catalog-validator.js');
+    load(context, 'platform/response-rule-engine.js');
+    const validator = context.OspreyCatalogValidator;
+    const engine = context.OspreyResponseRuleEngine;
+    const withCondition = condition => directDefinition({
+        responseRules: [{path: 'verdict', condition, result: 'malicious'}],
+    });
+    const invalid = 'Invalid response rule condition for test-feed';
+
+    // The engine skips a condition it cannot parse, so the provider would never block.
+    assert.equal(engine.evaluateRules({verdict: 'bad'}, [{condition: 'response.verdict = "bad"', result: 'malicious'}]), 'ALLOWED');
+    assert.equal(engine.evaluateRules({verdict: 'bad'}, [{condition: 'response.verdict === "bad"', result: 'malicious'}]), 'MALICIOUS');
+
+    assert.equal(errorFor(validator, withCondition('response.verdict === "bad" && response.score > 5')), null);
+    for (const typo of ['response.verdict = "bad"', 'verdict === "bad"', 'response.verdict === "bad" &&', '(response.verdict === "bad"']) {
+        assert.equal(errorFor(validator, withCondition(typo)), invalid, typo);
+    }
+    assert.equal(errorFor(validator, withCondition(5)), invalid);
+    // A blank condition falls back to the rule's path, as the engine does.
+    assert.equal(errorFor(validator, withCondition('  ')), null);
+
+    // Without the rule engine a condition cannot be checked, so it is refused rather than trusted.
+    assert.equal(errorFor(createValidator(), withCondition('response.verdict === "bad"')), invalid);
+});
+
 test('without provider groups every group is unknown', () => {
     const validator = createValidator({groups: false});
     assert.throws(() => validator.validate([directDefinition()]), /Unknown provider group for test-feed: feeds/);
