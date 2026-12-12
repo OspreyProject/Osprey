@@ -185,6 +185,91 @@ globalThis.OspreyProviderList = (() => {
         return footer;
     }
 
+    // Every settings action renders the list again from the saved state, since a reset, import, or
+    // disable-all can change any card. The cards the user opened and the control they were using are
+    // carried over: cards by provider id, the control by its position in its card or in the list.
+    const childIndex = element => Array.prototype.indexOf.call(element.parentNode.children, element);
+
+    const firstClass = element => String(element.className).split(' ')[0];
+
+    function findCard(container, id) {
+        for (const item of container.querySelectorAll('.provider-item')) {
+            if (item.dataset.id === id) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    function captureViewState(container) {
+        const expandedIds = new Set();
+
+        for (const item of container.querySelectorAll('.provider-item')) {
+            if (item.classList.contains('expanded')) {
+                expandedIds.add(item.dataset.id);
+            }
+        }
+
+        const active = document.activeElement;
+        let focus = null;
+
+        if (active && active !== container && container.contains(active)) {
+            const item = active.closest('.provider-item');
+            const scope = item || container;
+            const path = [];
+
+            for (let node = active; node !== scope; node = node.parentNode) {
+                path.unshift(childIndex(node));
+            }
+
+            focus = {id: item ? item.dataset.id : null, path, tagName: active.tagName, className: firstClass(active)};
+        }
+        return {expandedIds, focus};
+    }
+
+    function restoreFocus(container, focus) {
+        const scope = focus.id === null ? container : findCard(container, focus.id);
+
+        if (!scope) {
+            return;
+        }
+
+        let target = scope;
+
+        for (const index of focus.path) {
+            target = target?.children[index];
+        }
+
+        if (target && target.tagName === focus.tagName && firstClass(target) === focus.className) {
+            target.focus();
+        }
+
+        // A control that cannot take focus now (Apply, disabled once saved) leaves it on its card.
+        if (document.activeElement !== target && focus.id !== null) {
+            const expandButton = scope.querySelector('.expand-arrow');
+
+            if (expandButton && !expandButton.hidden) {
+                expandButton.focus();
+            }
+        }
+    }
+
+    function restoreViewState(container, {expandedIds, focus}) {
+        for (const item of container.querySelectorAll('.provider-item')) {
+            const expandButton = item.querySelector('.expand-arrow');
+
+            // A card the new state no longer lets expand (disable-all, commercial disable) stays closed.
+            if (expandedIds.has(item.dataset.id) && expandButton && !expandButton.hidden) {
+                item.classList.add('expanded');
+                expandButton.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        if (focus) {
+            restoreFocus(container, focus);
+        }
+    }
+
     function render(state, runtime = null) {
         let container = cachedContainer;
 
@@ -244,7 +329,9 @@ globalThis.OspreyProviderList = (() => {
 
         fragment.appendChild(createResetFooter(runtime));
 
+        const viewState = captureViewState(container);
         container.replaceChildren(fragment);
+        restoreViewState(container, viewState);
     }
 
     return Object.freeze({

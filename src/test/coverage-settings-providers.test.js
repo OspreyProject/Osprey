@@ -25,6 +25,9 @@ const settle = async () => {
 class FakeNode {
 }
 
+// The element the fake document reports as focused; createDocument resets it.
+const focusState = {active: null};
+
 // A minimal DOM element: classes, attributes, children with parent links, simple selectors, and listeners.
 class FakeElement extends FakeNode {
     constructor(tagName) {
@@ -159,6 +162,22 @@ class FakeElement extends FakeNode {
         });
     }
 
+    // Like the browser, a disabled control does not take focus.
+    focus() {
+        if (!this.disabled) {
+            focusState.active = this;
+        }
+    }
+
+    contains(node) {
+        for (let current = node; current; current = current.parentNode) {
+            if (current === this) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     closest(selector) {
         for (let node = this; node; node = node.parentNode) {
             if (node.matches(selector)) {
@@ -232,8 +251,12 @@ const createCountingURL = () => {
 
 const createDocument = (elements = {}) => {
     const dispatched = [];
+    focusState.active = null;
     return {
         dispatched,
+        get activeElement() {
+            return focusState.active;
+        },
         baseURI: 'chrome-extension://osprey/pages/settings/settings.html',
         getElementById: id => elements[id] ?? null,
         createElement: tagName => new FakeElement(tagName),
@@ -1305,6 +1328,64 @@ test('master toggle enables and disables all providers by click and keyboard', a
     toggle.fire('keydown', {key: ' '});
     await settle();
     assert.equal(store.calls.length, 3);
+});
+
+test('re-rendering after a settings action keeps expanded cards open and keyboard focus in place', () => {
+    const {list, container, document} = createListFixture({requiresApiKey: () => false});
+    const runtime = {effectiveState: {app: {}}};
+    const cards = () => container.children[1].querySelector('.provider-list-inner').children;
+    const card = id => cards().find(item => item.dataset.id === id);
+    list.render({providers: {alpha: {enabled: true}, delta: {enabled: true}}, app: {}}, runtime);
+
+    // The user opens the Delta card, enters a key, and presses Apply.
+    const header = card('delta').querySelector('.provider-header');
+    header.fire('click', {target: header});
+    const keyField = card('delta').querySelectorAll('INPUT').find(input => input.dataset.field === 'apiKey');
+    keyField.value = 'new-key';
+    keyField.fire('input');
+    card('delta').querySelector('.apply-btn').focus();
+
+    // Apply dispatches osprey:settings-changed, and the page renders the saved state again.
+    list.render({providers: {alpha: {enabled: true}, delta: {enabled: true, apiKey: 'new-key'}}, app: {}}, runtime);
+    assert.equal(card('delta').classList.contains('expanded'), true, 'the card the user opened stays open');
+    assert.equal(card('delta').querySelector('.expand-arrow').getAttribute('aria-expanded'), 'true');
+    assert.equal(card('alpha').classList.contains('expanded'), false);
+    // Apply is disabled again once the key is saved, so focus stays on the card's own expand button.
+    assert.equal(document.activeElement, card('delta').querySelector('.expand-arrow'));
+
+    // A keyboard user turns on disable-all: focus stays on the new switch, and the locked cards close.
+    listParts(container).toggle.focus();
+    // The settings page renders the runtime's effective state, so state and runtime agree.
+    const disabledAll = {providers: {alpha: {enabled: true}, delta: {enabled: true}}, app: {disableAllProviders: true}};
+    list.render(disabledAll, {effectiveState: disabledAll});
+    assert.equal(document.activeElement, listParts(container).toggle);
+    assert.equal(card('delta').classList.contains('expanded'), false, 'a card that can no longer expand is not opened');
+
+    // Focus outside the list is left alone.
+    const elsewhere = new FakeElement('button');
+    elsewhere.focus();
+    list.render({providers: {}, app: {}}, runtime);
+    assert.equal(document.activeElement, elsewhere);
+});
+
+test('re-rendering returns focus to the same field, and leaves it when the focused card is gone', () => {
+    const definitions = [builtIn(), direct({id: 'delta'})];
+    const {list, container, document} = createListFixture({definitions, requiresApiKey: () => false});
+    const runtime = {effectiveState: {app: {}}};
+    const card = id => container.children[1].querySelector('.provider-list-inner').children.find(item => item.dataset.id === id);
+    const keyField = () => card('delta').querySelectorAll('INPUT').find(input => input.dataset.field === 'apiKey');
+    list.render({providers: {delta: {enabled: true}}, app: {}}, runtime);
+
+    keyField().focus();
+    list.render({providers: {delta: {enabled: true}}, app: {}}, runtime);
+    assert.equal(document.activeElement, keyField());
+
+    // The catalog no longer lists the provider whose field had focus.
+    const focused = keyField();
+    definitions.pop();
+    list.render({providers: {}, app: {}}, runtime);
+    assert.equal(card('delta'), undefined);
+    assert.equal(document.activeElement, focused);
 });
 
 test('reset buttons restore defaults through event delegation', async () => {
