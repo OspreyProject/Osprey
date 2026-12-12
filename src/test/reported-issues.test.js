@@ -447,6 +447,39 @@ test('short protected-domain typos remain signals, while longer lookalikes block
     assert.equal(navigated.length, 2);
 });
 
+test('a protected domain is never blocked as a lookalike of another protected domain', async () => {
+    const withProtectedDomains = (fixture, protectedDomains) => {
+        const runtime = fixture.context.OspreyProviderRuntimeFactory.createRuntime;
+        fixture.context.OspreyProviderRuntimeFactory.createRuntime = async () => {
+            const result = await runtime();
+            result.effectiveState.app.protectedDomains = protectedDomains;
+            return result;
+        };
+    };
+
+    // Each visited host is itself on the list, behind an entry it is an edit or a homograph of.
+    for (const [host, protectedDomains] of [
+        ['northwinds.com', ['northwind.com', 'northwinds.com']],
+        ['www.northwinds.com', ['northwind.com', 'northwinds.com']],
+        ['dear.com', ['clear.com', 'dear.com']],
+    ]) {
+        const fixture = blockingFixture();
+        withProtectedDomains(fixture, protectedDomains);
+        await fixture.service.handleNavigation({tabId: 1, url: `https://${host}/`});
+        assert.deepEqual(fixture.navigated, [], host);
+        assert.deepEqual(fixture.logged, [], host);
+        assert.equal(fixture.scans.length, 1, host);
+    }
+
+    // A real lookalike of either entry still blocks, whatever the list order.
+    for (const protectedDomains of [['northwind.com', 'northwinds.com'], ['northwinds.com', 'northwind.com']]) {
+        const fixture = blockingFixture();
+        withProtectedDomains(fixture, protectedDomains);
+        await fixture.service.handleNavigation({tabId: 2, url: 'https://northwimd.com/'});
+        assert.ok(fixture.navigated[0]?.includes('warning-page.html'), protectedDomains.join());
+    }
+});
+
 test('administrator approval resumes a blocked URL even when Continue is hidden, without writing an exclusion', async () => {
     const fixture = blockingFixture({managedAllowed: true, hideProceed: true});
     fixture.contextByTab.set(3, {

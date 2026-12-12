@@ -235,18 +235,15 @@ globalThis.OspreyDomainIntel = (() => {
         const host = registrable(decoded);
         const hostSkeleton = skeleton(host);
         const list = Array.isArray(protectedDomains) ? protectedDomains : [];
+        const targets = list.map(raw => registrable(String(raw || '').toLowerCase())).filter(Boolean);
 
-        for (const raw of list) {
-            const target = registrable(String(raw || '').toLowerCase());
+        // A protected domain is never a lookalike, including of another protected domain
+        // earlier in the list, so check the whole list before comparing against any entry.
+        if (targets.includes(host)) {
+            return null;
+        }
 
-            if (!target) {
-                continue;
-            }
-
-            if (target === host) {
-                return null; // The protected domain itself is never a lookalike.
-            }
-
+        for (const target of targets) {
             const targetSkeleton = skeleton(target);
 
             if (hostSkeleton === targetSkeleton) {
