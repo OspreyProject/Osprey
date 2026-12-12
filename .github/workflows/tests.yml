@@ -1,0 +1,24 @@
+name: 'Run Tests'
+
+# Called by the build workflows, which upload artifacts only when these tests pass.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@v7
+
+      - name: 'Set Up Node.js'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.7.0'
+
+      - name: 'Run Unit Tests'
+        run: node --test src/test/*.test.js
