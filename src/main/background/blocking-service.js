@@ -620,7 +620,7 @@ globalThis.OspreyBlockingService = (() => {
         ];
 
         for (const element of providers) {
-            const key = urlService.lookupValueForTarget(blockedUrl, element.lookupTarget || 'url');
+            const key = urlService.lookupValueForTarget(parsed, element.lookupTarget || 'url');
 
             if (key && key !== normalizedUrl) {
                 pendingWrites.push(cacheService.clearBlockedForProviderLookup(element.id, key));
