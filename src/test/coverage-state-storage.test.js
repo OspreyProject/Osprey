@@ -292,7 +292,7 @@ const createCache = ({
     load(context, 'state/cache-service.js');
     return {
         cache: context.OspreyCacheService, ctl: fake.ctl, records, timers, clock, logs, intervals,
-        localStore, storageCalls, policyState,
+        localStore, storageCalls, policyState, context,
     };
 };
 
@@ -816,6 +816,39 @@ test('cache: a worker start that never uses the cache reads nothing, and the fir
     h.timers.fire();
     await settle();
     assert.deepEqual(Object.keys(storedProvider(h.records, 'a').blocked), ['live']);
+});
+
+test('cache: inserting into a full map sweeps for expired entries only once one can have expired', async () => {
+    const blocked = Object.fromEntries(Array.from({length: 460}, (_, i) => [`old${i}`, {exp: T0 + DAY, result: 'malicious'}]));
+    const h = createCache({records: new Map([[metaKey, v3(['a'])], [shardKey('a'), {allowed: {}, blocked}]])});
+    await loadCache(h);
+    vm.runInContext(`globalThis.sweeps = 0;
+        const entries = Map.prototype.entries;
+        Map.prototype.entries = function () { globalThis.sweeps++; return entries.call(this); };`, h.context);
+    const sweeps = () => vm.runInContext('globalThis.sweeps', h.context);
+
+    for (let i = 0; i < 10; i++) {
+        await h.cache.markBlocked('a', `k${i}`, 'malicious', 60);
+    }
+    await h.cache.markBlocked('a', 'short', 'malicious', 1);
+    assert.equal(sweeps(), 0, 'nothing can have expired yet');
+
+    // The entry added with a one-second lifetime has expired: the next insert sweeps it out.
+    h.clock.now = T0 + 2000;
+    await h.cache.markBlocked('a', 'next', 'malicious', 3600);
+    assert.equal(sweeps(), 1);
+    h.timers.fire();
+    await settle();
+    const stored = Object.keys(storedProvider(h.records, 'a').blocked);
+    assert.equal(stored.includes('short'), false);
+    assert.equal(stored.length, 471);
+
+    // Once the loaded entries expire, an insert sweeps them out too.
+    h.clock.now = T0 + DAY + 1;
+    await h.cache.markBlocked('a', 'last', 'malicious', 60);
+    h.timers.fire();
+    await settle();
+    assert.deepEqual(Object.keys(storedProvider(h.records, 'a').blocked), ['last']);
 });
 
 test('cache: managed allow and block lists parse hosts, ports, paths, and wildcards', async () => {

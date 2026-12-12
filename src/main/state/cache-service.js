@@ -261,7 +261,7 @@ globalThis.OspreyCacheService = (() => {
         const entries = ensureProvider(snapshot, providerId)[type];
 
         entries.set(lookupKey, record);
-        boundEntryMap(entries, Date.now());
+        boundEntryMap(entries, Date.now(), record.exp);
         markProviderDirty(providerId);
         scheduleFlush();
     };
@@ -279,24 +279,43 @@ globalThis.OspreyCacheService = (() => {
         scheduleFlush();
     };
 
+    // The earliest expiry among each entry map's entries, so a sweep runs only once one can have
+    // expired. Unknown until the map is first swept; a removed entry can leave it too early, which
+    // costs one sweep that then corrects it.
+    const earliestExpiry = new WeakMap();
+
+    const noteExpiry = (entriesMap, exp) => {
+        if (exp < earliestExpiry.get(entriesMap)) {
+            earliestExpiry.set(entriesMap, exp);
+        }
+    };
+
     const pruneExpiredEntries = (entriesMap, now) => {
-        if (!entriesMap || entriesMap.size === 0) {
+        if (!entriesMap || entriesMap.size === 0 || earliestExpiry.get(entriesMap) >= now) {
             return false;
         }
 
         let removed = false;
+        let earliest = Infinity;
 
         for (const [key, entry] of entriesMap.entries()) {
             if (!entry || entry.exp < now) {
                 entriesMap.delete(key);
                 removed = true;
+            } else if (entry.exp < earliest) {
+                earliest = entry.exp;
             }
         }
+
+        earliestExpiry.set(entriesMap, earliest);
         return removed;
     };
 
-    const boundEntryMap = (entriesMap, now) => {
-        if (!entriesMap || entriesMap.size < pruneThreshold) {
+    // Called after each entry is added, with that entry's expiry.
+    const boundEntryMap = (entriesMap, now, addedExp) => {
+        noteExpiry(entriesMap, addedExp);
+
+        if (entriesMap.size < pruneThreshold) {
             return false;
         }
 
@@ -1386,10 +1405,10 @@ globalThis.OspreyCacheService = (() => {
 
             if (protectionResult.blockingResults.has(entry?.outcome)) {
                 providerRecord.blocked.set(lookupKey, {exp: expiry, result: entry.outcome});
-                boundEntryMap(providerRecord.blocked, now);
+                boundEntryMap(providerRecord.blocked, now, expiry);
             } else if (!keepExclusion) {
                 providerRecord.allowed.set(lookupKey, {exp: expiry});
-                boundEntryMap(providerRecord.allowed, now);
+                boundEntryMap(providerRecord.allowed, now, expiry);
             }
 
             markProviderDirty(providerId);
