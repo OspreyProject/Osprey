@@ -171,6 +171,13 @@ globalThis.OspreyDomainIntel = (() => {
 
             bias = k2 + Math.floor(36 * delta / (delta + 38));
             n += Math.floor(i / len);
+
+            // RFC 3492's overflow checks: a crafted label can decode past the Unicode range, which
+            // String.fromCodePoint rejects. Treat it as invalid punycode and keep the label as-is.
+            if (n > 0x10FFFF) {
+                return null;
+            }
+
             i %= len;
             output.splice(i, 0, n);
             i++;

@@ -967,6 +967,19 @@ test('domain-intel analyze decodes punycode and reports mixed-script labels', ()
     assert.equal(intel.analyze(undefined, ['paypal.com']), null);
 });
 
+test('domain-intel keeps analyzing a host whose punycode label decodes past the Unicode range', () => {
+    const intel = loadDomainIntel();
+
+    // Node's URL parser accepts these hosts; each label decodes to a code point above U+10FFFF.
+    for (const label of ['xn--uq226a', 'xn--um626y', 'xn--me262e', 'xn--ie66666maq']) {
+        assert.equal(new URL(`https://${label}.example/`).hostname, `${label}.example`, label);
+        assert.equal(intel.analyze(`${label}.example`, ['paypal.com']), null, label);
+        // The rest of the host is still compared against the protected domains.
+        assert.deepEqual(plain(intel.analyze(`${label}.paypall.com`, ['paypal.com'])),
+            {kind: 'protected_lookalike', target: 'paypal.com', detail: 'edit_distance'}, label);
+    }
+});
+
 test('domain-intel analyze reports DGA-shaped hostnames as a signal', () => {
     const intel = loadDomainIntel();
     const signal = intel.analyze('xkqzjvbwtrplm.com', ['paypal.com']);
