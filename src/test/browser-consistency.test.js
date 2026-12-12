@@ -102,25 +102,34 @@ test('hydration shields closed tabs, then releases all per-tab authority markers
     });
     load(context, 'background/result-aggregation-service.js');
     const service = context.OspreyResultAggregationService;
+    // Checks every per-tab Set the service built at load, whatever order it built them in.
+    // Sets made later (persist's scratch Set of tab ids) are not per-tab state.
+    const stateSets = sets.slice();
+    const nonEmptySets = () => stateSets.filter(set => set.size > 0).length;
     const hydration = service.ensureHydrated();
     await requested.promise;
     service.releaseTab(1);
+    // Events during hydration mark their tabs authoritative: tab 2 for blocked and meta state,
+    // tab 3 for meta state only.
+    service.beginNavigation(2);
+    service.setFrameZeroUrl(3, 'https://3.example/');
+    assert.equal(nonEmptySets(), 2);
     release.resolve();
     await hydration;
     assert.equal(service.getBlockedContext(1), null);
     assert.equal(service.getFrameZeroUrl(1), '');
     assert.equal(service.isWarningPageReady(1), false);
-    assert.equal(sets[0].size, 0);
-    assert.equal(sets[1].size, 0);
+    service.releaseTab(2);
+    service.releaseTab(3);
+    assert.equal(nonEmptySets(), 0);
 
-    for (let tabId = 2; tabId < 2002; tabId++) {
+    for (let tabId = 4; tabId < 2004; tabId++) {
         service.beginNavigation(tabId);
         service.setFrameZeroUrl(tabId, `https://${tabId}.example/`);
         service.releaseTab(tabId);
     }
     await service.persist();
-    assert.equal(sets[0].size, 0);
-    assert.equal(sets[1].size, 0);
+    assert.equal(nonEmptySets(), 0);
     assert.equal(Object.keys(snapshots.at(-1).tabs).length, 0);
 });
 
