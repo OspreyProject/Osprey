@@ -180,7 +180,15 @@
     "message": "受保护"
   },
   "providersEnabledCount": {
-    "message": "已启用 ___ 家提供商（共 ___ 家）"
+    "message": "已启用 $enabled$ 家提供商（共 $total$ 家）",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "打开设置"

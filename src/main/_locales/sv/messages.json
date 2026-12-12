@@ -180,7 +180,15 @@
     "message": "Skyddad"
   },
   "providersEnabledCount": {
-    "message": "___ av ___ leverantörer aktiverade"
+    "message": "$enabled$ av $total$ leverantörer aktiverade",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Öppna inställningar"

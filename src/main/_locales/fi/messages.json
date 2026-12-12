@@ -180,7 +180,15 @@
     "message": "Suojattu"
   },
   "providersEnabledCount": {
-    "message": "___/___ tarjoajaa käytössä"
+    "message": "$enabled$/$total$ tarjoajaa käytössä",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Avaa asetukset"

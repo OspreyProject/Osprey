@@ -117,22 +117,8 @@ globalThis.PopupSingleton = globalThis.PopupSingleton || (() => {
 
         setText(statusHeading, noProviders ? noProvidersText : LangUtil.STATUS_HEADING_SECURE);
 
-        const localizedTemplate = LangUtil.PROVIDERS_ENABLED_COUNT;
-        const blankText = localizedTemplate.indexOf('___');
-
-        if (blankText === -1) {
-            setText(providerCount, localizedTemplate);
-        } else {
-            const textCount = localizedTemplate.slice(0, blankText) + enabledCount;
-            const remainder = localizedTemplate.slice(blankText + 3);
-            const blankRemainder = remainder.indexOf('___');
-
-            if (blankRemainder === -1) {
-                setText(providerCount, textCount + remainder);
-            } else {
-                setText(providerCount, textCount + remainder.slice(0, blankRemainder) + total + remainder.slice(blankRemainder + 3));
-            }
-        }
+        // Named placeholders let each locale put the enabled and total counts in its own order.
+        setText(providerCount, LangUtil.format('providersEnabledCount', [String(enabledCount), String(total)]));
     };
 
     const onSettingsButtonClick = () => {

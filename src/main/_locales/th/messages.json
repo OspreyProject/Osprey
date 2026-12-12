@@ -180,7 +180,15 @@
     "message": "ได้รับการป้องกัน"
   },
   "providersEnabledCount": {
-    "message": "เปิดใช้งานผู้ให้บริการ ___ จาก ___ ราย"
+    "message": "เปิดใช้งานผู้ให้บริการ $enabled$ จาก $total$ ราย",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "เปิดการตั้งค่า"

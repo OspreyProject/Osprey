@@ -180,7 +180,15 @@
     "message": "محافظت‌شده"
   },
   "providersEnabledCount": {
-    "message": "___ از ___ ارائه‌دهنده فعال"
+    "message": "$enabled$ از $total$ ارائه‌دهنده فعال",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "باز کردن تنظیمات"

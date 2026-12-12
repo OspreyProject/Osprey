@@ -180,7 +180,15 @@
     "message": "Protejat"
   },
   "providersEnabledCount": {
-    "message": "___ din ___ furnizori activați"
+    "message": "$enabled$ din $total$ furnizori activați",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Deschide setările"

@@ -180,7 +180,15 @@
     "message": "Védve"
   },
   "providersEnabledCount": {
-    "message": "___/___ szolgáltató engedélyezve"
+    "message": "$enabled$/$total$ szolgáltató engedélyezve",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Beállítások megnyitása"

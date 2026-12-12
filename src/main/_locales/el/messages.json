@@ -180,7 +180,15 @@
     "message": "Προστατευμένος"
   },
   "providersEnabledCount": {
-    "message": "___ από ___ πάροχοι ενεργοποιημένοι"
+    "message": "$enabled$ από $total$ πάροχοι ενεργοποιημένοι",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Άνοιγμα ρυθμίσεων"

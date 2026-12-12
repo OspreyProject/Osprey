@@ -180,7 +180,15 @@
     "message": "Được bảo vệ"
   },
   "providersEnabledCount": {
-    "message": "Đã bật ___ trong ___ nhà cung cấp"
+    "message": "Đã bật $enabled$ trong $total$ nhà cung cấp",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Mở cài đặt"

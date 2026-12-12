@@ -180,7 +180,15 @@
     "message": "Zaštićeno"
   },
   "providersEnabledCount": {
-    "message": "___ od ___ pružatelja omogućeno"
+    "message": "$enabled$ od $total$ pružatelja omogućeno",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Otvori postavke"

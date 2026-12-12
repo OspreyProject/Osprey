@@ -180,7 +180,15 @@
     "message": "Beschermd"
   },
   "providersEnabledCount": {
-    "message": "___ van ___ providers ingeschakeld"
+    "message": "$enabled$ van $total$ providers ingeschakeld",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Instellingen openen"

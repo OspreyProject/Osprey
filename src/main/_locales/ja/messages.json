@@ -180,7 +180,15 @@
     "message": "保護済み"
   },
   "providersEnabledCount": {
-    "message": "___ / ___ 個のプロバイダーが有効"
+    "message": "$enabled$ / $total$ 個のプロバイダーが有効",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "設定を開く"

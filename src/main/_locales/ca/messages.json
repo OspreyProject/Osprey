@@ -180,7 +180,15 @@
     "message": "Protegit"
   },
   "providersEnabledCount": {
-    "message": "___ de ___ proveïdors activats"
+    "message": "$enabled$ de $total$ proveïdors activats",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Obre la configuració"

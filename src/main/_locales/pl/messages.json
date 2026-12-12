@@ -180,7 +180,15 @@
     "message": "Chroniony"
   },
   "providersEnabledCount": {
-    "message": "Włączono ___ z ___ dostawców"
+    "message": "Włączono $enabled$ z $total$ dostawców",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Otwórz ustawienia"

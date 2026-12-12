@@ -180,7 +180,15 @@
     "message": "Geschützt"
   },
   "providersEnabledCount": {
-    "message": "___ von ___ Anbietern aktiviert"
+    "message": "$enabled$ von $total$ Anbietern aktiviert",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Einstellungen öffnen"

@@ -180,7 +180,15 @@
     "message": "محمي"
   },
   "providersEnabledCount": {
-    "message": "___ من ___ مزوّدين مفعّلين"
+    "message": "$enabled$ من $total$ مزوّدين مفعّلين",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "فتح الإعدادات"

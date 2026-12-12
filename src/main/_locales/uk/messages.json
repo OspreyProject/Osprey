@@ -180,7 +180,15 @@
     "message": "Захищено"
   },
   "providersEnabledCount": {
-    "message": "Увімкнено постачальників: ___ з ___"
+    "message": "Увімкнено постачальників: $enabled$ з $total$",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Відкрити налаштування"

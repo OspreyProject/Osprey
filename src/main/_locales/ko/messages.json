@@ -180,7 +180,15 @@
     "message": "보호됨"
   },
   "providersEnabledCount": {
-    "message": "___개 중 ___개 공급자 활성화됨"
+    "message": "$total$개 중 $enabled$개 공급자 활성화됨",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "설정 열기"

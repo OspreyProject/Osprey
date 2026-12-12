@@ -180,7 +180,15 @@
     "message": "Korunuyor"
   },
   "providersEnabledCount": {
-    "message": "___ sağlayıcıdan ___ tanesi etkin"
+    "message": "$total$ sağlayıcıdan $enabled$ tanesi etkin",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Ayarları aç"

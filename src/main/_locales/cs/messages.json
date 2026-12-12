@@ -180,7 +180,15 @@
     "message": "Chráněno"
   },
   "providersEnabledCount": {
-    "message": "___ z ___ poskytovatelů zapnuto"
+    "message": "$enabled$ z $total$ poskytovatelů zapnuto",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Otevřít nastavení"

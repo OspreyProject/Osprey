@@ -180,7 +180,15 @@
     "message": "Apsaugota"
   },
   "providersEnabledCount": {
-    "message": "Įjungta ___ iš ___ tiekėjų"
+    "message": "Įjungta $enabled$ iš $total$ tiekėjų",
+    "placeholders": {
+      "enabled": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
   "openSettings": {
     "message": "Atidaryti nustatymus"

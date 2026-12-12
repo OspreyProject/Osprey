@@ -54,7 +54,6 @@
         STATUS_HEADING_SECURE: 'statusHeadingSecure',
         STATUS_HEADING_NO_PROVIDERS: 'statusHeadingNoProviders',
         STATUS_ICON_ALT_PROTECTED: 'statusIconAltProtected',
-        PROVIDERS_ENABLED_COUNT: 'providersEnabledCount',
         OPEN_SETTINGS: 'openSettings',
         THEME_TOGGLE_LABEL: 'themeToggleLabel',
         TERMS_LINK: 'termsLink',
