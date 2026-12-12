@@ -1064,12 +1064,14 @@ const createEngineHarness = () => {
             },
             isNavigableHost: host => host !== 'blank.invalid',
             isInternalHostname: host => host === 'intranet.example',
+            // Like the real service, these take the URL as a string or as the parsed URL the scan holds.
             lookupValueForTarget: (url, target) => {
                 if (target === 'none') {
                     return '';
                 }
-                return target === 'hostname' ? new URL(url).hostname : url;
+                return target === 'hostname' ? new URL(url).hostname : String(url);
             },
+            normalizeLookupUrl: url => String(url),
         },
         OspreyRequestBuilder: {
             buildRequest: (provider, url) => ({

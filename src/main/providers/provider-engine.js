@@ -153,8 +153,39 @@ globalThis.OspreyProviderEngine = (() => {
         return failedResult;
     };
 
-    const fetchJsonResponse = async (provider, targetUrl, parentSignal) => {
-        const built = requestBuilder.buildRequest(provider, targetUrl, provider.state);
+    // The URL a scan checks, with the values every provider derives from it, so each is worked out
+    // once per scan rather than once per provider.
+    const createScanTarget = parsedUrl => ({
+        url: parsedUrl.toString(),
+        parsed: parsedUrl,
+        lookupUrl: undefined,
+        lookupKeys: new Map(),
+    });
+
+    const lookupKeyFor = (target, provider) => {
+        const lookupTarget = provider.lookupTarget || 'url';
+        let lookupKey = target.lookupKeys.get(lookupTarget);
+
+        if (lookupKey === undefined) {
+            lookupKey = urlService.lookupValueForTarget(target.parsed, lookupTarget);
+            target.lookupKeys.set(lookupTarget, lookupKey);
+        }
+        return lookupKey;
+    };
+
+    const lookupUrlFor = target => {
+        if (target.lookupUrl === undefined) {
+            target.lookupUrl = urlService.normalizeLookupUrl(target.parsed);
+        }
+        return target.lookupUrl;
+    };
+
+    const fetchJsonResponse = async (provider, target, parentSignal) => {
+        const built = requestBuilder.buildRequest(provider, target.url, provider.state, {
+            parsed: target.parsed,
+            lookupUrl: lookupUrlFor(target),
+            lookupKey: lookupKeyFor(target, provider),
+        });
         const timed = timedSignal.create(parentSignal, built.timeoutMs);
 
         try {
@@ -242,8 +273,9 @@ globalThis.OspreyProviderEngine = (() => {
         error === 'navigation-replaced' ||
         parentSignal?.aborted && parentSignal.reason === 'navigation-replaced';
 
-    const fetchProviderResult = async (provider, targetUrl, parentSignal, expirationSeconds, onResult, tabId, globalAllowMatched) => {
-        const lookupKey = urlService.lookupValueForTarget(targetUrl, provider.lookupTarget || 'url');
+    const fetchProviderResult = async (provider, target, parentSignal, expirationSeconds, onResult, tabId, globalAllowMatched) => {
+        const targetUrl = target.url;
+        const lookupKey = lookupKeyFor(target, provider);
 
         if (!lookupKey) {
             console.warn(`OspreyProviderEngine could not derive a lookup key for provider '${provider.id}' and URL '${targetUrl}'`);
@@ -258,7 +290,7 @@ globalThis.OspreyProviderEngine = (() => {
         let finalOutcome = null;
 
         try {
-            const data = await fetchJsonResponse(provider, targetUrl, parentSignal);
+            const data = await fetchJsonResponse(provider, target, parentSignal);
 
             const outcome = provider.kind === 'proxy_builtin' ?
                 resolveProxyBuiltinOutcome(provider, data) :
@@ -281,7 +313,8 @@ globalThis.OspreyProviderEngine = (() => {
         }
     };
 
-    const fetchSharedProviderResults = async (providers, targetUrl, parentSignal, expirationSeconds, onResult, tabId, globalAllowMatched) => {
+    const fetchSharedProviderResults = async (providers, target, parentSignal, expirationSeconds, onResult, tabId, globalAllowMatched) => {
+        const targetUrl = target.url;
         const providersLen = providers.length;
 
         /* c8 ignore next 2 -- scanUrl creates a group only when adding its first member, and retries pass one provider */
@@ -297,7 +330,7 @@ globalThis.OspreyProviderEngine = (() => {
         try {
             for (let i = 0; i < providersLen; i++) {
                 const provider = providers[i];
-                const lookupKey = urlService.lookupValueForTarget(targetUrl, provider.lookupTarget || 'url');
+                const lookupKey = lookupKeyFor(target, provider);
 
                 if (!lookupKey) {
                     console.warn(`OspreyProviderEngine could not derive a lookup key for provider '${provider.id}' and URL '${targetUrl}'`);
@@ -310,7 +343,7 @@ globalThis.OspreyProviderEngine = (() => {
                     provider, lookupKey, targetUrl, onResult, globalAllowMatched, parentSignal,
                     pendingReplays,
                     () => fetchSharedProviderResults(
-                        [provider], targetUrl, parentSignal, expirationSeconds, onResult, tabId, globalAllowMatched
+                        [provider], target, parentSignal, expirationSeconds, onResult, tabId, globalAllowMatched
                     ),
                 )) {
                     continue;
@@ -337,7 +370,7 @@ globalThis.OspreyProviderEngine = (() => {
         }
 
         try {
-            const data = await fetchJsonResponse(activeProviders[0], targetUrl, parentSignal);
+            const data = await fetchJsonResponse(activeProviders[0], target, parentSignal);
             const computedOutcomes = [];
             const cacheStorePayload = [];
 
@@ -468,14 +501,14 @@ globalThis.OspreyProviderEngine = (() => {
         const controller = new AbortController();
         abortControllers.set(tabId, controller);
 
-        const targetUrl = parsedUrl.toString();
+        const target = createScanTarget(parsedUrl);
         const globalAllowMatched = managedDecision.allowed || await cacheService.matchesGlobalPattern(parsedUrl);
         const tasks = [];
 
         for (const element of individualProviders) {
             tasks.push(fetchProviderResult(
                 element,
-                targetUrl,
+                target,
                 controller.signal,
                 expirationSeconds,
                 onResult,
@@ -487,7 +520,7 @@ globalThis.OspreyProviderEngine = (() => {
         for (const group of sharedGroups.values()) {
             tasks.push(fetchSharedProviderResults(
                 group,
-                targetUrl,
+                target,
                 controller.signal,
                 expirationSeconds,
                 onResult,

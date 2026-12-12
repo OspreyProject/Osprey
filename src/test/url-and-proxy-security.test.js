@@ -150,6 +150,83 @@ test('a cached verdict for one query cannot skip a lookup for another query', as
     assert.equal(allowed.has('https://evil.example/login?page=paypal'), false);
 });
 
+test('a scan parses the URL the same number of times however many providers check it', async () => {
+    const scan = async providerCount => {
+        let parses = 0;
+        const requests = [];
+        const keys = [];
+        class CountingURL extends URL {
+            constructor(...args) {
+                super(...args);
+                parses++;
+            }
+        }
+        const context = vm.createContext({
+            URL: CountingURL,
+            AbortController,
+            console: {info() {}, debug() {}, warn() {}},
+            fetch: async (url, options) => {
+                requests.push({url, body: options.body});
+                return {ok: true, json: async () => ({result: 'allowed'})};
+            },
+            OspreyBrowserAPI: {safeRuntimeURL: path => `chrome-extension://test/${path}`},
+            OspreyProtectionResult: {
+                resultTypes: {ALLOWED: 'allowed', FAILED: 'failed', WAITING: 'waiting', MALICIOUS: 'malicious'},
+                blockingResults: new Set(['malicious']),
+                fromProviderString: value => value,
+                create: value => value,
+            },
+            OspreyTimedSignal: {create: signal => ({signal, cleanup() {}})},
+            OspreyCacheService: {
+                getManagedListDecision: async () => ({blocked: false, allowed: false}),
+                matchesGlobalPattern: async () => false,
+                getBlockedEntry: async () => null,
+                getAllowedEntry: async (_, key) => {
+                    keys.push(key);
+                    return null;
+                },
+                markAllowed: async () => {},
+                markBlocked: async () => {},
+                storeOutcomes: async () => {},
+                markProcessing() {},
+                clearProcessing() {},
+                clearProcessingByTab() {},
+            },
+        });
+        load(context, 'platform/url-service.js');
+        load(context, 'platform/request-builder.js');
+        load(context, 'providers/provider-engine.js');
+
+        const providers = Array.from({length: providerCount}, (_, i) => i % 2 === 0 ? {
+            id: `proxy${i}`, displayName: 'Proxy', kind: 'proxy_builtin', lookupTarget: i % 4 === 0 ? 'url' : 'hostname',
+            proxyBaseUrl: 'https://api.osprey.ac', endpoint: `lookup${i}`, state: {enabled: true},
+        } : {
+            id: `direct${i}`, displayName: 'Direct', kind: 'direct_static', lookupTarget: i % 4 === 1 ? 'url' : 'hostname',
+            request: {urlTemplate: `https://feed${i}.example/?u={url}&v={lookupValue}&h={hostname}`},
+            state: {enabled: true},
+        });
+        await context.OspreyProviderEngine.scanUrl({
+            // handleNavigation passes the normalized URL.
+            tabId: 1, url: 'https://evil.example/login?id=1', providers, expirationSeconds: 60, onResult() {},
+        });
+        return {parses, requests, keys};
+    };
+
+    const one = await scan(1);
+    const many = await scan(12);
+    assert.equal(many.requests.length, 12);
+    assert.equal(many.parses, one.parses, `${many.parses} parses for 12 providers, ${one.parses} for one`);
+
+    // Each provider still gets its own lookup value.
+    assert.deepEqual([...new Set(many.keys)].sort(), ['evil.example', 'https://evil.example/login?id=1']);
+    assert.deepEqual(JSON.parse(many.requests[0].body), {url: 'https://evil.example/login'});
+    const direct = new URL(many.requests[1].url);
+    assert.deepEqual([direct.searchParams.get('u'), direct.searchParams.get('v'), direct.searchParams.get('h')],
+        ['https://evil.example/login', 'https://evil.example/login', 'evil.example']);
+    const directByHost = new URL(many.requests[3].url);
+    assert.equal(directByHost.searchParams.get('v'), 'evil.example');
+});
+
 test('proxy overrides require HTTPS even on private networks', async () => {
     let override = 'http://public-host.example:8080/path';
     const definition = {

@@ -63,7 +63,7 @@ globalThis.OspreyRequestBuilder = (() => {
         });
     };
 
-    const buildProxyRequest = (provider, url, providerState = {}) => {
+    const buildProxyRequest = (provider, url, providerState = {}, prepared = null) => {
         const base = String(provider.proxyBaseUrl || '');
         const end = String(provider.endpoint || '');
 
@@ -91,16 +91,16 @@ globalThis.OspreyRequestBuilder = (() => {
                 method: 'POST',
                 headers,
                 body: JSON.stringify({
-                    url: urlService.normalizeLookupUrl(url),
+                    url: prepared ? prepared.lookupUrl : urlService.normalizeLookupUrl(url),
                 }),
             },
             timeoutMs: providerState.requestTimeoutMs > 0 ? providerState.requestTimeoutMs : 7000,
-            lookupKey: urlService.lookupValueForTarget(url, provider.lookupTarget),
+            lookupKey: prepared ? prepared.lookupKey : urlService.lookupValueForTarget(url, provider.lookupTarget),
         };
     };
 
-    const buildDirectRequest = (provider, url, apiKey = '', providerState = {}) => {
-        const parsed = urlService.parseHttpUrl(url);
+    const buildDirectRequest = (provider, url, apiKey = '', providerState = {}, prepared = null) => {
+        const parsed = prepared ? prepared.parsed : urlService.parseHttpUrl(url);
 
         if (!parsed) {
             console.warn(`OspreyRequestBuilder rejected an invalid direct request URL for provider '${provider?.id || 'unknown'}'`);
@@ -108,9 +108,9 @@ globalThis.OspreyRequestBuilder = (() => {
         }
 
         const request = provider.request || {};
-        const normUrl = urlService.normalizeLookupUrl(parsed);
+        const normUrl = prepared ? prepared.lookupUrl : urlService.normalizeLookupUrl(parsed);
         const hostname = parsed.hostname;
-        const lookupKey = urlService.lookupValueForTarget(parsed, provider.lookupTarget || 'url');
+        const lookupKey = prepared ? prepared.lookupKey : urlService.lookupValueForTarget(parsed, provider.lookupTarget || 'url');
         const lookupValue = provider.lookupTarget === 'hostname' ? lookupKey : normUrl;
 
         const reqHeaders = request.headers;
@@ -162,10 +162,12 @@ globalThis.OspreyRequestBuilder = (() => {
         };
     };
 
-    const buildRequest = (provider, url, providerState = {}) =>
+    // A scan passes `prepared` ({parsed, lookupUrl, lookupKey} for `url`), worked out once for every
+    // provider; without it the values are derived from `url` here.
+    const buildRequest = (provider, url, providerState = {}, prepared = null) =>
         provider.kind === 'proxy_builtin' ?
-            buildProxyRequest(provider, url, providerState) :
-            buildDirectRequest(provider, url, providerState.apiKey || '', providerState);
+            buildProxyRequest(provider, url, providerState, prepared) :
+            buildDirectRequest(provider, url, providerState.apiKey || '', providerState, prepared);
 
     return Object.freeze({
         buildRequest,

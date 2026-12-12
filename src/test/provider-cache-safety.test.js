@@ -90,7 +90,9 @@ const createEngine = ({shared = false, proxy = false, categories = null, realRes
             isAcceptableHost: () => true,
             isNavigableHost: () => true,
             isInternalHostname: () => false,
-            lookupValueForTarget: url => url,
+            // Like the real service, these take the URL as a string or as the parsed URL the scan holds.
+            lookupValueForTarget: url => String(url),
+            normalizeLookupUrl: url => String(url),
         },
         OspreyProtectionResult: {
             resultTypes: {
