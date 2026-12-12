@@ -185,10 +185,14 @@ globalThis.OspreyDomainIntel = (() => {
         return String.fromCodePoint(...output);
     };
 
+    // RFC 1035 caps a DNS label at 63 octets, so a longer one never resolves. URL parsing still
+    // accepts it, and decoding costs the square of its length, so it is kept as-is.
+    const maxLabelLength = 63;
+
     const decodeHost = hostname => {
         const lower = String(hostname || '').toLowerCase();
         return lower.split('.').map(label => {
-            if (!label.startsWith('xn--')) {
+            if (!label.startsWith('xn--') || label.length > maxLabelLength) {
                 return label;
             }
 

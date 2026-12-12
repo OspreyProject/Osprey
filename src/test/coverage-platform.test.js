@@ -1051,6 +1051,50 @@ test('domain-intel keeps analyzing a host whose punycode label decodes past the 
     }
 });
 
+test('domain-intel leaves a punycode label longer than DNS allows undecoded', () => {
+    const context = vm.createContext({});
+    let largest = 0;
+
+    context.recordDecode = count => {
+        largest = Math.max(largest, count);
+    };
+    vm.runInContext(`{
+        const fromCodePoint = String.fromCodePoint;
+        String.fromCodePoint = (...codePoints) => {
+            recordDecode(codePoints.length);
+            return fromCodePoint(...codePoints);
+        };
+    }`, context);
+    load(context, 'platform/domain-intel.js');
+    const intel = context.OspreyDomainIntel;
+
+    // Chrome parses a host with this label, and decoding grows with the square of its length.
+    const longLabel = `xn--${'a'.repeat(3000)}`;
+    assert.equal(new URL(`https://${longLabel}.example/`).hostname, `${longLabel}.example`);
+    assert.equal(intel.analyze(`${longLabel}.example`, ['paypal.com']), null);
+    assert.equal(largest, 0, 'the over-long label is not decoded');
+
+    // The rest of the host is still compared against the protected domains.
+    assert.deepEqual(plain(intel.analyze(`${longLabel}.paypall.com`, ['paypal.com'])),
+        {kind: 'protected_lookalike', target: 'paypal.com', detail: 'edit_distance'});
+
+    // A 63-character label, the DNS limit, is still decoded; one more character is not.
+    const labelOfLength = length => {
+        for (let k = 1; k < 80; k++) {
+            const ascii = domainToASCII(`а${'b'.repeat(k)}.example`).split('.')[0];
+
+            if (ascii.length === length) {
+                return {ascii, unicode: `а${'b'.repeat(k)}`};
+            }
+        }
+        throw new Error(`no label of length ${length}`);
+    };
+    const atLimit = labelOfLength(63);
+    assert.deepEqual(plain(intel.analyze(`${atLimit.ascii}.example`, [])),
+        {kind: 'mixed_script', target: '', detail: atLimit.unicode});
+    assert.equal(intel.analyze(`${labelOfLength(64).ascii}.example`, []), null);
+});
+
 test('domain-intel analyze reports DGA-shaped hostnames as a signal', () => {
     const intel = loadDomainIntel();
     const signal = intel.analyze('xkqzjvbwtrplm.com', ['paypal.com']);
