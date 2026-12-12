@@ -875,25 +875,23 @@ globalThis.OspreyCacheService = (() => {
         return {host, pathPrefix, includeSubdomains, hadQueryOrFragment};
     };
 
-    const hostMatchesPattern = (urlHost, pattern) =>
-        urlHost === pattern.host || (pattern.includeSubdomains && urlHost.endsWith(`.${pattern.host}`));
+    const matchesPatternPath = (path, pattern) =>
+        !pattern.pathPrefix || path === pattern.pathPrefix || path.startsWith(`${pattern.pathPrefix}/`);
 
-    const matchesManagedPattern = (parsedUrl, pattern) => {
-        const urlHost = urlService.canonicalizeHostname(parsedUrl.hostname);
+    // Patterns grouped by host, so a decision looks up only the URL's host and its parent domains.
+    const indexPatterns = patterns => {
+        const byHost = new Map();
 
-        if (!hostMatchesPattern(urlHost, pattern)) {
-            return false;
-        }
+        for (const pattern of patterns) {
+            const list = byHost.get(pattern.host);
 
-        if (pattern.pathPrefix) {
-            /* c8 ignore next -- parsedUrl comes from parseHttpUrl, and an http(s) URL's pathname is never empty */
-            const path = (parsedUrl.pathname || '/').toLowerCase();
-
-            if (path !== pattern.pathPrefix && !path.startsWith(`${pattern.pathPrefix}/`)) {
-                return false;
+            if (list) {
+                list.push(pattern);
+            } else {
+                byHost.set(pattern.host, [pattern]);
             }
         }
-        return true;
+        return byHost;
     };
 
     // An entry that names no valid host is dropped, with a warning so the admin can find it.
@@ -911,7 +909,7 @@ globalThis.OspreyCacheService = (() => {
         const config = policyService ? await policyService.getManagedListConfig() : null;
 
         if (!config) {
-            return {allow: [], block: [], disableUserAllowlist: false};
+            return {allow: new Map(), block: new Map(), disableUserAllowlist: false};
         }
 
         if (parsedManagedCache !== null && parsedManagedCache.source === config) {
@@ -921,17 +919,17 @@ globalThis.OspreyCacheService = (() => {
         const parsed = {
             source: config,
             // Dropping the query would widen an allow entry, so such entries are ignored instead.
-            allow: config.allowlist.map(parseManagedPattern).filter(pattern => {
+            allow: indexPatterns(config.allowlist.map(parseManagedPattern).filter(pattern => {
                 if (pattern?.hadQueryOrFragment) {
                     console.warn('OspreyCacheService ignoring managed allowlist entry with a query or fragment');
                     return false;
                 }
                 return keepParsedPattern(pattern);
-            }),
+            })),
             // Blocklist entries always cover subdomains: matching more is the safe direction for a
             // block, and it keeps deployments written before exact-host matching fully covered.
-            block: config.blocklist.map(parseManagedPattern).filter(keepParsedPattern)
-                .map(pattern => ({...pattern, includeSubdomains: true})),
+            block: indexPatterns(config.blocklist.map(parseManagedPattern).filter(keepParsedPattern)
+                .map(pattern => ({...pattern, includeSubdomains: true}))),
             disableUserAllowlist: config.disableUserAllowlist === true,
         };
 
@@ -939,13 +937,34 @@ globalThis.OspreyCacheService = (() => {
         return parsed;
     };
 
-    const matchesPatternList = (parsedUrl, patterns) => {
-        for (const pattern of patterns) {
-            if (matchesManagedPattern(parsedUrl, pattern)) {
-                return true;
-            }
+    // A pattern matches its own host, and with includeSubdomains also every host under it, so only
+    // the URL's host and the suffixes after each of its dots can name a matching pattern.
+    const matchesPatternIndex = (urlHost, path, byHost) => {
+        if (byHost.size === 0) {
+            return false;
         }
-        return false;
+
+        let suffix = urlHost;
+
+        for (;;) {
+            const patterns = byHost.get(suffix);
+
+            if (patterns) {
+                for (const pattern of patterns) {
+                    if ((suffix === urlHost || pattern.includeSubdomains) && matchesPatternPath(path, pattern)) {
+                        return true;
+                    }
+                }
+            }
+
+            const nextDot = suffix.indexOf('.');
+
+            if (nextDot === -1) {
+                return false;
+            }
+
+            suffix = suffix.slice(nextDot + 1);
+        }
     };
 
     const getManagedListDecision = async url => {
@@ -956,10 +975,13 @@ globalThis.OspreyCacheService = (() => {
         }
 
         const managed = await getParsedManaged();
+        const urlHost = urlService.canonicalizeHostname(parsed.hostname);
+        /* c8 ignore next -- parsed comes from parseHttpUrl, and an http(s) URL's pathname is never empty */
+        const path = (parsed.pathname || '/').toLowerCase();
 
         return {
-            blocked: matchesPatternList(parsed, managed.block),
-            allowed: matchesPatternList(parsed, managed.allow),
+            blocked: matchesPatternIndex(urlHost, path, managed.block),
+            allowed: matchesPatternIndex(urlHost, path, managed.allow),
         };
     };
 

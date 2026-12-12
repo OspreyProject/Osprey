@@ -223,7 +223,7 @@ const createConsole = () => {
 
 const createCache = ({
     records = new Map(), idb = {}, openFailures = [], txFailures = [], local = {}, storage = {},
-    managed = null, restrictions = {}, policy = true, notification,
+    managed = null, restrictions = {}, policy = true, notification, wrapUrlService,
 } = {}) => {
     const fake = createFakeIdb({records, ...idb});
     fake.ctl.openFailures.push(...openFailures);
@@ -289,6 +289,11 @@ const createCache = ({
         OspreyNotificationService: notification,
     });
     load(context, 'platform/url-service.js');
+
+    if (wrapUrlService) {
+        context.OspreyUrlService = wrapUrlService(context.OspreyUrlService);
+    }
+
     load(context, 'state/cache-service.js');
     return {
         cache: context.OspreyCacheService, ctl: fake.ctl, records, timers, clock, logs, intervals,
@@ -816,6 +821,43 @@ test('cache: a worker start that never uses the cache reads nothing, and the fir
     h.timers.fire();
     await settle();
     assert.deepEqual(Object.keys(storedProvider(h.records, 'a').blocked), ['live']);
+});
+
+test('cache: a managed list decision canonicalizes the URL host once, however long the lists are', async () => {
+    let canonicalized = 0;
+    const h = createCache({
+        managed: {
+            allowlist: [...Array.from({length: 1000}, (_, i) => `a${i}.example/path`), '*.wild.example', 'a500.example/second'],
+            blocklist: Array.from({length: 1000}, (_, i) => `b${i}.example`),
+            disableUserAllowlist: false,
+        },
+        wrapUrlService: real => ({
+            ...real,
+            canonicalizeHostname: host => {
+                canonicalized++;
+                return real.canonicalizeHostname(host);
+            },
+        }),
+    });
+    // The lists are parsed on the first decision.
+    assert.equal((await h.cache.getManagedListDecision('https://www.x.b999.example/a')).blocked, true);
+
+    canonicalized = 0;
+    const decide = async url => plain(await h.cache.getManagedListDecision(url));
+    assert.deepEqual(await decide('https://x.b5.example/a'), {blocked: true, allowed: false});
+    assert.ok(canonicalized <= 1, `canonicalized ${canonicalized} times for one decision`);
+
+    // Blocklist entries cover subdomains; allowlist entries match their exact host and path prefix.
+    assert.deepEqual(await decide('https://b5.example/'), {blocked: true, allowed: false});
+    assert.deepEqual(await decide('https://b5.example.evil.test/'), {blocked: false, allowed: false});
+    assert.deepEqual(await decide('https://a500.example/path/x'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://a500.example/other'), {blocked: false, allowed: false});
+    // A second entry for the same host is matched too.
+    assert.deepEqual(await decide('https://a500.example/second/z'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://sub.a500.example/path'), {blocked: false, allowed: false});
+    assert.deepEqual(await decide('https://deep.sub.wild.example/'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://wild.example/'), {blocked: false, allowed: true});
+    assert.deepEqual(await decide('https://notwild.example/'), {blocked: false, allowed: false});
 });
 
 test('cache: inserting into a full map sweeps for expired entries only once one can have expired', async () => {
