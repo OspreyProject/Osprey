@@ -315,8 +315,6 @@ test('notification reset after allowlisting a host also reverts its subdomains',
                     },
                 },
             },
-        },
-        OspreyBrowserAPI: {
             storage: {
                 local: {
                     get: (_, done) => done({osprey_notification_origins: {...registry}}),

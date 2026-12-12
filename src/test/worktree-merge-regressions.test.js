@@ -55,17 +55,6 @@ test('notification registry is never rewritten when it could not be read', async
     const settings = [];
     const context = vm.createContext({
         URL, console,
-        OspreyBrowserAPI: {
-            storage: {
-                local: {
-                    get: (_, callback) => callback(registryReadable ? {osprey_notification_origins: {}} : undefined),
-                    set: (_, callback) => {
-                        writes++;
-                        callback();
-                    },
-                }
-            }
-        },
         chrome: {
             runtime: {lastError: null},
             contentSettings: {
@@ -75,10 +64,19 @@ test('notification registry is never rewritten when it could not be read', async
                         callback();
                     },
                 }
-            }
+            },
+            storage: {
+                local: {
+                    get: (_, callback) => callback(registryReadable ? {osprey_notification_origins: {}} : undefined),
+                    set: (_, callback) => {
+                        writes++;
+                        callback();
+                    },
+                }
+            },
         },
     });
-    context.OspreyBrowserAPI.storage.local.get = (_, callback) => {
+    context.chrome.storage.local.get = (_, callback) => {
         context.chrome.runtime.lastError = registryReadable ? null : {message: 'read failed'};
         callback(registryReadable ? {osprey_notification_origins: {}} : undefined);
     };

@@ -66,8 +66,8 @@ const chromeNotification = ({registry = {}, contentSet, storageGet, storageSet} 
                     }),
                 },
             },
+            storage: {local},
         },
-        OspreyBrowserAPI: {storage: {local}},
     };
     return {globals, settings, writes, runtime, local};
 };
@@ -104,8 +104,6 @@ test('notification: uses browser.contentSettings and promise-style storage when 
                     },
                 },
             },
-        },
-        OspreyBrowserAPI: {
             storage: {
                 local: {
                     // A promise-style get that resolves nothing reads as an empty registry.
@@ -124,10 +122,11 @@ test('notification: uses browser.contentSettings and promise-style storage when 
     assert.deepEqual(Object.keys(stored[registryKey]), ['http://scam.example:8080/*']);
 });
 
-test('notification: falls back to chrome.storage.local when the browser API wrapper has no storage', async () => {
+test('notification: keeps its registry in chrome.storage.local next to the real browser API wrapper', async () => {
     const settings = [];
     let written = null;
-    const service = loadNotification({
+    const context = vm.createContext({
+        URL,
         chrome: {
             runtime: {},
             contentSettings: {
@@ -150,6 +149,10 @@ test('notification: falls back to chrome.storage.local when the browser API wrap
             },
         },
     });
+    // Production loads the wrapper first; the service must not depend on a storage area it lacks.
+    load(context, 'shared/browser-api.js');
+    load(context, 'state/notification-service.js');
+    const service = context.OspreyNotificationService;
 
     assert.deepEqual(copy(await service.blockForUrl('https://scam.example/')), {ok: true});
     assert.deepEqual(settings, ['block']);
@@ -217,8 +220,8 @@ test('notification: never blocks when the registry cannot be read', async () => 
                         },
                     },
                 },
+                ...local.storage === undefined && 'storage' in local ? {} : {storage: {local}},
             },
-            OspreyBrowserAPI: local.storage === undefined && 'storage' in local ? {} : {storage: {local}},
         };
         const service = loadNotification(globals);
 

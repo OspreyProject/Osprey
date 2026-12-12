@@ -25,11 +25,12 @@
  * chrome.contentSettings; the service feature-detects and degrades, recording once.
  */
 globalThis.OspreyNotificationService = (() => {
-    const browserAPI = globalThis.OspreyBrowserAPI;
     const storageKey = 'osprey_notification_origins';
 
+    // The registry calls pass callbacks and read chrome.runtime.lastError, so they use the host
+    // namespaces directly; OspreyBrowserAPI exposes only promise helpers, not a storage area.
     const contentSettings = () => globalThis.chrome?.contentSettings || globalThis.browser?.contentSettings;
-    const storage = () => browserAPI?.storage?.local || globalThis.chrome?.storage?.local;
+    const storage = () => globalThis.chrome?.storage?.local || globalThis.browser?.storage?.local;
 
     let unavailableLogged = false;
     let queue = Promise.resolve();

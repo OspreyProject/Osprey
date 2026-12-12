@@ -337,7 +337,7 @@ test('notification service records unsupported browsers and resets only tracked 
     let registry = {};
     const context = vm.createContext({
         URL, console,
-        OspreyBrowserAPI: {
+        chrome: {
             storage: {
                 local: {
                     get: (_, callback) => callback({osprey_notification_origins: registry}),
@@ -358,14 +358,12 @@ test('notification service records unsupported browsers and resets only tracked 
     const service = context.OspreyNotificationService;
     assert.equal((await service.blockForUrl('https://www.example.com:8443/path')).reason, 'unsupported');
     assert.deepEqual(recorded, ['notification_protection_unavailable']);
-    context.chrome = {
-        contentSettings: {
-            notifications: {
-                set: (entry, callback) => {
-                    settings.push(entry);
-                    callback();
-                },
-            }
+    context.chrome.contentSettings = {
+        notifications: {
+            set: (entry, callback) => {
+                settings.push(entry);
+                callback();
+            },
         }
     };
     await service.blockForUrl('https://www.example.com:8443/path');
