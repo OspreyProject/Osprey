@@ -62,9 +62,12 @@ globalThis.OspreyProtectionResult = (() => {
         'dynamic_dns',
     ]));
 
+    // Every blocking result must be ranked, or mostSevere drops it and a categorized proxy
+    // verdict of that type falls through to allowed.
     const blockingSeverityOrder = Object.freeze([
         'phishing',
         'malicious',
+        'lookalike',
         'suspicious',
         'newly_registered',
         'dynamic_dns',

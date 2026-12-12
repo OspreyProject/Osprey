@@ -25,7 +25,7 @@ const deferred = () => {
 };
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-const createEngine = ({shared = false, proxy = false, categories = null} = {}) => {
+const createEngine = ({shared = false, proxy = false, categories = null, realResults = false} = {}) => {
     const requests = [];
     const allowed = [];
     const blocked = [];
@@ -96,6 +96,10 @@ const createEngine = ({shared = false, proxy = false, categories = null} = {}) =
             },
         },
     });
+    if (realResults) {
+        load(context, 'platform/protection-result.js');
+    }
+
     load(context, 'providers/provider-engine.js');
     const providers = (shared ? ['a', 'b'] : ['a']).map(id => ({
         id, displayName: id, kind: proxy ? 'proxy_builtin' : 'direct',
@@ -133,6 +137,25 @@ test('proxy failures are emitted but not cached as allowed', async () => {
     engine.requests[1].resolve({ok: true, json: async () => ({result: 'malicious'})});
     await retry;
     assert.deepEqual(engine.results.get(2).map(result => result.result), ['malicious']);
+});
+
+test('a lookalike proxy verdict blocks whether or not the provider has block categories', async () => {
+    for (const categories of [null, {newly_registered: false}]) {
+        const engine = createEngine({proxy: true, categories, realResults: true});
+        const scan = engine.scan(1);
+        await tick();
+        engine.requests[0].resolve({ok: true, json: async () => ({result: 'lookalike'})});
+        await scan;
+        const label = JSON.stringify(categories);
+        assert.deepEqual(engine.results.get(1).map(result => result.result), ['lookalike'], label);
+        assert.equal(engine.results.get(1)[0].isBlocking, true, label);
+        assert.deepEqual(engine.blocked.map(entry => entry.result), ['lookalike'], label);
+        assert.equal(engine.allowed.length, 0, label);
+    }
+
+    // Every blocking result has a severity rank, so none can drop out of mostSevere.
+    const {blockingResults, blockingSeverityOrder} = createEngine({realResults: true}).context.OspreyProtectionResult;
+    assert.deepEqual([...blockingResults].filter(result => !blockingSeverityOrder.includes(result)), []);
 });
 
 test('allowlist matches do not write provider verdicts and removal triggers a scan', async () => {
