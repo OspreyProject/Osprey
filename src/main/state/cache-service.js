@@ -807,6 +807,13 @@ globalThis.OspreyCacheService = (() => {
         return record;
     });
 
+    // A user exclusion that DisableUserAllowlist hides is still stored, so a verdict cached for
+    // the same lookup must not replace it: it applies again once the policy is lifted.
+    const isActiveUserExclusion = (provider, lookupKey, now) => {
+        const entry = provider?.allowed.get(lookupKey);
+        return Boolean(entry?.userAllowed && entry.exp >= now);
+    };
+
     const markAllowed = async (providerId, lookupKey, expirationSeconds, userAllowed = false) => {
         if (userAllowed) {
             const restrictions = await policyService.getActionRestrictions();
@@ -814,6 +821,8 @@ globalThis.OspreyCacheService = (() => {
             if (restrictions.disableUserAllowlist || restrictions.lockUserAllowlist) {
                 return {ok: false, reason: 'managed'};
             }
+        } else if (isActiveUserExclusion((await getSnapshot()).providers.get(providerId), lookupKey, Date.now())) {
+            return;
         }
         return baseMarkAllowed(providerId, lookupKey, expirationSeconds, userAllowed);
     };
@@ -1176,14 +1185,18 @@ globalThis.OspreyCacheService = (() => {
             }
 
             const providerRecord = ensureProvider(snapshot, providerId);
+            const keepExclusion = isActiveUserExclusion(providerRecord, lookupKey, now);
 
-            providerRecord.allowed.delete(lookupKey);
+            if (!keepExclusion) {
+                providerRecord.allowed.delete(lookupKey);
+            }
+
             providerRecord.blocked.delete(lookupKey);
 
             if (protectionResult.blockingResults.has(entry?.outcome)) {
                 providerRecord.blocked.set(lookupKey, {exp: expiry, result: entry.outcome});
                 boundEntryMap(providerRecord.blocked, now);
-            } else {
+            } else if (!keepExclusion) {
                 providerRecord.allowed.set(lookupKey, {exp: expiry});
                 boundEntryMap(providerRecord.allowed, now);
             }

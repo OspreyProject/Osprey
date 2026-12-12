@@ -193,15 +193,16 @@ globalThis.OspreyProviderEngine = (() => {
             return false;
         }
 
-        const blockedEntry = await cacheService.getBlockedEntry(provider.id, lookupKey);
+        // A user exclusion outranks a verdict cached while DisableUserAllowlist hid it
+        // (getAllowedEntry returns null for it while that policy is on).
+        const allowedEntry = await cacheService.getAllowedEntry(provider.id, lookupKey);
+        const blockedEntry = allowedEntry?.userAllowed ? null : await cacheService.getBlockedEntry(provider.id, lookupKey);
 
         if (blockedEntry?.result) {
             console.debug(`[${provider.displayName}] URL is already blocked: ${targetUrl}`);
             emitResult(provider, targetUrl, blockedEntry.result, onResult);
             return false;
         }
-
-        const allowedEntry = await cacheService.getAllowedEntry(provider.id, lookupKey);
 
         if (allowedEntry) {
             console.debug(`[${provider.displayName}] URL is already allowed: ${targetUrl}`);

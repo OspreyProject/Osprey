@@ -158,6 +158,16 @@ test('a lookalike proxy verdict blocks whether or not the provider has block cat
     assert.deepEqual([...blockingResults].filter(result => !blockingSeverityOrder.includes(result)), []);
 });
 
+test('an active user exclusion wins over a verdict cached while the allowlist was disabled', async () => {
+    const engine = createEngine();
+    const url = 'https://evil.example/';
+    engine.blocked.push({key: url, result: 'malicious'});
+    engine.allowed.push({key: url, userAllowed: true});
+    await engine.scan(1, url);
+    assert.deepEqual(engine.results.get(1).map(result => result.result), ['allowed']);
+    assert.equal(engine.requests.length, 0);
+});
+
 test('allowlist matches do not write provider verdicts and removal triggers a scan', async () => {
     const engine = createEngine();
     engine.setAllowlisted(true);
@@ -325,7 +335,7 @@ const createCacheService = (records, managedListConfig = null) => {
         OspreyUrlService: {},
         OspreyProtectionResult: {resultTypes: {FAILED: 'failed'}, blockingResults: new Set(['malicious'])},
         OspreyPolicyService: {
-            getManagedListConfig: async () => managedListConfig,
+            getManagedListConfig: async () => typeof managedListConfig === 'function' ? managedListConfig() : managedListConfig,
             getActionRestrictions: async () => ({disableUserAllowlist: false, lockUserAllowlist: false}),
         },
     });
@@ -384,6 +394,44 @@ test('a block-category change clears cached verdicts but keeps the user exclusio
     assert.deepEqual(Object.keys(records.get('osprey_cache::p::a').allowed), ['user']);
     assert.deepEqual(Object.keys(records.get('osprey_cache::p::a').blocked), []);
     assert.equal(records.has('osprey_cache::p::b'), false);
+});
+
+test('verdicts cached while DisableUserAllowlist hides an exclusion keep it for when the policy is lifted', async () => {
+    const future = Date.now() + 600000;
+    const records = new Map([
+        ['osprey_cache', {version: 3, providerIds: ['a'], globalAllowPatterns: []}],
+        ['osprey_cache::p::a', {
+            allowed: {
+                direct: {exp: future, userAllowed: true},
+                shared: {exp: future, userAllowed: true},
+                sharedBlock: {exp: future, userAllowed: true},
+            },
+            blocked: {},
+        }],
+    ]);
+    let policy = {allowlist: [], blocklist: [], disableUserAllowlist: true};
+    const cache = createCacheService(records, () => policy);
+    assert.equal(await cache.getAllowedEntry('a', 'direct'), null);
+
+    // The hidden exclusions are looked up again, and the fresh verdicts are cached
+    // (provider-engine finalizeProviderResult, and storeOutcomes for shared requests).
+    await cache.markAllowed('a', 'direct', 60);
+    await cache.storeOutcomes([
+        {providerId: 'a', lookupKey: 'shared', outcome: 'allowed'},
+        {providerId: 'a', lookupKey: 'sharedBlock', outcome: 'malicious'},
+    ], 60);
+    assert.equal((await cache.getBlockedEntry('a', 'sharedBlock'))?.result, 'malicious');
+
+    policy = {allowlist: [], blocklist: [], disableUserAllowlist: false};
+
+    for (const key of ['direct', 'shared', 'sharedBlock']) {
+        const entry = await cache.getAllowedEntry('a', key);
+        assert.equal(entry?.userAllowed, true, key);
+        assert.equal(entry.exp, future, key);
+    }
+
+    assert.deepEqual(Array.from((await cache.listExclusions()).providers.a ?? [], entry => entry.lookupKey).sort(),
+        ['direct', 'shared', 'sharedBlock']);
 });
 
 test('capacity eviction drops cached verdicts before user exclusions', async () => {
