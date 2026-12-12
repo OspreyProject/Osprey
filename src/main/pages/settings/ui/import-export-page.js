@@ -67,7 +67,8 @@ globalThis.OspreyImportExportPage = (() => {
         isBusy = true;
 
         try {
-            const state = await providerStateStore.getState();
+            // Strict: a failed read must not be exported as if catalog defaults were the user's settings.
+            const state = await providerStateStore.getState({strict: true});
             const app = {...state.app};
             delete app.lockProviderSettings;
             delete app.disableSettingsReset;
