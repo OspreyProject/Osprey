@@ -981,6 +981,43 @@ test('domain-intel analyze flags homographs and near misses of protected domains
     assert.equal(intel.analyze('example.org', 'paypal.com'), null);
 });
 
+test('domain-intel analyze prepares each protected-domain list once and builds no regex per call', () => {
+    const context = vm.createContext({});
+    let constructed = 0;
+    context.RegExp = class extends RegExp {
+        constructor(...args) {
+            super(...args);
+            constructed++;
+        }
+    };
+    load(context, 'platform/domain-intel.js');
+    const intel = context.OspreyDomainIntel;
+    let reads = 0;
+    const protectedDomains = new Proxy(['www.paypal.com', 'microsoftonline.com'], {
+        get: (target, key, receiver) => {
+            if (/^\d+$/.test(String(key))) {
+                reads++;
+            }
+            return Reflect.get(target, key, receiver);
+        },
+    });
+
+    for (let i = 0; i < 5; i++) {
+        assert.deepEqual(plain(intel.analyze('paypall.com', protectedDomains)),
+            {kind: 'protected_lookalike', target: 'paypal.com', detail: 'edit_distance'});
+        assert.equal(intel.analyze('paypal.com', protectedDomains), null);
+    }
+    assert.equal(reads, 2, 'each protected domain is read once for the list');
+
+    constructed = 0;
+    assert.equal(intel.analyze('xkqzjvbwtrplm.com', protectedDomains).kind, 'dga');
+    assert.equal(constructed, 0, 'no regex is built per call');
+
+    // Another list, as after a policy change, is prepared on its own.
+    assert.equal(intel.analyze('paypall.com', ['apple.com']), null);
+    assert.equal(intel.analyze('appel.com', ['apple.com']).target, 'apple.com');
+});
+
 test('domain-intel analyze decodes punycode and reports mixed-script labels', () => {
     const intel = loadDomainIntel();
     const cases = ['pаypal', 'gοοgle', 'abcdefghijklmnopqrstuvwxyzа中', 'аbсdеfghіjklmnорqrstuvwxyz', 'αbcdеf'];

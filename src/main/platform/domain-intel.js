@@ -208,6 +208,7 @@ globalThis.OspreyDomainIntel = (() => {
     const regexMark = /\p{M}/gu;
     const regexLetter = /\p{L}/gu;
     const regexVoweledScript = /[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}]/u;
+    const regexConsonantRun = /[bcdfghjklmnpqrstvwxz]{5,}/;
 
     /**
      * Shannon-entropy and shape heuristic for DGA-looking hostnames; a score from 0 to 1.
@@ -241,7 +242,7 @@ globalThis.OspreyDomainIntel = (() => {
         const vowels = (bare.match(regexVowel) || []).length / [...bare].length;
         // Scripts without separate vowel letters (CJK, Arabic, Hebrew) say nothing through this signal.
         const voweledScript = (bare.match(regexLetter) || []).every(ch => regexVoweledScript.test(ch));
-        const consonantRun = (new RegExp(/[bcdfghjklmnpqrstvwxz]{5,}/).exec(label) || [''])[0].length;
+        const consonantRun = (regexConsonantRun.exec(label) || [''])[0].length;
 
         let score = 0;
         score += entropy > 3.4 ? 0.4 : entropy > 3.0 ? 0.2 : 0;
@@ -249,6 +250,31 @@ globalThis.OspreyDomainIntel = (() => {
         score += voweledScript && vowels < 0.15 ? 0.2 : 0;
         score += consonantRun >= 5 ? 0.2 : 0;
         return Math.min(1, score);
+    };
+
+    // The protected-domain list changes only when policy does, and the runtime hands over the same
+    // array until then, so each list's targets and their skeletons are worked out once.
+    const preparedTargets = new WeakMap();
+
+    const prepareTargets = protectedDomains => {
+        if (!Array.isArray(protectedDomains)) {
+            return [];
+        }
+
+        let prepared = preparedTargets.get(protectedDomains);
+
+        if (!prepared) {
+            prepared = protectedDomains.map(raw => registrable(String(raw || '').toLowerCase())).filter(Boolean)
+                .map(target => {
+                    const base = target.split('.')[0];
+                    return {
+                        target, skeleton: skeleton(target), base, baseSkeleton: skeleton(base),
+                        cap: base.length >= 9 ? 2 : 1,
+                    };
+                });
+            preparedTargets.set(protectedDomains, prepared);
+        }
+        return prepared;
     };
 
     /**
@@ -264,27 +290,23 @@ globalThis.OspreyDomainIntel = (() => {
         const decoded = decodeHost(hostname);
         const host = registrable(decoded);
         const hostSkeleton = skeleton(host);
-        const list = Array.isArray(protectedDomains) ? protectedDomains : [];
-        const targets = list.map(raw => registrable(String(raw || '').toLowerCase())).filter(Boolean);
+        const targets = prepareTargets(protectedDomains);
 
         // A protected domain is never a lookalike, including of another protected domain
         // earlier in the list, so check the whole list before comparing against any entry.
-        if (targets.includes(host)) {
+        if (targets.some(entry => entry.target === host)) {
             return null;
         }
 
-        for (const target of targets) {
-            const targetSkeleton = skeleton(target);
+        const base = host.split('.')[0];
+        const baseSkeleton = skeleton(base);
 
+        for (const {target, skeleton: targetSkeleton, base: targetBase, baseSkeleton: targetBaseSkeleton, cap} of targets) {
             if (hostSkeleton === targetSkeleton) {
                 return {kind: 'protected_lookalike', target, detail: 'homograph'};
             }
 
-            const base = host.split('.')[0];
-            const targetBase = target.split('.')[0];
-            const cap = targetBase.length >= 9 ? 2 : 1;
-
-            if (base !== targetBase && editDistance(skeleton(base), skeleton(targetBase), cap) <= cap) {
+            if (base !== targetBase && editDistance(baseSkeleton, targetBaseSkeleton, cap) <= cap) {
                 return {kind: 'protected_lookalike', target, detail: 'edit_distance'};
             }
         }
