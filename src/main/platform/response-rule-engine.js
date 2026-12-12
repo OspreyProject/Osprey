@@ -22,11 +22,20 @@ globalThis.OspreyResponseRuleEngine = (() => {
     const maxCacheSize = 5000;
     const maxRegexInputLength = 1024;
 
+    // Only numbers and non-blank strings compare as numbers. Number() turns null, '', false and []
+    // into 0, which would make a missing score look like a low one; NaN fails every comparison.
+    const toNumber = value => {
+        if (typeof value === 'number') {
+            return value;
+        }
+        return typeof value === 'string' && value.trim() !== '' ? Number(value) : Number.NaN;
+    };
+
     const operators = Object.freeze(Object.assign(Object.create(null), {
-        greater_than: (actual, expected) => Number(actual) > Number(expected),
-        less_than: (actual, expected) => Number(actual) < Number(expected),
-        greater_or_equal: (actual, expected) => Number(actual) >= Number(expected),
-        less_or_equal: (actual, expected) => Number(actual) <= Number(expected),
+        greater_than: (actual, expected) => toNumber(actual) > toNumber(expected),
+        less_than: (actual, expected) => toNumber(actual) < toNumber(expected),
+        greater_or_equal: (actual, expected) => toNumber(actual) >= toNumber(expected),
+        less_or_equal: (actual, expected) => toNumber(actual) <= toNumber(expected),
         exists: actual => actual !== undefined,
         not_exists: actual => actual === undefined,
         truthy: Boolean,

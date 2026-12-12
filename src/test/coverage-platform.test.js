@@ -1076,6 +1076,31 @@ test('rule-engine path rules apply each comparison operator', () => {
     assert.equal(check('score', 'between', 1), false);
 });
 
+test('rule-engine numeric operators compare only numbers and numeric strings', () => {
+    const {evaluate} = loadRuleEngine();
+    const check = (score, operator, value) =>
+        evaluate({score}, [{path: 'score', operator, value, result: 'known_safe'}]) === 'KNOWN_SAFE';
+
+    // A null, empty, boolean or array score is not a low score.
+    for (const score of [null, '', '   ', false, true, [], [5], {}]) {
+        assert.equal(check(score, 'less_than', 20), false, `${JSON.stringify(score)} less_than 20`);
+        assert.equal(check(score, 'less_or_equal', 20), false, `${JSON.stringify(score)} less_or_equal 20`);
+        assert.equal(check(score, 'greater_or_equal', -20), false, `${JSON.stringify(score)} greater_or_equal -20`);
+        assert.equal(check(score, 'greater_than', -20), false, `${JSON.stringify(score)} greater_than -20`);
+    }
+
+    // The expected side is held to the same rule.
+    for (const value of [null, '', false, []]) {
+        assert.equal(check(5, 'greater_than', value), false, `5 greater_than ${JSON.stringify(value)}`);
+        assert.equal(check(-5, 'less_than', value), false, `-5 less_than ${JSON.stringify(value)}`);
+    }
+
+    // Numbers and numeric strings still compare.
+    assert.equal(check(0, 'less_than', 20), true);
+    assert.equal(check(' 19.5 ', 'less_than', '20'), true);
+    assert.equal(check('1e2', 'greater_than', 99), true);
+});
+
 test('rule-engine path rules default to equals and ALLOWED, and upper-case results', () => {
     const {evaluate, logs} = loadRuleEngine();
 
