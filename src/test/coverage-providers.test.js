@@ -701,7 +701,7 @@ const createFactory = ({
     return {factory: context.OspreyProviderRuntimeFactory, harness, calls, storageListeners, catalogListeners};
 };
 
-const allBlocking = ['phishing', 'malicious', 'suspicious', 'newly_registered', 'dynamic_dns'];
+const allBlocking = ['phishing', 'malicious', 'lookalike', 'suspicious', 'newly_registered', 'dynamic_dns'];
 
 test('runtime providers merge definitions with stored state and policy overrides', async () => {
     const definitions = [

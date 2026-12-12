@@ -63,11 +63,13 @@ globalThis.OspreyBlockingService = (() => {
         }
         const supportedOrigins = runtime?.blockingProviderIdsByResult?.[result];
 
+        // With no supporting provider, or no blocked origin, nothing counts toward the threshold of one,
+        // the same rule as a verdict from a provider that does not support the result.
         if (!supportedOrigins?.size || !blockedOrigins?.length) {
             return {
                 blockedCount: 0,
                 thresholdBypassed: false,
-                requiredBlockedCount: 0,
+                requiredBlockedCount: 1,
             };
         }
 

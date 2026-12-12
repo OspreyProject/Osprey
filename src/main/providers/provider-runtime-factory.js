@@ -26,6 +26,7 @@ globalThis.OspreyProviderRuntimeFactory = (() => {
 
     const malicious = protectionResult.resultTypes.MALICIOUS;
     const phishing = protectionResult.resultTypes.PHISHING;
+    const lookalike = protectionResult.resultTypes.LOOKALIKE;
     const suspicious = protectionResult.resultTypes.SUSPICIOUS;
     const newlyRegistered = protectionResult.resultTypes.NEWLY_REGISTERED;
     const dynamicDns = protectionResult.resultTypes.DYNAMIC_DNS;
@@ -118,6 +119,7 @@ globalThis.OspreyProviderRuntimeFactory = (() => {
         const blockingProviderIdsByResult = {
             [phishing]: new Set(),
             [malicious]: new Set(),
+            [lookalike]: new Set(),
             [suspicious]: new Set(),
             [newlyRegistered]: new Set(),
             [dynamicDns]: new Set(),
@@ -165,6 +167,10 @@ globalThis.OspreyProviderRuntimeFactory = (() => {
 
                 if (providerCatalog.supportsBlockingResult(provider, malicious)) {
                     blockingProviderIdsByResult[malicious].add(provider.id);
+                }
+
+                if (providerCatalog.supportsBlockingResult(provider, lookalike)) {
+                    blockingProviderIdsByResult[lookalike].add(provider.id);
                 }
 
                 if (providerCatalog.supportsBlockingResult(provider, suspicious)) {

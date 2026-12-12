@@ -939,12 +939,25 @@ test('a provider that bypasses the threshold blocks on its own verdict', async (
     assert.equal(h.aggregation.isRedirected(1), true);
 });
 
-test('a verdict of a type no provider supports still records the detection', async () => {
+test('a verdict of a type no provider supports records the detection but does not redirect', async () => {
     const h = blockingHarness();
     await h.block(2, blockedUrl, 'a', 'suspicious');
     const context = plain(h.aggregation.getBlockedContext(2));
     assert.deepEqual(context.origins, ['a']);
     assert.equal(context.primaryResult, 'suspicious');
+    // Same rule as a verdict from a provider that does not support the type: it does not count.
+    assert.deepEqual(h.navigated, []);
+    assert.equal(h.aggregation.isRedirected(2), false);
+    assert.deepEqual(h.badge.at(-1), ['sync', 2, 1]);
+});
+
+test('a verdict from a provider that does not support its type does not redirect', async () => {
+    const h = blockingHarness({
+        runtime: {...defaultRuntime(), blockingProviderIdsByResult: {suspicious: new Set(['b'])}},
+    });
+    await h.block(2, blockedUrl, 'a', 'suspicious');
+    assert.deepEqual(h.navigated, []);
+    assert.equal(h.aggregation.isRedirected(2), false);
 });
 
 test('the open warning page receives the blocked context and later verdicts', async () => {
