@@ -518,6 +518,21 @@ globalThis.OspreyBlockingService = (() => {
         }
     };
 
+    // The browser drops a tab's badge text when a cross-document navigation commits, but a cached
+    // verdict often set it earlier, on onBeforeNavigate. Show this page's count again; a page that is
+    // never scanned (handleNavigation ignores it) gets none, not the previous page's.
+    const handleNavigationCommitted = details => {
+        if (details?.frameId !== 0 || typeof details.tabId !== 'number') {
+            return;
+        }
+
+        if (urlService.parseHttpUrl(details.url) || urlService.isWarningPageUrl(details.url)) {
+            badgeService.reapply(details.tabId);
+        } else {
+            badgeService.clear(details.tabId);
+        }
+    };
+
     const allowWebsite = async (tabId, blockedUrl) => {
         const restrictions = await policyService.getActionRestrictions();
 
@@ -749,6 +764,7 @@ globalThis.OspreyBlockingService = (() => {
 
     return Object.freeze({
         handleNavigation,
+        handleNavigationCommitted,
         allowWebsite,
         continueToWebsite,
         reportWebsite,

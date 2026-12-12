@@ -149,7 +149,7 @@ test('API keys persist for direct providers and all shared-request group members
     assert.equal(state.providers['group-b'].apiKey, 'group-key');
 });
 
-const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSet = null} = {}) => {
+const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSet = null, badges = null} = {}) => {
     const navigated = [];
     const logged = [];
     const scans = [];
@@ -256,6 +256,17 @@ const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSe
         context.OspreyEventLogService.recordDetection = () => undefined;
         context.OspreyProtectionResult.severityRank = () => 0;
         load(context, 'background/result-aggregation-service.js');
+    }
+
+    // With a badges map, the real badge service replaces the stub and records each tab's text in it.
+    if (badges) {
+        const ignored = async () => undefined;
+        context.OspreyBrowserAPI.actionSetBadgeText = async ({tabId, text}) => {
+            badges.set(tabId, text);
+        };
+        context.OspreyBrowserAPI.actionSetBadgeBackgroundColor = ignored;
+        context.OspreyBrowserAPI.actionSetBadgeTextColor = ignored;
+        load(context, 'background/badge-service.js');
     }
 
     load(context, 'background/blocking-service.js');
@@ -523,6 +534,49 @@ test('a late verdict for the previous page never redirects the tab after it navi
             assert.ok(fixture.navigated[0]?.includes('warning-page.html'), label);
         }
     }
+});
+
+test('a badge set before the page commits is shown again once the browser resets it on commit', async () => {
+    const badges = new Map();
+    const fixture = blockingFixture({storageSet: async () => undefined, badges});
+    const supporting = ['a', 'b', 'c', 'd'];
+    fixture.context.OspreyProviderRuntimeFactory.createRuntime = async () => ({
+        providers: supporting.map(id => ({id, state: {enabled: true}})),
+        effectiveState: {app: {domainIntelMode: '', notificationProtection: 'off', cacheExpirationSeconds: 60}},
+        blockingProviderIdsByResult: {malicious: new Set(supporting)},
+        providersById: new Map(supporting.map(id => [id, {}])),
+    });
+    const listeners = {};
+    const webNavigation = Object.fromEntries(
+        ['onBeforeNavigate', 'onCommitted', 'onCompleted', 'onHistoryStateUpdated', 'onReferenceFragmentUpdated']
+            .map(name => [name, {addListener: listener => (listeners[name] ??= []).push(listener)}]),
+    );
+    fixture.context.OspreyBrowserAPI.api = {webNavigation};
+    load(fixture.context, 'background/navigation-service.js');
+    fixture.context.OspreyNavigationService.register();
+    const fire = (name, details) => (listeners[name] ?? []).forEach(listener => listener({frameId: 0, ...details}));
+    const coalesced = () => new Promise(resolve => setTimeout(resolve, 80));
+
+    // A cached verdict from one of four providers (below the threshold of two) arrives before the commit.
+    fire('onBeforeNavigate', {tabId: 1, url: 'https://first.example/'});
+    await tick();
+    await tick();
+    await fixture.scans[0].onResult({isBlocking: true, origin: 'a', result: 'malicious'});
+    await coalesced();
+    assert.equal(badges.get(1), '1');
+
+    // The browser drops tab-specific badge text when the navigation commits.
+    badges.set(1, '');
+    fire('onCommitted', {tabId: 1, url: 'https://first.example/'});
+    await coalesced();
+    assert.equal(badges.get(1), '1');
+
+    // A page that is never scanned must not inherit the previous page's count.
+    badges.set(1, '');
+    fire('onBeforeNavigate', {tabId: 1, url: 'chrome://newtab/'});
+    fire('onCommitted', {tabId: 1, url: 'chrome://newtab/'});
+    await coalesced();
+    assert.equal(badges.get(1), '');
 });
 
 test('administrator approval resumes a blocked URL even when Continue is hidden, without writing an exclusion', async () => {

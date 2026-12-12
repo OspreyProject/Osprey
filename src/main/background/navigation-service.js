@@ -143,6 +143,13 @@ globalThis.OspreyNavigationService = (() => {
                     });
                 }
             }
+
+            // Not a navigation to scan: onBeforeNavigate already started that. The commit resets the badge.
+            if (webNavigation.onCommitted && typeof webNavigation.onCommitted.addListener === 'function') {
+                webNavigation.onCommitted.addListener(details => {
+                    blockingService.handleNavigationCommitted(details);
+                });
+            }
         }
 
         const tabs = api.tabs;
