@@ -321,24 +321,28 @@ globalThis.OspreyResultAggregationService = (() => {
         };
     };
 
+    // Runs on every top-level and SPA navigation, so it writes only when it clears a blocked context
+    // or warning page, or before hydration, when the stored snapshot may still hold this tab's context.
     const beginNavigation = tabId => {
+        const wasHydrated = hydrated;
         markBlockedAuthoritative(tabId);
         markMetaAuthoritative(tabId);
-        blockedByTab.delete(tabId);
-        warningPageReadyTabs.delete(tabId);
+        const clearedBlocked = blockedByTab.delete(tabId);
+        const clearedWarning = warningPageReadyTabs.delete(tabId);
 
-        persist().then(() => {
-            // ignored
-        });
+        if (!wasHydrated || clearedBlocked || clearedWarning) {
+            persist().then(() => {
+                // ignored
+            });
+        }
     };
 
+    // Not written on its own: the frame-zero URL is read only by a scan's verdict, which a restarted
+    // worker no longer has, and every scan sets the URL again before it starts. A later write of the
+    // blocked state carries it along.
     const setFrameZeroUrl = (tabId, url) => {
         markMetaAuthoritative(tabId);
         frameZeroUrlByTab.set(tabId, url);
-
-        persist().then(() => {
-            // ignored
-        });
     };
 
     const getFrameZeroUrl = tabId => frameZeroUrlByTab.get(tabId) || '';

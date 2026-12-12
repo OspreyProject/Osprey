@@ -383,6 +383,50 @@ test('state written before hydration finishes wins over the stored snapshot', as
     assert.equal(service.isWarningPageReady(2), false);
 });
 
+test('navigating a tab with nothing blocked writes no snapshot; leaving a blocked or warning tab writes one', async () => {
+    const {service, saved} = aggregationFixture();
+    await service.ensureHydrated();
+    const navigate = (tabId, url) => {
+        // What handleNavigation does for every top-level and SPA navigation it scans.
+        service.beginNavigation(tabId);
+        service.setFrameZeroUrl(tabId, url);
+    };
+
+    for (let i = 0; i < 5; i++) {
+        navigate(1, `https://site.example/page${i}`);
+        await settle();
+        navigate(2, `https://other.example/page${i}`);
+        await settle();
+    }
+    assert.equal(saved.length, 0, 'navigations with nothing blocked write nothing');
+
+    service.recordBlockingResult(1, 'https://bad.example/', 'p', 'malicious');
+    service.markWarningPageReady(2);
+    await settle();
+    const afterBlocking = saved.length;
+    assert.ok(afterBlocking >= 1);
+
+    // Leaving the blocked tab and the warning tab clears their state, which is written.
+    navigate(1, 'https://fine.example/');
+    await settle();
+    assert.equal(saved.length, afterBlocking + 1);
+    assert.equal(saved.at(-1).value[storageKey].tabs['1'].blocked, null);
+    navigate(2, 'https://fine.example/');
+    await settle();
+    assert.equal(saved.length, afterBlocking + 2);
+    assert.equal(saved.at(-1).value[storageKey].tabs['2'].warningReady, false);
+});
+
+test('a navigation before hydration still writes, so the stored context it replaces cannot come back', async () => {
+    const read = deferred();
+    const {service, saved} = aggregationFixture({storageGet: () => read.promise});
+    service.beginNavigation(1);
+    read.resolve({[storageKey]: {tabs: {1: {blocked: entry('https://one.example/', [['p', 'malicious']])}}}});
+    await settle();
+    assert.equal(saved.length, 1);
+    assert.equal(saved[0].value[storageKey].tabs['1'], undefined);
+});
+
 test('recording results ranks the most severe verdict and logs each detection once', async () => {
     const {service, detections} = aggregationFixture();
     await service.ensureHydrated();
