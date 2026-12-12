@@ -417,6 +417,30 @@ test('navigating a tab with nothing blocked writes no snapshot; leaving a blocke
     assert.equal(saved.at(-1).value[storageKey].tabs['2'].warningReady, false);
 });
 
+test('closing a tab with nothing blocked writes no snapshot; closing a blocked or warning tab writes one', async () => {
+    const {service, saved} = aggregationFixture();
+    await service.ensureHydrated();
+    service.setFrameZeroUrl(1, 'https://site.example/');
+    service.releaseTab(1);
+    service.releaseTab(9);
+    await settle();
+    assert.equal(saved.length, 0, 'closing tabs with nothing blocked writes nothing');
+    assert.equal(service.getFrameZeroUrl(1), '');
+
+    service.recordBlockingResult(2, 'https://bad.example/', 'p', 'malicious');
+    service.markWarningPageReady(3);
+    await settle();
+    const afterBlocking = saved.length;
+    service.releaseTab(2);
+    await settle();
+    assert.equal(saved.length, afterBlocking + 1);
+    assert.equal(saved.at(-1).value[storageKey].orphans.length, 1);
+    service.releaseTab(3);
+    await settle();
+    assert.equal(saved.length, afterBlocking + 2);
+    assert.equal(saved.at(-1).value[storageKey].tabs['3'], undefined);
+});
+
 test('a navigation before hydration still writes, so the stored context it replaces cannot come back', async () => {
     const read = deferred();
     const {service, saved} = aggregationFixture({storageGet: () => read.promise});

@@ -523,13 +523,16 @@ globalThis.OspreyResultAggregationService = (() => {
             }
         }
 
-        blockedByTab.delete(tabId);
+        const clearedBlocked = blockedByTab.delete(tabId);
         frameZeroUrlByTab.delete(tabId);
-        warningPageReadyTabs.delete(tabId);
+        const clearedWarning = warningPageReadyTabs.delete(tabId);
 
-        persist().then(() => {
-            // ignored
-        });
+        // Runs for every closed tab; like beginNavigation, it writes only when blocked state changed.
+        if (clearedBlocked || clearedWarning) {
+            persist().then(() => {
+                // ignored
+            });
+        }
     };
 
     const adoptForUrl = (tabId, url) => {
