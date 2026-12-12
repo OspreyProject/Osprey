@@ -442,6 +442,12 @@ globalThis.OspreyCatalogValidator = (() => {
             };
 
             try {
+                // A shared group sends one request built from its first member and scores every member
+                // as a direct provider, so custom providers, whose kinds and requests differ, can't join one.
+                if (candidate && typeof candidate === 'object' && Object.hasOwn(candidate, 'sharedRequestGroup')) {
+                    fail(`Custom provider ${candidate.id} cannot set sharedRequestGroup`);
+                }
+
                 validateDefinition(candidate, trial);
                 valid.push(candidate);
                 committed = trial;

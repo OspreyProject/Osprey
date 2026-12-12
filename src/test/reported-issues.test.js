@@ -738,6 +738,33 @@ test('unsafe regex rules are rejected at validation and evaluation boundaries', 
     assert.equal(context.OspreyResponseRuleEngine.evaluateRules({value: 'a'.repeat(1025)}, rule), 'ALLOWED');
 });
 
+test('custom providers cannot join a shared request group, which scores every member as the first', () => {
+    const context = vm.createContext({URL, console: {warn() {}}, OspreyProviderGroups: {feeds: {}}});
+    load(context, 'catalog/catalog-validator.js');
+    const base = {
+        group: 'feeds', enabledByDefault: true, lookupTarget: 'url', icon: 'icon.svg', tags: [], report: {type: 'none'},
+    };
+    const proxy = id => ({
+        ...base, id, kind: 'proxy_builtin', displayName: id, proxyBaseUrl: 'https://proxy.example', endpoint: id,
+    });
+    const direct = id => ({
+        ...base, id, kind: 'direct_static', displayName: id,
+        request: {urlTemplate: `https://${id}.example/check`, headers: []},
+        responseRules: [{path: 'verdict', operator: 'equals', value: 'bad', result: 'MALICIOUS'}],
+    });
+    const validate = definitions => context.OspreyCatalogValidator.validateCustom(definitions, []);
+
+    // Without the field, each definition is checked on its own request and response path.
+    assert.equal(validate([proxy('msp-a'), direct('msp-b')]).valid.length, 2);
+
+    // With it, the engine would send one request built from the first member and score a proxy member
+    // with direct-provider rules, caching ALLOWED for every URL.
+    const grouped = [proxy('msp-a'), proxy('msp-b'), direct('msp-c')].map(definition => ({...definition, sharedRequestGroup: 'msp'}));
+    const {valid, errors} = validate(grouped);
+    assert.deepEqual(Array.from(valid, definition => definition.id), []);
+    assert.deepEqual(Array.from(errors, error => error.id), ['msp-a', 'msp-b', 'msp-c']);
+});
+
 test('concurrent reporting flushes and heartbeats share one request per operation', async () => {
     const pendingPosts = [];
     const context = vm.createContext({

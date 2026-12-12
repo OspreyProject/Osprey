@@ -170,6 +170,7 @@ Rules enforced during validation:
 - `group` must be one of `official_partners`, `security_filters`, `feeds`, or
   `direct_integrations` (retained for existing custom-provider configurations).
 - `kind` must be `proxy_builtin` or `direct_static`.
+- `sharedRequestGroup` is not allowed: each custom provider sends its own request.
 
 A custom `proxy_builtin` provider keeps its own `proxyBaseUrl` even when the global
 `ProxyBaseUrl` policy is set, so pointing the built-in providers at a self-hosted backend does not reroute a separate
