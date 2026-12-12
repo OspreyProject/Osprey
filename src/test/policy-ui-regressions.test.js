@@ -235,6 +235,73 @@ test('exclusions page reports a policy refusal instead of an invalid address', a
     assert.ok(fixture.dispatched.includes('osprey:settings-changed'));
 });
 
+test('options page hides provider controls under HideProviderControls', async () => {
+    const nav = new FakeElement('nav');
+    const pages = ['providers', 'exclusions', 'about'].map(page => {
+        const element = new FakeElement('section');
+        element.className = 'settings-page';
+        element.dataset.page = page;
+        element.hidden = page !== 'providers';
+        return element;
+    });
+    const providerRenders = [];
+    const exclusionRenders = [];
+    let runtime = {effectiveState: {app: {hideProviderControls: true}, providers: {}}};
+    const documentListeners = new Map();
+    const document = {
+        title: '',
+        getElementById: id => id === 'settingsNav' ? nav : null,
+        querySelector: () => null,
+        querySelectorAll: selector => selector === '.settings-page' ? pages : [],
+        createElement: tagName => new FakeElement(tagName),
+        createTextNode: text => ({textContent: text}),
+        addEventListener: (name, listener) => documentListeners.set(name, listener),
+        removeEventListener() {
+        },
+    };
+    const context = vm.createContext({
+        console: quietConsole,
+        document,
+        Node: FakeElement,
+        LangUtil: createLangUtil(),
+        OspreyBrowserAPI: {api: {runtime: {getManifest: () => ({version: '0.0.0'})}}},
+        OspreyProviderList: {render: (...args) => providerRenders.push(args)},
+        OspreyExclusionsPage: {
+            render: async value => {
+                exclusionRenders.push(value);
+            }
+        },
+        OspreyAboutPage: {
+            render() {
+            }
+        },
+        OspreyProviderRuntimeFactory: {createRuntime: async () => runtime},
+    });
+    load(context, 'pages/settings/ui/form-helpers.js');
+    load(context, 'pages/settings/ui/settings-controller.js');
+
+    context.SettingsSingleton.initialize();
+    await settle();
+
+    const providersButton = nav.children.find(button => button.dataset.page === 'providers');
+    assert.equal(providerRenders.length, 0);
+    assert.equal(providersButton.hidden, true);
+    assert.equal(pages[0].hidden, true);
+    assert.equal(pages[1].hidden, false);
+    assert.equal(exclusionRenders.length, 1);
+
+    // The hidden nav button cannot be used to reach the controls either.
+    providersButton.click();
+    assert.equal(providerRenders.length, 0);
+
+    // Lifting the policy brings the Providers page back without a reload.
+    runtime = {effectiveState: {app: {hideProviderControls: false}, providers: {}}};
+    await documentListeners.get('osprey:settings-changed')();
+    assert.equal(providersButton.hidden, false);
+    providersButton.click();
+    assert.equal(providerRenders.length, 1);
+});
+
 test('allowWebsite refuses a URL on the managed blocklist before saving or navigating', async () => {
     const navigated = [];
     const allowed = [];

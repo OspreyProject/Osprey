@@ -127,6 +127,25 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
         }
     }
 
+    // HideProviderControls hides the Providers page (provider toggles, keys, resets, import and export),
+    // matching the popup, which closes itself under the same policy.
+    const providerControlsHidden = () => Boolean(currentRuntime?.effectiveState?.app?.hideProviderControls);
+
+    function syncProviderControlsPolicy() {
+        const hidden = providerControlsHidden();
+        const button = navButtons.get('providers');
+
+        if (button && button.hidden !== hidden) {
+            button.hidden = hidden;
+        }
+
+        if (hidden && activePage === 'providers') {
+            activePage = 'exclusions';
+            syncNavState();
+            syncPageVisibility();
+        }
+    }
+
     function renderActivePage() {
         if (activePage === 'about') {
             aboutPage?.render();
@@ -141,13 +160,13 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
             exclusionsPage?.render(currentRuntime).then(() => {
                 // ignored
             });
-        } else {
+        } else if (!providerControlsHidden()) {
             providerList.render(currentRuntime.effectiveState, currentRuntime);
         }
     }
 
     function setActivePage(page) {
-        if (!navButtons.has(page)) {
+        if (!navButtons.has(page) || (page === 'providers' && providerControlsHidden())) {
             return;
         }
 
@@ -179,6 +198,7 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
             }
 
             currentRuntime = runtime;
+            syncProviderControlsPolicy();
             renderActivePage();
         } catch (error) {
             onRefreshError(error);
