@@ -101,19 +101,18 @@ globalThis.OspreyImportExportPage = (() => {
         }
     };
 
+    const isPlainObject = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
+    const hasStateShape = value => isPlainObject(value) && isPlainObject(value.app) && isPlainObject(value.providers);
+
+    // Accepts an export envelope or a bare state, and rejects a file that names another type.
     const extractStatePayload = parsed => {
-        if (!parsed || typeof parsed !== 'object') {
+        if (!isPlainObject(parsed) || (parsed.type !== undefined && parsed.type !== envelopeType)) {
             return null;
         }
 
-        if (parsed.state && typeof parsed.state === 'object') {
-            return parsed.state;
-        }
-
-        if (parsed.app && typeof parsed.app === 'object' && parsed.providers && typeof parsed.providers === 'object') {
-            return parsed;
-        }
-        return null;
+        const payload = parsed.state === undefined ? parsed : parsed.state;
+        return hasStateShape(payload) ? payload : null;
     };
 
     const handleImportFile = async file => {

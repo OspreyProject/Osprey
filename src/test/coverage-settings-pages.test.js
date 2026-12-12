@@ -1162,6 +1162,12 @@ test('invalid, oversized, or unrecognized import files are rejected without impo
         jsonFile({app: {}}),
         jsonFile({app: 'x', providers: {}}),
         jsonFile({app: {}, providers: 'x'}),
+        jsonFile({type: 'osprey-settings', state: {}}),
+        jsonFile({type: 'osprey-settings', state: {app: {}, providers: []}}),
+        jsonFile({type: 'osprey-settings', state: {app: [], providers: {}}}),
+        jsonFile({type: 'other-settings', state: {app: {}, providers: {}}}),
+        jsonFile({type: 'other-settings', app: {}, providers: {}}),
+        jsonFile({app: [], providers: {}}),
         jsonFile({app: {}, providers: {}}, 1024 * 1024 + 1),
     ];
 

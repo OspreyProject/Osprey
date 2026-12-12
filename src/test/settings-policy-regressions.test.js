@@ -223,6 +223,28 @@ test('settings export fails instead of saving defaults when stored settings cann
     assert.deepEqual(toasts, [['failed', true]]);
 });
 
+test('import ignores admin-only app flags and settings that have no user control', async () => {
+    const fixture = createFixture();
+    const before = await fixture.store.getState({fresh: true});
+    await fixture.store.importState({
+        app: {
+            hideProviderControls: true, hidePopupPanel: true, hideWarningProceedButton: true,
+            hideWarningReportButton: true, disableUserAllowlist: true, cacheExpirationSeconds: 60,
+            proxyBaseUrl: 'https://proxy.example', deviceTag: 'tag', siteId: 'site',
+            managedBlocklist: ['blocked.example'], managedAllowlist: ['allowed.example'],
+            disableAllProviders: true,
+        },
+        providers: {'phishunt-io': {enabled: false, requestTimeoutMs: 1000}},
+    });
+    const state = await fixture.store.getState({fresh: true});
+    assert.equal(state.app.hideProviderControls, false, 'the popup is not hidden by an imported file');
+    assert.deepEqual(JSON.parse(JSON.stringify({...state.app, disableAllProviders: before.app.disableAllProviders})),
+        JSON.parse(JSON.stringify(before.app)), 'only disableAllProviders is imported from app');
+    assert.equal(state.app.disableAllProviders, true);
+    assert.equal(state.providers['phishunt-io'].enabled, false);
+    assert.equal(state.providers['phishunt-io'].requestTimeoutMs, before.providers['phishunt-io'].requestTimeoutMs);
+});
+
 test('emergency migrations change the named provider setting even under a provider lock', async () => {
     const fixture = createFixture({LockProviderSettings: true});
     fixture.local.osprey_state = {
