@@ -524,8 +524,16 @@ globalThis.OspreyBlockingService = (() => {
             return failClosed(tabId);
         }
 
-        const runtime = await providerRuntimeFactory.createRuntime();
         const normalizedUrl = urlService.normalizeUrl(parsed);
+
+        // A user allowlist entry never overrides the managed blocklist, and the suppressed
+        // navigation below would skip the check that enforces it, so refuse as continueToWebsite does.
+        if ((await cacheService.getManagedListDecision(normalizedUrl)).blocked) {
+            console.warn('OspreyBlockingService refused ALLOW_WEBSITE for a managed block');
+            return {ok: false, navigated: false};
+        }
+
+        const runtime = await providerRuntimeFactory.createRuntime();
 
         await resultAggregationService.ensureHydrated();
         const allowContext = resultAggregationService.getBlockedContext(tabId);
@@ -581,6 +589,11 @@ globalThis.OspreyBlockingService = (() => {
         if (latestRestrictions.hideWarningProceedButton || latestRestrictions.lockUserAllowlist ||
             latestRestrictions.disableUserAllowlist) {
             console.warn('OspreyBlockingService refused ALLOW_WEBSITE after a managed policy change');
+            return {ok: false, navigated: false};
+        }
+
+        if ((await cacheService.getManagedListDecision(normalizedUrl)).blocked) {
+            console.warn('OspreyBlockingService refused ALLOW_WEBSITE after the managed blocklist changed');
             return {ok: false, navigated: false};
         }
 
