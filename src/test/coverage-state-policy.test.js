@@ -832,6 +832,45 @@ test('store: importState keeps local locks and existing keys and drops unsafe en
     assert.equal(Object.getPrototypeOf(fixture.local.osprey_state.providers), null);
 });
 
+test('store: importing an older export keeps settings and keys the file does not mention', async () => {
+    const fixture = createStore({
+        local: {
+            osprey_state: {
+                app: {deviceTag: 'site-a'},
+                providers: {
+                    alpha: {enabled: false, apiKey: 'kept', bypassBlockingThreshold: true, blockCategories: {adult: true}, requestTimeoutMs: 5000},
+                    beta: {enabled: true, apiKey: 'b', requestTimeoutMs: 7000},
+                },
+            },
+        },
+    });
+    const before = copy((await fixture.store.getState()).providers.alpha);
+
+    // An export made before alpha existed, and before deviceTag and requestTimeoutMs were settings.
+    await fixture.store.importState({
+        app: {disableAllProviders: true},
+        providers: {beta: {enabled: false, bypassBlockingThreshold: false}},
+    });
+    const state = copy(fixture.local.osprey_state);
+
+    assert.deepEqual(state.providers.alpha, before);
+    assert.equal(state.providers.alpha.apiKey, 'kept');
+    assert.deepEqual(
+        [state.providers.beta.enabled, state.providers.beta.bypassBlockingThreshold, state.providers.beta.apiKey, state.providers.beta.requestTimeoutMs],
+        [false, false, 'b', 7000]);
+    assert.equal(state.app.deviceTag, 'site-a');
+    assert.equal(state.app.disableAllProviders, true);
+
+    // A file that lists only some categories, or carries a non-string key, keeps the rest.
+    await fixture.store.importState({
+        app: {},
+        providers: {alpha: {apiKey: null, blockCategories: {malware: false}}},
+    });
+    const alpha = copy(fixture.local.osprey_state.providers.alpha);
+    assert.deepEqual(alpha.blockCategories, {malware: false, adult: true});
+    assert.equal(alpha.apiKey, 'kept');
+});
+
 test('store: importState rejects malformed documents', async () => {
     const {store} = createStore();
     for (const raw of [null, 'x', {providers: {}}, {app: 'x', providers: {}}, {app: {}}, {app: {}, providers: 'x'}]) {

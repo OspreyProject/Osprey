@@ -431,21 +431,37 @@ globalThis.OspreyProviderStateStore = (() => {
         delete importedApp.lockProviderSettings;
         delete importedApp.disableSettingsReset;
         delete importedApp.lockUserAllowlist;
+
+        // The file is merged onto the current state: a provider or setting it does not mention
+        // (an export from before that provider or setting existed) keeps its current value. Exports
+        // omit API keys, so replacing instead would erase keys that have no other copy.
         const providers = Object.create(null);
+
+        for (const [id, current] of Object.entries(state.providers)) {
+            providers[id] = {...current};
+        }
 
         for (const [id, imported] of Object.entries(rawState.providers)) {
             if (isUnsafeProviderId(id) || !imported || typeof imported !== 'object') {
                 continue;
             }
+            const current = providers[id];
+            const importedCategories = imported.blockCategories;
+
             providers[id] = {
+                ...current,
                 ...imported,
-                apiKey: typeof imported.apiKey === 'string' ? imported.apiKey : state.providers[id]?.apiKey ?? '',
+                apiKey: typeof imported.apiKey === 'string' ? imported.apiKey : current?.apiKey ?? '',
+                blockCategories: importedCategories && typeof importedCategories === 'object' ?
+                    {...current?.blockCategories, ...importedCategories} :
+                    current?.blockCategories,
             };
         }
 
         return {
             ...rawState,
             app: {
+                ...state.app,
                 ...importedApp,
                 lockProviderSettings: state.app.lockProviderSettings,
                 disableSettingsReset: state.app.disableSettingsReset,
