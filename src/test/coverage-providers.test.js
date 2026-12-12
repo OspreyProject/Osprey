@@ -111,6 +111,30 @@ test('proxy builtins are built once, frozen, and pass catalog validation', () =>
     });
 });
 
+test('providers the proxy looks up by host share one cache key across a host\'s pages', () => {
+    const context = vm.createContext({URL, console: createConsole().console});
+    load(context, 'providers/provider-groups.js');
+    load(context, 'providers/proxy-builtins.js');
+    load(context, 'platform/url-service.js');
+    const byId = new Map(context.OspreyProxyBuiltins.map(definition => [definition.id, definition]));
+    const keyFor = (id, url) => context.OspreyUrlService.lookupValueForTarget(url, byId.get(id).lookupTarget || 'url');
+
+    // PrecisionSec (isStripToHost) and BforeAI (isStripToBareHost) answer for the host in
+    // OspreyProxy, so a verdict, and a user's continue past it, cover every page of the host.
+    for (const id of ['precisionsec', 'bforeai']) {
+        assert.equal(keyFor(id, 'https://shop.example/login?step=1'), keyFor(id, 'https://shop.example/checkout'), id);
+        assert.equal(byId.get(id).lookupTarget, 'hostname', id);
+    }
+
+    assert.deepEqual([...byId.get('precisionsec').tags], ['proxy', 'hostname_only', 'partner']);
+    assert.deepEqual([...byId.get('bforeai').tags], ['proxy', 'hostname_only', 'partner']);
+
+    // Providers the proxy looks up by full URL keep per-URL keys.
+    for (const id of ['alphamountain', 'chainpatrol', 'izoologic']) {
+        assert.notEqual(keyFor(id, 'https://shop.example/login'), keyFor(id, 'https://shop.example/checkout'), id);
+    }
+});
+
 // ---------------------------------------------------------------------------------------------
 // provider-catalog.js
 // ---------------------------------------------------------------------------------------------

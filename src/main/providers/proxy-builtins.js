@@ -103,7 +103,9 @@
                     report: externalUrlReport('https://alphamountain.freshdesk.com/support/tickets/new'),
                 }),
 
-                builtin({
+                // OspreyProxy looks BforeAI up by registrable domain (isStripToBareHost) and
+                // PrecisionSec by host (isStripToHost), so their verdicts are cached per host.
+                hostnameBuiltin({
                     id: 'bforeai',
                     website: 'https://bfore.ai/?utm_source=osprey',
                     aliases: ['bforeAI'],
@@ -113,7 +115,7 @@
                     enabledByDefault: true,
                     bypassBlockingThreshold: false, // keep this 'false'
                     endpoint: 'bforeai',
-                    tags: ['proxy', 'partner'],
+                    tags: ['proxy', 'hostname_only', 'partner'],
                     report: externalUrlReport('https://bfore.ai/support'),
                 }),
 
@@ -145,7 +147,7 @@
                     report: mailtoReport('reporting.cti@izoologic.com', 'iZOOlogic GetUrlVerdict API'),
                 }),
 
-                builtin({
+                hostnameBuiltin({
                     id: 'precisionsec',
                     website: 'https://precisionsec.com/?utm_source=osprey',
                     aliases: ['precisionSec'],
