@@ -1058,9 +1058,11 @@ test('warning page actions ignore repeat clicks and handle message failures', as
 test('warning page applies organization policy to the warning actions', async () => {
     const restricted = loadWarning({app: {hideWarningProceedButton: true}});
     await settle();
-    for (const id of ['continueButton', 'allowWebsite', 'reportWebsite', 'reportBreakpoint']) {
+    for (const id of ['continueButton', 'allowWebsite', 'reportBreakpoint']) {
         assert.equal(restricted.get(id).hidden, true, id);
     }
+    // HideWarningReportButton alone decides the Report button (policies.json).
+    assert.equal(restricted.isShown('reportWebsite'), true);
     assert.equal(restricted.isShown('backButton'), true);
 
     for (const app of [{disableUserAllowlist: true}, {lockUserAllowlist: true}]) {
@@ -1068,12 +1070,20 @@ test('warning page applies organization policy to the warning actions', async ()
         await settle();
         assert.equal(fixture.get('allowWebsite').hidden, true);
         assert.equal(fixture.isShown('continueButton'), true);
+        // The line break only separates Report from Allow, so it goes with Allow.
+        assert.equal(fixture.isShown('reportWebsite'), true);
+        assert.equal(fixture.get('reportBreakpoint').hidden, true);
     }
 
     const noReport = loadWarning({app: {hideWarningReportButton: true}});
     await settle();
     assert.equal(noReport.get('reportWebsite').hidden, true);
+    assert.equal(noReport.get('reportBreakpoint').hidden, true);
     assert.equal(noReport.isShown('continueButton'), true);
+
+    const neither = loadWarning({app: {hideWarningProceedButton: true, hideWarningReportButton: true}});
+    await settle();
+    assert.equal(neither.get('reportWebsite').hidden, true);
 
     // A missing effective app section leaves every action available.
     const noApp = loadWarning({app: undefined});

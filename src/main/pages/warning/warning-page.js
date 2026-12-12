@@ -647,7 +647,8 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         const canProceed = canAct && !managedBlock;
         const canContinue = canProceed && contextKnown === true;
 
-        const canReport = canAct === true && currentContext.reportable === true &&
+        // HideWarningReportButton alone decides Report; HideWarningProceedButton covers the proceed actions.
+        const canReport = currentContext.actionable === true && currentContext.reportable === true &&
             !appState?.hideWarningReportButton && currentContext.cachedReportUrl !== null;
 
         setButtonState(domElements.reportWebsite, canReport, canReport);
@@ -655,7 +656,8 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         setButtonState(domElements.allowWebsite, canAllow, canAllow);
         setButtonState(domElements.continueButton, canContinue, canContinue);
         setButtonState(domElements.backButton, true, true);
-        setElementVisibility(domElements.reportBreakpoint, canReport && canAct);
+        // The break only separates Report from Allow.
+        setElementVisibility(domElements.reportBreakpoint, canReport && canAllow);
     }
 
     function applyNextBlockedContext(nextContext) {
