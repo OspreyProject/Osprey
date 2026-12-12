@@ -1300,7 +1300,46 @@ test('global allow matches answer ALLOWED without a request or cache write', asy
     }
 });
 
-test('a managed blocklist hit blocks as MALICIOUS and aborts the tab', async () => {
+test('scans of one tab under different ids run side by side until each is ended on its own or with the tab', async () => {
+    const harness = createEngineHarness();
+    const scanAs = (scanId, url) => {
+        const results = [];
+        const promise = harness.engine.scanUrl({
+            tabId: 5, scanId, url, providers: [direct('feed')], expirationSeconds: 60,
+            onResult: result => results.push(result.result),
+        });
+        return {promise, results};
+    };
+
+    const page = scanAs(1, 'https://page.example/');
+    const started = scanAs(2, 'https://started.example/');
+    await waitFor(() => harness.requests.length === 2);
+    assert.ok(harness.requests.every(request => !request.options.signal.aborted), 'neither replaces the other');
+
+    harness.engine.abortScan(5, 2);
+    harness.engine.abortScan(5, 2);
+    harness.engine.abortScan(6, 1);
+    await started.promise;
+    assert.deepEqual(started.results, ['failed']);
+    assert.equal(harness.requests[0].options.signal.aborted, false, 'ending one scan leaves the other running');
+
+    const later = scanAs(3, 'https://later.example/');
+    await waitFor(() => harness.requests.length === 3);
+    await harness.engine.abortTab(5);
+    await Promise.all([page.promise, later.promise]);
+    assert.deepEqual([page.results, later.results], [['failed'], ['failed']]);
+    assert.deepEqual(harness.clearedTabs, [5]);
+
+    // A finished scan no longer counts as running: a new one under its id starts cleanly.
+    const done = scanAs(1, 'https://done.example/');
+    await waitFor(() => harness.requests.length === 4);
+    harness.requests[3].respond({verdict: 'allowed'});
+    await done.promise;
+    harness.engine.abortScan(5, 1);
+    assert.deepEqual(done.results, ['allowed']);
+});
+
+test('a managed blocklist hit blocks as MALICIOUS and replaces the earlier scan with its id', async () => {
     const harness = createEngineHarness();
     const managed = {id: 'managed-blocklist', displayName: 'Managed Blocklist', kind: 'managed_local', state: {enabled: true}};
     const feed = direct('feed');
@@ -1314,7 +1353,7 @@ test('a managed blocklist hit blocks as MALICIOUS and aborts the tab', async () 
     assert.deepEqual(scan.results, [{result: 'malicious', origin: 'managed-blocklist', isBlocking: true}]);
     assert.deepEqual(inFlight.verdicts(), ['failed'], 'the previous scan on the tab was replaced');
     assert.ok(harness.logs.info.includes('[FEED] Failed to check URL: navigation-replaced'));
-    assert.deepEqual(harness.clearedTabs, [7, 7], 'once when the first scan started, once for the block');
+    assert.deepEqual(harness.clearedTabs, [], 'only aborting the whole tab clears its processing markers');
     assert.equal(harness.requests.length, 1);
 
     // Without a managed provider a managed block decision is ignored.

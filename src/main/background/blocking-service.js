@@ -33,6 +33,13 @@ globalThis.OspreyBlockingService = (() => {
     const suppressedNavigations = new Map();
     const suppressedNavDuration = 2500;
 
+    // Each tab runs at most three scans: one for the navigation it has started, one for the page it
+    // shows, and one for that page's newest history API URL. A navigation ends the previous page's
+    // scans only when it commits, since one that never commits (a 204, window.stop(), a host that
+    // never answers) leaves that page on screen.
+    const scansByTab = new Map();
+    let lastScanId = 0;
+
     const lastBlockedSignatureByTab = new Map();
     const pendingBlockedPayloadByTab = new Map();
     const warningPortsByTab = new Map();
@@ -132,6 +139,64 @@ globalThis.OspreyBlockingService = (() => {
 
         suppressedNavigations.delete(key);
         return Date.now() - timestamp <= suppressedNavDuration;
+    };
+
+    // The slot ('pending', 'page' or 'sameDocument') that holds the scan, or null once it was replaced.
+    const scanSlotOf = (tabId, scanId) => {
+        const slots = scansByTab.get(tabId);
+
+        if (scanId === undefined) {
+            return null;
+        }
+
+        if (slots?.pending === scanId) {
+            return 'pending';
+        }
+
+        if (slots?.page === scanId) {
+            return 'page';
+        }
+        return slots?.sameDocument === scanId ? 'sameDocument' : null;
+    };
+
+    // Starts a scan in the slot, ending the one it replaces.
+    const replaceScan = (tabId, slot) => {
+        let slots = scansByTab.get(tabId);
+
+        if (!slots) {
+            slots = {};
+            scansByTab.set(tabId, slots);
+        }
+
+        if (slots[slot] !== undefined) {
+            providerEngine.abortScan(tabId, slots[slot]);
+        }
+
+        slots[slot] = ++lastScanId;
+        return slots[slot];
+    };
+
+    // A committed navigation's scan (the started navigation's, or, when none was seen, the one
+    // already checking the committed URL) becomes the page's; every other scan of the tab ends. A
+    // page committed under no URL keeps none.
+    const commitScans = (tabId, normalizedUrl) => {
+        const slots = scansByTab.get(tabId) || {};
+        const inFlight = inFlightNavigations.get(buildNavigationKey(tabId, normalizedUrl));
+        const kept = normalizedUrl ? slots.pending ?? (scanSlotOf(tabId, inFlight) === null ? undefined : inFlight) :
+            undefined;
+
+        for (const scanId of [slots.pending, slots.page, slots.sameDocument]) {
+            if (scanId !== undefined && scanId !== kept) {
+                providerEngine.abortScan(tabId, scanId);
+            }
+        }
+
+        scansByTab.set(tabId, kept === undefined ? {} : {page: kept});
+    };
+
+    const abortScans = tabId => {
+        scansByTab.delete(tabId);
+        return providerEngine.abortTab(tabId);
     };
 
     const getBlockedContextPayload = context => {
@@ -313,6 +378,7 @@ globalThis.OspreyBlockingService = (() => {
     };
 
     const clearTab = tabId => {
+        scansByTab.delete(tabId);
         warningPortsByTab.delete(tabId);
         lastBlockedSignatureByTab.delete(tabId);
         pendingBlockedPayloadByTab.delete(tabId);
@@ -326,7 +392,7 @@ globalThis.OspreyBlockingService = (() => {
     };
 
     const cleanupAfterNavigation = tabId => {
-        providerEngine.abortTab(tabId).then(() => {
+        abortScans(tabId).then(() => {
             // ignored
         });
 
@@ -336,7 +402,7 @@ globalThis.OspreyBlockingService = (() => {
     };
 
     const sendToSafety = async tabId => {
-        await providerEngine.abortTab(tabId);
+        await abortScans(tabId);
         await retireBlockedUI(tabId);
 
         try {
@@ -388,16 +454,22 @@ globalThis.OspreyBlockingService = (() => {
             return;
         }
 
-        // Every scan starts after its navigation sets the frame-zero URL, and closing the tab or
-        // ending the navigation (allow, continue, a new page) removes it, so an empty URL means the
-        // verdict is stale and must not re-create a context for the tab.
-        const currentUrl = resultAggregationService.getFrameZeroUrl(tabId);
+        // Every scan starts after its navigation records its URL, and closing the tab or ending the
+        // navigation (allow, continue, another page committing) forgets it, so a verdict for a URL
+        // the tab no longer has is stale and must not re-create a context for the tab.
+        const scope = resultAggregationService.verdictScope(tabId, navigationUrl);
 
-        if (currentUrl !== navigationUrl) {
+        if (scope === null) {
             return;
         }
 
-        resultAggregationService.recordBlockingResult(tabId, navigationUrl, protectionResult.origin, protectionResult.result,
+        // Verdicts for the URLs one page had (the one it loaded from, its history API URLs) add up
+        // in that page's context; a started navigation's verdicts are its own.
+        const existingUrl = resultAggregationService.getBlockedUrl(tabId);
+        const contextUrl = scope === 'page' && resultAggregationService.verdictScope(tabId, existingUrl) === 'page' ?
+            existingUrl : navigationUrl;
+
+        resultAggregationService.recordBlockingResult(tabId, contextUrl, protectionResult.origin, protectionResult.result,
             withoutCredentials(originalUrl));
 
         if (runtime.effectiveState.app.notificationProtection === 'on') {
@@ -408,13 +480,12 @@ globalThis.OspreyBlockingService = (() => {
 
         await resultAggregationService.persist();
 
-        // The tab may have moved on while the write was pending: a new navigation clears this
-        // context and replaces the frame-zero URL, and with no context there is nothing to block.
+        // The tab may have moved on while the write was pending: a committed navigation clears this
+        // context and forgets the URL, and with no context there is nothing to block.
         const blockedContext = resultAggregationService.getBlockedContext(tabId);
-        const latestUrl = resultAggregationService.getFrameZeroUrl(tabId);
 
-        if (!blockedContext || blockedContext.url !== navigationUrl || resultAggregationService.isRetired(tabId) ||
-            latestUrl !== navigationUrl) {
+        if (!blockedContext || blockedContext.url !== contextUrl || resultAggregationService.isRetired(tabId) ||
+            resultAggregationService.verdictScope(tabId, navigationUrl) === null) {
             return;
         }
 
@@ -436,7 +507,7 @@ globalThis.OspreyBlockingService = (() => {
         lastBlockedSignatureByTab.delete(tabId);
 
         const warningUrl = urlService.buildWarningPageUrl({
-            url: navigationUrl,
+            url: contextUrl,
             origin: protectionResult.origin,
             result: protectionResult.result,
         });
@@ -449,7 +520,9 @@ globalThis.OspreyBlockingService = (() => {
         }
     };
 
-    const handleNavigation = async details => {
+    // A navigation starts a new page (onBeforeNavigate); every other event (a history API change, a
+    // fragment, tabs.onUpdated, onCompleted) continues the page the tab shows or is loading.
+    const handleNavigation = async (details, continuesPage = false) => {
         const parsed = urlService.parseHttpUrl(details?.url);
 
         if (!parsed || typeof details?.tabId !== 'number') {
@@ -459,12 +532,31 @@ globalThis.OspreyBlockingService = (() => {
         const normalizedUrl = urlService.normalizeUrl(parsed);
         const navKey = buildNavigationKey(details.tabId, normalizedUrl);
 
-        if (shouldSkipSuppressedNavigation(details.tabId, normalizedUrl) || inFlightNavigations.has(navKey)) {
+        if (shouldSkipSuppressedNavigation(details.tabId, normalizedUrl)) {
             return;
         }
 
-        const token = {};
-        inFlightNavigations.set(navKey, token);
+        // A URL already being checked is not checked twice, unless that check was replaced since
+        // (the tab started another navigation and came back), which would leave it unchecked. A
+        // navigation started to it takes the check over, so committing it keeps that check.
+        const inFlight = inFlightNavigations.get(navKey);
+        const inFlightSlot = scanSlotOf(details.tabId, inFlight);
+
+        if (inFlightSlot !== null) {
+            if (!continuesPage && inFlightSlot !== 'pending') {
+                const slots = scansByTab.get(details.tabId);
+
+                if (slots.pending !== undefined) {
+                    providerEngine.abortScan(details.tabId, slots.pending);
+                }
+                slots.pending = inFlight;
+                resultAggregationService.startNavigation(details.tabId, normalizedUrl);
+            }
+            return;
+        }
+
+        const scanId = replaceScan(details.tabId, continuesPage ? 'sameDocument' : 'pending');
+        inFlightNavigations.set(navKey, scanId);
 
         try {
             const runtime = await providerRuntimeFactory.createRuntime();
@@ -474,11 +566,19 @@ globalThis.OspreyBlockingService = (() => {
             }
 
             await resultAggregationService.ensureHydrated();
-            resultAggregationService.beginNavigation(details.tabId);
-            resultAggregationService.setFrameZeroUrl(details.tabId, normalizedUrl);
-            lastBlockedSignatureByTab.delete(details.tabId);
 
-            badgeService.clear(details.tabId);
+            // The navigation may have been replaced, or have committed, while this waited.
+            const slot = scanSlotOf(details.tabId, scanId);
+
+            if (slot === null) {
+                return;
+            }
+
+            if (slot === 'pending') {
+                resultAggregationService.startNavigation(details.tabId, normalizedUrl);
+            } else {
+                resultAggregationService.setFrameZeroUrl(details.tabId, normalizedUrl);
+            }
 
             const intelMode = runtime.effectiveState.app.domainIntelMode;
 
@@ -524,6 +624,7 @@ globalThis.OspreyBlockingService = (() => {
 
             await providerEngine.scanUrl({
                 tabId: details.tabId,
+                scanId,
                 url: normalizedUrl,
                 providers: runtime.providers,
                 expirationSeconds: runtime.effectiveState.app.cacheExpirationSeconds,
@@ -532,24 +633,38 @@ globalThis.OspreyBlockingService = (() => {
                 }),
             });
         } finally {
-            if (inFlightNavigations.get(navKey) === token) {
+            if (inFlightNavigations.get(navKey) === scanId) {
                 inFlightNavigations.delete(navKey);
             }
         }
     };
 
-    // The browser drops a tab's badge text when a cross-document navigation commits, but a cached
-    // verdict often set it earlier, on onBeforeNavigate. Show this page's count again; a page that is
-    // never scanned (handleNavigation ignores it) gets none, not the previous page's.
-    const handleNavigationCommitted = details => {
+    // A committed page replaces the one the tab showed: that page's scans end and its verdicts no
+    // longer apply. The warning page commits too, but stands for the blocked page and changes nothing.
+    // The browser drops a tab's badge text on a cross-document commit, but a cached verdict often set
+    // it earlier, on onBeforeNavigate, so this page's count is shown again; a page that is never
+    // scanned gets none, not the previous page's.
+    const handleNavigationCommitted = async details => {
         if (details?.frameId !== 0 || typeof details.tabId !== 'number') {
             return;
         }
 
-        if (urlService.parseHttpUrl(details.url) || urlService.isWarningPageUrl(details.url)) {
+        if (urlService.isWarningPageUrl(details.url)) {
             badgeService.reapply(details.tabId);
-        } else {
+            return;
+        }
+
+        // A page that is never scanned (a browser page, about:blank) is committed under no URL.
+        const parsed = urlService.parseHttpUrl(details.url);
+        const normalizedUrl = parsed ? urlService.normalizeUrl(parsed) : '';
+        commitScans(details.tabId, normalizedUrl);
+        await resultAggregationService.ensureHydrated();
+
+        if (resultAggregationService.commitNavigation(details.tabId, normalizedUrl) || !parsed) {
+            lastBlockedSignatureByTab.delete(details.tabId);
             badgeService.clear(details.tabId);
+        } else {
+            badgeService.reapply(details.tabId);
         }
     };
 

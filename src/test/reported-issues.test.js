@@ -204,6 +204,7 @@ const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSe
         OspreyPolicyService: {getActionRestrictions: async () => ({hideWarningProceedButton: hideProceed})},
         OspreyProviderEngine: {
             abortTab: async () => {
+            }, abortScan() {
             }, scanUrl: async request => {
                 scans.push(request);
             }
@@ -249,12 +250,13 @@ const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSe
             recordBlockingResult: (tabId, url, origin, result) => contextByTab.set(tabId,
                 {url, origins: [origin], primaryOrigin: origin, primaryResult: result}),
             getFrameZeroUrl: tabId => frameZeroByTab.get(tabId) ?? '',
+            getBlockedUrl: tabId => contextByTab.get(tabId)?.url ?? '',
+            verdictScope: (tabId, url) => url && frameZeroByTab.get(tabId) === url ? 'page' : null,
             isRetired: () => false,
             isRedirected: () => false,
             markRedirected() {
             },
-            beginNavigation() {
-            },
+            startNavigation: (tabId, url) => frameZeroByTab.set(tabId, url),
             setFrameZeroUrl: (tabId, url) => frameZeroByTab.set(tabId, url),
         },
         OspreyProtectionResult: {create: value => ({...value, isBlocking: true})},
@@ -512,7 +514,7 @@ test('a protected domain is never blocked as a lookalike of another protected do
     }
 });
 
-test('a late verdict for the previous page never redirects the tab after it navigates on', async () => {
+test('a late verdict for the previous page never redirects the tab after another page commits', async () => {
     // One supporting provider meets the threshold alone; one of four does not (threshold 2).
     for (const [supporting, navigateAway] of [[['a'], false], [['a'], true], [['a', 'b', 'c', 'd'], true]]) {
         const label = `${supporting.length} supporting, navigate away: ${navigateAway}`;
@@ -534,6 +536,7 @@ test('a late verdict for the previous page never redirects the tab after it navi
 
         if (navigateAway) {
             await fixture.service.handleNavigation({tabId: 1, url: 'https://second.example/'});
+            await fixture.service.handleNavigationCommitted({tabId: 1, frameId: 0, url: 'https://second.example/'});
         }
 
         hold.resolve();

@@ -92,6 +92,8 @@ test('managed popup-hiding policy cannot skip external URLs containing the popup
         OspreyMessageBus: {Messages: {}},
         OspreyProviderEngine: {
             scanUrl: async request => scanned.push(request.url),
+            abortScan() {
+            },
         },
         OspreyProviderRuntimeFactory: {
             createRuntime: async () => ({
@@ -102,9 +104,7 @@ test('managed popup-hiding policy cannot skip external URLs containing the popup
         OspreyResultAggregationService: {
             ensureHydrated: async () => {
             },
-            beginNavigation() {
-            },
-            setFrameZeroUrl() {
+            startNavigation() {
             },
         },
     });
@@ -129,6 +129,192 @@ test('managed popup-hiding policy cannot skip external URLs containing the popup
         'https://evil.com/pages/popup/popup-page.html',
         'https://login_microsoft.evil.com/',
     ]);
+});
+
+// Browser events reach the real navigation, blocking, aggregation and engine services; only the
+// provider's HTTP lookups, storage and the badge are fakes. The provider checks full URLs.
+const navigationHarness = () => {
+    const listeners = new Map();
+    const event = name => ({
+        addListener: listener => listeners.set(name, listener),
+    });
+    const lookups = [];
+    const navigated = [];
+    const quiet = {debug() {}, info() {}, warn() {}, error() {}, log() {}};
+    const runtime = {
+        providers: [{id: 'urls', displayName: 'URL list', lookupTarget: 'url', responseRules: [], state: {enabled: true}}],
+        effectiveState: {app: {domainIntelMode: 'off', notificationProtection: 'off', cacheExpirationSeconds: 60}},
+        blockingProviderIdsByResult: {malicious: new Set(['urls'])},
+        providersById: new Map([['urls', {}]]),
+    };
+    const context = createContext({
+        AbortController,
+        console: quiet,
+        fetch: (url, {signal}) => new Promise((resolve, reject) => {
+            const target = new URL(url).searchParams.get('u');
+            lookups.push({
+                target,
+                signal,
+                respond: verdict => resolve({ok: true, status: 200, json: async () => ({verdict})}),
+            });
+            signal.addEventListener('abort', () => reject(signal.reason), {once: true});
+        }),
+        OspreyBrowserAPI: {
+            api: {
+                webNavigation: Object.fromEntries(['onBeforeNavigate', 'onCommitted', 'onCompleted',
+                    'onHistoryStateUpdated', 'onReferenceFragmentUpdated'].map(name => [name, event(name)])),
+                tabs: {onUpdated: event('tabs.onUpdated'), onRemoved: event('tabs.onRemoved')},
+            },
+            safeRuntimeURL: file => `chrome-extension://test/${file}`,
+            storageGet: async () => ({}),
+            storageSet: async () => undefined,
+            tabsUpdate: async (tabId, {url}) => {
+                navigated.push([tabId, url]);
+            },
+        },
+        OspreyBadgeService: {clear() {}, syncWithContext() {}, reapply() {}},
+        OspreyCacheService: {
+            getManagedListDecision: async () => ({allowed: false, blocked: false}),
+            matchesGlobalPattern: async () => false,
+            getAllowedEntry: async () => null,
+            getBlockedEntry: async () => null,
+            markBlocked: async () => undefined,
+            markAllowed: async () => undefined,
+            markProcessing() {},
+            clearProcessing() {},
+            clearProcessingByTab() {},
+        },
+        OspreyEventLogService: {recordDetection() {}, recordLocal() {}, recordOverride() {}},
+        OspreyPolicyService: {getActionRestrictions: async () => ({})},
+        OspreyProviderRuntimeFactory: {createRuntime: async () => runtime},
+        OspreyRequestBuilder: {
+            buildRequest: (provider, url) => ({
+                url: `https://api.example/${provider.id}?u=${encodeURIComponent(url)}`, options: {}, timeoutMs: 1000,
+            }),
+        },
+        OspreyResponseRuleEngine: {evaluateRules: body => body.verdict},
+        OspreyTimedSignal: {create: signal => ({signal, cleanup() {}})},
+    });
+
+    for (const file of ['platform/message-bus.js', 'platform/url-service.js', 'platform/protection-result.js',
+        'providers/provider-engine.js', 'background/result-aggregation-service.js', 'background/blocking-service.js',
+        'background/navigation-service.js']) {
+        load(context, file);
+    }
+    context.OspreyNavigationService.register();
+
+    const settle = async () => {
+        for (let i = 0; i < 30; i++) {
+            await new Promise(resolve => setImmediate(resolve));
+        }
+    };
+    const fire = async (name, url, tabId = 1) => {
+        const listener = listeners.get(name);
+
+        if (name.startsWith('tabs.')) {
+            listener(tabId, {url});
+        } else {
+            listener({tabId, frameId: 0, url});
+        }
+        await settle();
+    };
+    // The page's own lookup that is still waiting for an answer.
+    const openLookup = target => lookups.find(lookup => lookup.target === target && !lookup.signal.aborted);
+    const warnedAbout = url => navigated.some(([, warning]) =>
+        warning.startsWith('chrome-extension://test/') && new URL(warning).searchParams.get('url') === url);
+
+    return {fire, settle, lookups, openLookup, navigated, warnedAbout};
+};
+
+const listedUrl = 'https://phish.example/login';
+
+test('a listed page is blocked once its check answers, before or after it commits', async () => {
+    for (const commitFirst of [false, true]) {
+        const h = navigationHarness();
+        await h.fire('onBeforeNavigate', listedUrl);
+
+        if (commitFirst) {
+            await h.fire('onCommitted', listedUrl);
+        }
+        h.openLookup(listedUrl).respond('malicious');
+        await h.settle();
+        assert.ok(h.warnedAbout(listedUrl), `commit first: ${commitFirst}`);
+        assert.equal(h.lookups.length, 1);
+    }
+});
+
+test('a navigation that never commits does not cancel the check of the page still shown', async () => {
+    const h = navigationHarness();
+    await h.fire('onBeforeNavigate', listedUrl);
+    await h.fire('onCommitted', listedUrl);
+
+    // The page starts a navigation that never commits (a 204, window.stop() or a host that never
+    // answers), so the listed page stays on screen.
+    await h.fire('onBeforeNavigate', 'https://elsewhere.example/');
+    await h.fire('onBeforeNavigate', 'http://10.255.255.1/');
+
+    h.openLookup(listedUrl)?.respond('malicious');
+    await h.settle();
+    assert.ok(h.warnedAbout(listedUrl), 'the listed page is blocked');
+});
+
+test('leaving for a listed URL and coming back while the first check runs still blocks it', async () => {
+    const h = navigationHarness();
+    await h.fire('onBeforeNavigate', listedUrl);
+    await h.fire('onBeforeNavigate', 'http://10.255.255.1/');
+    await h.fire('onBeforeNavigate', listedUrl);
+    await h.fire('onCommitted', listedUrl);
+
+    for (const lookup of h.lookups.filter(entry => entry.target === listedUrl && !entry.signal.aborted)) {
+        lookup.respond('malicious');
+    }
+    await h.settle();
+    assert.ok(h.warnedAbout(listedUrl), 'the listed page is blocked');
+});
+
+test('a page that changes its own URL with the history API is still blocked for the URL it loaded from', async () => {
+    for (const [eventName, changed] of [
+        ['onHistoryStateUpdated', 'https://phish.example/home'],
+        ['onReferenceFragmentUpdated', `${listedUrl}#done`],
+    ]) {
+        const h = navigationHarness();
+        await h.fire('onBeforeNavigate', listedUrl);
+        await h.fire('onCommitted', listedUrl);
+        await h.fire(eventName, changed);
+        await h.fire('tabs.onUpdated', changed);
+
+        h.openLookup(listedUrl)?.respond('malicious');
+        await h.settle();
+        assert.ok(h.warnedAbout(listedUrl), `${eventName}: the listed page is blocked`);
+    }
+});
+
+test('a page the tab has left is not blocked by its late verdict', async () => {
+    const h = navigationHarness();
+    await h.fire('onBeforeNavigate', listedUrl);
+    await h.fire('onCommitted', listedUrl);
+    const late = h.openLookup(listedUrl);
+
+    await h.fire('onBeforeNavigate', 'https://safe.example/');
+    await h.fire('onCommitted', 'https://safe.example/');
+    late.respond('malicious');
+    await h.settle();
+    assert.equal(h.warnedAbout(listedUrl), false);
+    assert.equal(h.navigated.length, 0);
+});
+
+test('a page the tab left for a browser page is not blocked by its late verdict', async () => {
+    const h = navigationHarness();
+    await h.fire('onBeforeNavigate', listedUrl);
+    await h.fire('onCommitted', listedUrl);
+    const late = h.lookups.find(lookup => lookup.target === listedUrl);
+
+    // The new tab page is never scanned, but it replaces the listed page all the same.
+    await h.fire('onBeforeNavigate', 'chrome://newtab/');
+    await h.fire('onCommitted', 'chrome://newtab/');
+    late.respond('malicious');
+    await h.settle();
+    assert.equal(h.navigated.length, 0, 'the tab stays on the page the user opened');
 });
 
 test('navigation and alarm listeners are ready before startup storage resolves', async () => {

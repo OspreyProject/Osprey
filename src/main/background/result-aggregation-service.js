@@ -33,6 +33,18 @@ globalThis.OspreyResultAggregationService = (() => {
     const frameZeroUrlByTab = new Map();
     const warningPageReadyTabs = new Set();
 
+    // Besides the frame-zero URL (the tab's newest URL), a verdict still applies to the navigation the
+    // tab has started but not committed, and to the URL that loaded the page it shows: a navigation
+    // that never commits, or a history API change, leaves that page on screen. Kept in memory only,
+    // like the scans whose verdicts they admit.
+    const pendingUrlByTab = new Map();
+    const documentUrlByTab = new Map();
+
+    const forgetNavigation = tabId => {
+        pendingUrlByTab.delete(tabId);
+        documentUrlByTab.delete(tabId);
+    };
+
     const authoritativeBlocked = new Set();
     const authoritativeMeta = new Set();
 
@@ -321,8 +333,9 @@ globalThis.OspreyResultAggregationService = (() => {
         };
     };
 
-    // Runs on every top-level and SPA navigation, so it writes only when it clears a blocked context
-    // or warning page, or before hydration, when the stored snapshot may still hold this tab's context.
+    // Runs on every committed page, so it writes only when it clears a blocked context or warning
+    // page, or before hydration, when the stored snapshot may still hold this tab's context. Returns
+    // whether it cleared either.
     const beginNavigation = tabId => {
         const wasHydrated = hydrated;
         markBlockedAuthoritative(tabId);
@@ -335,6 +348,7 @@ globalThis.OspreyResultAggregationService = (() => {
                 // ignored
             });
         }
+        return clearedBlocked || clearedWarning;
     };
 
     // Not written on its own: the frame-zero URL is read only by a scan's verdict, which a restarted
@@ -346,6 +360,53 @@ globalThis.OspreyResultAggregationService = (() => {
     };
 
     const getFrameZeroUrl = tabId => frameZeroUrlByTab.get(tabId) || '';
+
+    // A navigation the tab started; the page it shows stays until the navigation commits. A context
+    // for the same URL is an earlier visit's, maybe already redirected: this visit starts its own,
+    // so it is blocked again.
+    const startNavigation = (tabId, url) => {
+        if (blockedByTab.get(tabId)?.url === url) {
+            beginNavigation(tabId);
+        }
+
+        setFrameZeroUrl(tabId, url);
+        pendingUrlByTab.set(tabId, url);
+    };
+
+    // A navigation committed: the page loaded from the started navigation's URL (the committed URL
+    // differs after a server redirect) replaces the previous one, whose verdicts no longer apply.
+    // Returns whether the previous page's blocked context or warning page was cleared. A page that
+    // is never scanned (a browser page) commits under an empty URL: no verdict applies to it, but the
+    // context stays, so going back to a warning page left this way can show it again.
+    const commitNavigation = (tabId, url) => {
+        if (!url) {
+            markMetaAuthoritative(tabId);
+            frameZeroUrlByTab.delete(tabId);
+            forgetNavigation(tabId);
+            return false;
+        }
+
+        const documentUrl = pendingUrlByTab.get(tabId) || url;
+        pendingUrlByTab.delete(tabId);
+        documentUrlByTab.set(tabId, documentUrl);
+        setFrameZeroUrl(tabId, url);
+
+        const contextUrl = blockedByTab.get(tabId)?.url;
+        return contextUrl === documentUrl || contextUrl === url ? false : beginNavigation(tabId);
+    };
+
+    // Which navigation a verdict for the URL belongs to: 'pending' for the one the tab has started,
+    // 'page' for the page it shows (any URL it had), or null when it no longer applies.
+    const verdictScope = (tabId, url) => {
+        if (typeof url !== 'string' || url.length === 0) {
+            return null;
+        }
+
+        if (pendingUrlByTab.get(tabId) === url) {
+            return 'pending';
+        }
+        return frameZeroUrlByTab.get(tabId) === url || documentUrlByTab.get(tabId) === url ? 'page' : null;
+    };
 
     const recordBlockingResult = (tabId, url, origin, result, originalUrl = '') => {
         markBlockedAuthoritative(tabId);
@@ -419,6 +480,7 @@ globalThis.OspreyResultAggregationService = (() => {
         }
 
         frameZeroUrlByTab.delete(tabId);
+        forgetNavigation(tabId);
         warningPageReadyTabs.delete(tabId);
 
         persist().then(() => {
@@ -439,6 +501,7 @@ globalThis.OspreyResultAggregationService = (() => {
         context.retired = false;
         context.redirected = true;
         frameZeroUrlByTab.set(tabId, context.url);
+        forgetNavigation(tabId);
 
         persist().then(() => {
             // ignored
@@ -462,6 +525,8 @@ globalThis.OspreyResultAggregationService = (() => {
     };
 
     const getOriginalUrl = tabId => blockedByTab.get(tabId)?.originalUrl || '';
+
+    const getBlockedUrl = tabId => blockedByTab.get(tabId)?.url || '';
 
     const removeOrigin = (tabId, origin) => {
         const current = blockedByTab.get(tabId);
@@ -494,6 +559,7 @@ globalThis.OspreyResultAggregationService = (() => {
         markMetaAuthoritative(tabId);
         blockedByTab.delete(tabId);
         frameZeroUrlByTab.delete(tabId);
+        forgetNavigation(tabId);
         warningPageReadyTabs.delete(tabId);
 
         persist().then(() => {
@@ -525,6 +591,7 @@ globalThis.OspreyResultAggregationService = (() => {
 
         const clearedBlocked = blockedByTab.delete(tabId);
         frameZeroUrlByTab.delete(tabId);
+        forgetNavigation(tabId);
         const clearedWarning = warningPageReadyTabs.delete(tabId);
 
         // Runs for every closed tab; like beginNavigation, it writes only when blocked state changed.
@@ -559,6 +626,7 @@ globalThis.OspreyResultAggregationService = (() => {
 
         blockedByTab.set(tabId, context);
         frameZeroUrlByTab.set(tabId, context.url);
+        forgetNavigation(tabId);
 
         persist().then(() => {
             // ignored
@@ -588,10 +656,14 @@ globalThis.OspreyResultAggregationService = (() => {
         beginNavigation,
         setFrameZeroUrl,
         getFrameZeroUrl,
+        startNavigation,
+        commitNavigation,
+        verdictScope,
         recordBlockingResult,
         markRedirected,
         isRedirected,
         getBlockedContext,
+        getBlockedUrl,
         getOriginalUrl,
         removeOrigin,
         clear,

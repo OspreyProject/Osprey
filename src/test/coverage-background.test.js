@@ -632,8 +632,8 @@ const navigationFixture = (options = {}) => {
     const clock = {now: 2_000_000};
     const listeners = {};
     const event = name => ({addListener: listener => (listeners[name] ??= []).push(listener)});
-    const calls = {navigations: [], warnings: [], commits: []};
-    const results = {navigation: () => Promise.resolve(), warning: () => Promise.resolve()};
+    const calls = {navigations: [], continues: [], warnings: [], commits: []};
+    const results = {navigation: () => Promise.resolve(), warning: () => Promise.resolve(), commit: () => Promise.resolve()};
     const defaultApi = {
         webNavigation: Object.fromEntries(
             ['onBeforeNavigate', 'onCompleted', 'onHistoryStateUpdated', 'onReferenceFragmentUpdated', 'onCommitted']
@@ -647,15 +647,19 @@ const navigationFixture = (options = {}) => {
         Date: {now: () => clock.now},
         OspreyBrowserAPI: {api: 'api' in options ? options.api : defaultApi, safeRuntimeURL},
         OspreyBlockingService: {
-            handleNavigation: details => {
+            handleNavigation: (details, continuesPage) => {
                 calls.navigations.push({...details});
+                calls.continues.push(continuesPage);
                 return results.navigation();
             },
             markWarningPageReady: (tabId, url) => {
                 calls.warnings.push([tabId, url]);
                 return results.warning();
             },
-            handleNavigationCommitted: details => calls.commits.push({...details}),
+            handleNavigationCommitted: details => {
+                calls.commits.push({...details});
+                return results.commit();
+            },
         },
     });
     load(context, 'platform/url-service.js');
@@ -719,6 +723,22 @@ test('subframes, URL-less updates and tab-less events are handled as before', ()
 
     fire('onCommitted', {frameId: 0, tabId: 3, url: 'https://a.example/'});
     assert.deepEqual(calls.commits, [{frameId: 0, tabId: 3, url: 'https://a.example/'}]);
+});
+
+test('only onBeforeNavigate starts a page, and a failed commit is logged', async () => {
+    const {service, calls, results, logs, fire} = navigationFixture();
+    service.register();
+    fire('onBeforeNavigate', {frameId: 0, tabId: 1, url: 'https://a.example/'});
+    fire('onHistoryStateUpdated', {frameId: 0, tabId: 1, url: 'https://a.example/b'});
+    fire('onReferenceFragmentUpdated', {frameId: 0, tabId: 1, url: 'https://a.example/c#d'});
+    fire('onUpdated', 1, {url: 'https://a.example/d'});
+    fire('onCompleted', {frameId: 0, tabId: 1, url: 'https://a.example/e'});
+    assert.deepEqual(calls.continues, [false, true, true, true, true]);
+
+    results.commit = () => Promise.reject(new Error('commit failed'));
+    fire('onCommitted', {frameId: 0, tabId: 1, url: 'https://a.example/'});
+    await tick();
+    assert.deepEqual(logs.error, ['onCommitted failed']);
 });
 
 test('warning page loads mark the page ready once per window and failures are logged', async () => {
@@ -827,6 +847,7 @@ const blockingHarness = ({runtime = defaultRuntime(), wrapUrlService = null, wra
     const created = [];
     const badge = [];
     const aborted = [];
+    const abortedScans = [];
     const logged = [];
     const cacheCalls = [];
     const scans = [];
@@ -880,6 +901,9 @@ const blockingHarness = ({runtime = defaultRuntime(), wrapUrlService = null, wra
             abortTab: async tabId => {
                 aborted.push(tabId);
             },
+            abortScan: (tabId, scanId) => {
+                abortedScans.push([tabId, scanId]);
+            },
             scanUrl: async request => {
                 scans.push(request);
             },
@@ -932,8 +956,8 @@ const blockingHarness = ({runtime = defaultRuntime(), wrapUrlService = null, wra
     };
 
     return {
-        context, service, aggregation, fakes, clock, logs, navigated, created, badge, aborted, logged, cacheCalls,
-        scans, failUrls, block,
+        context, service, aggregation, fakes, clock, logs, navigated, created, badge, aborted, abortedScans, logged,
+        cacheCalls, scans, failUrls, block,
         get runtimeCalls() {
             return runtimeCalls;
         },
@@ -1029,6 +1053,118 @@ test('verdicts that no longer apply to the tab are ignored', async () => {
     await h.scans[1].onResult({isBlocking: true, origin: 'b', result: 'malicious'});
     assert.deepEqual(plain(h.aggregation.getBlockedContext(1).origins), ['a']);
     assert.equal(h.navigated.length, 1);
+});
+
+// Scans that never finish, so each stays in flight as it would while a provider is slow.
+const holdScans = h => {
+    h.fakes.engine.scanUrl = request => {
+        h.scans.push(request);
+        return new Promise(() => undefined);
+    };
+};
+const commit = (h, url, tabId = 1) => h.service.handleNavigationCommitted({frameId: 0, tabId, url});
+const blocking = origin => ({isBlocking: true, origin, result: 'malicious'});
+
+test('verdicts for every URL one page had add up, while a started navigation keeps its own', async () => {
+    const movedUrl = 'https://bad.example/account';
+    const h = blockingHarness({runtime: fourProviders()});
+    await h.service.handleNavigation({tabId: 1, url: blockedUrl});
+    await commit(h, blockedUrl);
+    await h.service.handleNavigation({tabId: 1, url: movedUrl}, true);
+    await h.scans[1].onResult(blocking('a'));
+    assert.equal(h.navigated.length, 0, 'one verdict of four is below the threshold');
+
+    // The verdict for the URL the page loaded from counts toward the same page.
+    await h.scans[0].onResult(blocking('b'));
+    assert.deepEqual(plain(h.aggregation.getBlockedContext(1).origins).sort(), ['a', 'b']);
+    assert.deepEqual(h.navigated, [[1, warningUrlFor(movedUrl, 'b')]]);
+
+    const started = blockingHarness({runtime: fourProviders()});
+    await started.service.handleNavigation({tabId: 1, url: blockedUrl});
+    await commit(started, blockedUrl);
+    await started.scans[0].onResult(blocking('a'));
+    await started.service.handleNavigation({tabId: 1, url: otherBlockedUrl});
+    await started.scans[1].onResult(blocking('b'));
+    assert.deepEqual(plain(started.aggregation.getBlockedContext(1).origins), ['b']);
+    assert.equal(started.navigated.length, 0);
+});
+
+test('visiting a blocked page again is blocked again', async () => {
+    const h = blockingHarness();
+    await h.block(1, blockedUrl);
+    assert.deepEqual(h.navigated, [[1, warningUrlFor(blockedUrl)]]);
+
+    // Back from the warning page, or the URL typed again: a new visit with its own verdict.
+    await h.service.handleNavigation({tabId: 1, url: blockedUrl});
+    await h.scans.at(-1).onResult(blocking('a'));
+    assert.deepEqual(h.navigated, [[1, warningUrlFor(blockedUrl)], [1, warningUrlFor(blockedUrl)]]);
+});
+
+test('leaving a warning page for a browser page keeps its context for the way back', async () => {
+    const h = blockingHarness();
+    await h.block(1, blockedUrl);
+    await h.service.sendToSafety(1);
+    await commit(h, 'chrome://newtab/');
+
+    await h.service.markWarningPageReady(1, warningUrlFor(blockedUrl));
+    assert.equal(h.aggregation.isRetired(1), false);
+    assert.equal(h.aggregation.getBlockedContext(1)?.url, blockedUrl);
+});
+
+test('a navigation to a URL still being checked takes that check over', async () => {
+    const h = blockingHarness();
+    holdScans(h);
+    h.service.handleNavigation({tabId: 1, url: blockedUrl});
+    await settle();
+    await commit(h, blockedUrl);
+    h.service.handleNavigation({tabId: 1, url: otherBlockedUrl});
+    await settle();
+
+    await h.service.handleNavigation({tabId: 1, url: blockedUrl});
+    assert.equal(h.scans.length, 2, 'the running check is not started again');
+    assert.deepEqual(h.abortedScans, [[1, h.scans[1].scanId]], 'the abandoned navigation\'s check ends');
+
+    await commit(h, blockedUrl);
+    assert.equal(h.abortedScans.length, 1, 'committing keeps the check it took over');
+    await h.scans[0].onResult(blocking('a'));
+    assert.deepEqual(h.navigated, [[1, warningUrlFor(blockedUrl)]]);
+
+    // With no other navigation started, the page's own check simply carries on.
+    const reload = blockingHarness();
+    holdScans(reload);
+    reload.service.handleNavigation({tabId: 1, url: blockedUrl});
+    await settle();
+    await commit(reload, blockedUrl);
+    await reload.service.handleNavigation({tabId: 1, url: blockedUrl});
+    await reload.service.handleNavigation({tabId: 1, url: blockedUrl}, true);
+    assert.equal(reload.scans.length, 1);
+    assert.deepEqual(reload.abortedScans, []);
+});
+
+test('a navigation replaced while it waits scans nothing, and a commit keeps the check of its URL', async () => {
+    const h = blockingHarness();
+    const gate = deferred();
+    h.fakes.runtimeFactory.createRuntime = async () => {
+        await gate.promise;
+        return defaultRuntime();
+    };
+    const first = h.service.handleNavigation({tabId: 1, url: blockedUrl});
+    const second = h.service.handleNavigation({tabId: 1, url: otherBlockedUrl});
+    gate.resolve();
+    await Promise.all([first, second]);
+    assert.deepEqual(h.scans.map(scan => scan.url), [otherBlockedUrl]);
+    assert.equal(h.aggregation.getFrameZeroUrl(1), otherBlockedUrl);
+
+    // tabs.onUpdated can report the URL before onBeforeNavigate, which is then deduplicated: the
+    // commit keeps the check that event started.
+    const early = blockingHarness();
+    holdScans(early);
+    early.service.handleNavigation({tabId: 1, url: blockedUrl}, true);
+    await settle();
+    await commit(early, blockedUrl);
+    assert.deepEqual(early.abortedScans, []);
+    await early.scans[0].onResult(blocking('a'));
+    assert.deepEqual(early.navigated, [[1, warningUrlFor(blockedUrl)]]);
 });
 
 test('a provider that bypasses the threshold blocks on its own verdict', async () => {
@@ -1288,16 +1424,16 @@ test('sending to safety falls back to a search page when the new tab page fails'
     assert.deepEqual(h.aborted, [4]);
 });
 
-test('navigation commits reapply the badge for scanned and warning pages only', () => {
+test('navigation commits reapply the badge for scanned and warning pages only', async () => {
     const h = blockingHarness();
-    h.service.handleNavigationCommitted({frameId: 1, tabId: 1, url: blockedUrl});
-    h.service.handleNavigationCommitted({frameId: 0, url: blockedUrl});
-    h.service.handleNavigationCommitted(undefined);
+    await h.service.handleNavigationCommitted({frameId: 1, tabId: 1, url: blockedUrl});
+    await h.service.handleNavigationCommitted({frameId: 0, url: blockedUrl});
+    await h.service.handleNavigationCommitted(undefined);
     assert.deepEqual(h.badge, []);
 
-    h.service.handleNavigationCommitted({frameId: 0, tabId: 1, url: warningUrlFor(blockedUrl)});
-    h.service.handleNavigationCommitted({frameId: 0, tabId: 2, url: blockedUrl});
-    h.service.handleNavigationCommitted({frameId: 0, tabId: 3, url: 'chrome://newtab/'});
+    await h.service.handleNavigationCommitted({frameId: 0, tabId: 1, url: warningUrlFor(blockedUrl)});
+    await h.service.handleNavigationCommitted({frameId: 0, tabId: 2, url: blockedUrl});
+    await h.service.handleNavigationCommitted({frameId: 0, tabId: 3, url: 'chrome://newtab/'});
     assert.deepEqual(h.badge, [['reapply', 1], ['reapply', 2], ['clear', 3]]);
 });
 

@@ -119,7 +119,9 @@ globalThis.OspreyNavigationService = (() => {
             return;
         }
 
-        blockingService.handleNavigation(details).catch(error => {
+        // Only onBeforeNavigate starts a page; Chrome fires no onBeforeNavigate for a history API or
+        // fragment change, and the other events follow a navigation already started.
+        blockingService.handleNavigation(details, eventName !== 'onBeforeNavigate').catch(error => {
             console.error(`${eventName} failed`, error);
         });
     };
@@ -144,10 +146,13 @@ globalThis.OspreyNavigationService = (() => {
                 }
             }
 
-            // Not a navigation to scan: onBeforeNavigate already started that. The commit resets the badge.
+            // Not a navigation to scan: onBeforeNavigate already started that. The commit replaces the
+            // page the tab showed, and resets the badge.
             if (webNavigation.onCommitted && typeof webNavigation.onCommitted.addListener === 'function') {
                 webNavigation.onCommitted.addListener(details => {
-                    blockingService.handleNavigationCommitted(details);
+                    blockingService.handleNavigationCommitted(details).catch(error => {
+                        console.error('onCommitted failed', error);
+                    });
                 });
             }
         }

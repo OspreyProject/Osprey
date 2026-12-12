@@ -427,18 +427,36 @@ globalThis.OspreyProviderEngine = (() => {
         await Promise.all(pendingReplays);
     };
 
-    const abortTab = async tabId => {
-        const controller = abortControllers.get(tabId);
+    // A tab can run several scans at once, each under its own id: the caller decides which of them a
+    // new scan replaces, and a scan replaces only an earlier one with its own id.
+    const abortScan = (tabId, scanId) => {
+        const scans = abortControllers.get(tabId);
+        const controller = scans?.get(scanId);
 
         if (controller) {
             controller.abort('navigation-replaced');
+            scans.delete(scanId);
+
+            if (scans.size === 0) {
+                abortControllers.delete(tabId);
+            }
+        }
+    };
+
+    const abortTab = async tabId => {
+        const scans = abortControllers.get(tabId);
+
+        if (scans) {
+            for (const controller of scans.values()) {
+                controller.abort('navigation-replaced');
+            }
             abortControllers.delete(tabId);
         }
 
         cacheService.clearProcessingByTab(tabId);
     };
 
-    const scanUrl = async ({tabId, url, providers, expirationSeconds, onResult}) => {
+    const scanUrl = async ({tabId, scanId = 0, url, providers, expirationSeconds, onResult}) => {
         const parsedUrl = urlService.parseHttpUrl(url);
 
         if (!parsedUrl) {
@@ -450,6 +468,33 @@ globalThis.OspreyProviderEngine = (() => {
             return;
         }
 
+        // Registered before the first await, so a caller that replaces this scan meanwhile ends it.
+        abortScan(tabId, scanId);
+        const controller = new AbortController();
+        let scans = abortControllers.get(tabId);
+
+        if (!scans) {
+            scans = new Map();
+            abortControllers.set(tabId, scans);
+        }
+        scans.set(scanId, controller);
+
+        try {
+            await runScan(parsedUrl, controller, tabId, providers, expirationSeconds, onResult);
+        } finally {
+            const current = abortControllers.get(tabId);
+
+            if (current?.get(scanId) === controller) {
+                current.delete(scanId);
+
+                if (current.size === 0) {
+                    abortControllers.delete(tabId);
+                }
+            }
+        }
+    };
+
+    const runScan = async (parsedUrl, controller, tabId, providers, expirationSeconds, onResult) => {
         const individualProviders = [];
         const sharedGroups = new Map();
         let hasEnabled = false;
@@ -487,7 +532,6 @@ globalThis.OspreyProviderEngine = (() => {
         const managedDecision = await cacheService.getManagedListDecision(parsedUrl);
 
         if (managedDecision.blocked && managedProvider) {
-            await abortTab(tabId);
             emitResult(managedProvider, parsedUrl.toString(), protectionResult.resultTypes.MALICIOUS, onResult);
             return;
         }
@@ -495,11 +539,6 @@ globalThis.OspreyProviderEngine = (() => {
         if (!hasEnabled) {
             return;
         }
-
-        await abortTab(tabId);
-
-        const controller = new AbortController();
-        abortControllers.set(tabId, controller);
 
         const target = createScanTarget(parsedUrl);
         const globalAllowMatched = managedDecision.allowed || await cacheService.matchesGlobalPattern(parsedUrl);
@@ -530,14 +569,11 @@ globalThis.OspreyProviderEngine = (() => {
         }
 
         await Promise.allSettled(tasks);
-
-        if (abortControllers.get(tabId) === controller) {
-            abortControllers.delete(tabId);
-        }
     };
 
     return Object.freeze({
         scanUrl,
+        abortScan,
         abortTab,
     });
 })();
