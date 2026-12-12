@@ -229,16 +229,38 @@ test('remote config refuses unsigned documents, HTTP hosts and HTTP redirects', 
     assert.equal((await fixture.policy.refreshRemoteConfig()).reason, 'no-url');
     assert.equal(fetches, 0);
 
-    fixture.changeManaged({ManagedConfigUrl: 'https://config.example/policy', ManagedConfigPublicKey: '{}'});
+    // A validly signed envelope, so only the final response URL decides the outcome.
+    const keys = await webcrypto.subtle.generateKey(
+        {name: 'ECDSA', namedCurve: 'P-256'}, true, ['sign', 'verify'],
+    );
+    const configUrl = 'https://config.example/policy';
+    const payload = JSON.stringify({audience: configUrl, sequence: 1, policies: {LockUserAllowlist: true}});
+    const envelope = {
+        payload,
+        signature: Buffer.from(await webcrypto.subtle.sign(
+            {name: 'ECDSA', hash: 'SHA-256'}, keys.privateKey, new TextEncoder().encode(payload),
+        )).toString('base64'),
+    };
+    let responseUrl = 'http://192.168.1.1/config';
+    fixture.changeManaged({
+        ManagedConfigUrl: configUrl,
+        ManagedConfigPublicKey: JSON.stringify(await webcrypto.subtle.exportKey('jwk', keys.publicKey)),
+    });
     fixture.context.fetch = async () => {
         fetches++;
         return {
-            ok: true, url: 'http://192.168.1.1/config', headers: {get: () => null},
-            body: null, text: async () => '{}'
+            ok: true, url: responseUrl, headers: {get: () => null},
+            body: null, text: async () => JSON.stringify(envelope),
         };
     };
     assert.equal((await fixture.policy.refreshRemoteConfig()).reason, 'fetch-failed');
     assert.equal(fixture.local.osprey_remote_config, undefined);
+    assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, false);
+
+    // The same envelope served without a redirect off HTTPS is accepted.
+    responseUrl = configUrl;
+    assert.equal((await fixture.policy.refreshRemoteConfig()).ok, true);
+    assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, true);
     assert.equal(fixture.policy.isAllowedTransport(new URL('http://router.local/')), false);
 });
 
