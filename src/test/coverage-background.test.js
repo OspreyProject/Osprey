@@ -2084,6 +2084,79 @@ test('rechecking a blocked URL refreshes the managed config before reading the d
     assert.deepEqual((await send(h, {messageType, blockedUrl: 'https://bad.example/'})).responses, [{ok: true, allowed: false}]);
 });
 
+test('rechecks from several warning tabs share one remote config refresh at most every 50 seconds', async () => {
+    const clock = {now: 1_000_000};
+    const refreshes = [];
+    const h = backgroundHarness({
+        services: {
+            policy: {
+                refreshRemoteConfig: () => new Promise(resolve => {
+                    refreshes.push(resolve);
+                }),
+            },
+        },
+    });
+    h.context.Date = {now: () => clock.now};
+    h.start();
+    await settle();
+    refreshes.splice(0).forEach(resolve => resolve());
+    await settle();
+
+    const recheck = () => send(h, {messageType: 'recheckBlockedUrl', blockedUrl: 'https://bad.example/'});
+
+    // Two tabs ask while one refresh is running: both wait for it.
+    const first = await recheck();
+    const second = await recheck();
+    assert.equal(refreshes.length, 1);
+    assert.deepEqual(first.responses, []);
+    refreshes[0]();
+    await settle();
+    assert.deepEqual(first.responses, [{ok: true, allowed: true}]);
+    assert.deepEqual(second.responses, [{ok: true, allowed: true}]);
+
+    // Within 50 seconds of that refresh, the decision reads the config it loaded.
+    clock.now += 49_000;
+    assert.deepEqual((await recheck()).responses, [{ok: true, allowed: true}]);
+    assert.equal(refreshes.length, 1);
+
+    clock.now += 1_000;
+    const later = await recheck();
+    assert.equal(refreshes.length, 2);
+    refreshes[1]();
+    await settle();
+    assert.deepEqual(later.responses, [{ok: true, allowed: true}]);
+});
+
+test('a failed shared refresh fails the rechecks waiting on it, and the next recheck tries again', async () => {
+    const clock = {now: 1_000_000};
+    let fail = true;
+    let refreshCount = 0;
+    const h = backgroundHarness({
+        services: {
+            policy: {
+                refreshRemoteConfig: async () => {
+                    refreshCount++;
+
+                    if (fail) {
+                        throw new Error('offline');
+                    }
+                },
+            },
+        },
+    });
+    h.context.Date = {now: () => clock.now};
+    h.start();
+    await settle();
+    fail = true;
+    refreshCount = 0;
+
+    const recheck = () => send(h, {messageType: 'recheckBlockedUrl', blockedUrl: 'https://bad.example/'});
+    assert.deepEqual((await recheck()).responses, [{ok: false}]);
+    fail = false;
+    assert.deepEqual((await recheck()).responses, [{ok: true, allowed: true}]);
+    assert.equal(refreshCount, 2);
+});
+
 test('reporting a website opens a given link or builds one from the provider definition', async () => {
     const h = await started();
     const messageType = 'reportWebsite';

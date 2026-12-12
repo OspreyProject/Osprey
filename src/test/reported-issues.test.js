@@ -714,6 +714,8 @@ test('warning support link omits sensitive fields and approval watch resumes thr
     const link = elements.get('supportContact').children.find(child => child.listeners?.has('click'));
     assert.equal(link.getAttribute('href'), 'http://support.example/ask?topic=unblock');
     link.listeners.get('click')();
+    // The watch checks only while the tab is shown.
+    document.visibilityState = 'visible';
     await watch();
     assert.deepEqual(sent.map(message => message.messageType), ['recheck', 'continue']);
     assert.equal(sent[1].blockedUrl, blockedUrl);

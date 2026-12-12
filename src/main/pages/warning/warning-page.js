@@ -720,6 +720,9 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
 
     let approvalWatchTimer = null;
     let approvalWatchAttempts = 0;
+    let approvalWatchUrl = '';
+    let approvalVisibilityListenerAdded = false;
+    let approvalCheckInFlight = false;
 
     const approvalWatchIntervalMS = 60000;
     const approvalWatchMaxAttempts = 60;
@@ -731,6 +734,44 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         }
     }
 
+    // One check at a time, so a check on showing the tab and a timer tick cannot both resume the URL.
+    async function checkApproval() {
+        if (approvalCheckInFlight) {
+            return;
+        }
+
+        approvalCheckInFlight = true;
+        const blockedUrl = approvalWatchUrl;
+
+        try {
+            const response = await browserAPI.runtimeSendMessage({
+                messageType: messages.RECHECK_BLOCKED_URL,
+                blockedUrl,
+            });
+
+            if (response?.ok === true && response.allowed === true) {
+                const navigation = await sendNavigationMessage(buildActionMessage(messages.CONTINUE_TO_WEBSITE));
+
+                if (navigation?.ok === true && navigation.navigated === true) {
+                    stopApprovalWatch();
+                } else {
+                    console.warn('WarningPage approval watch could not resume the blocked URL', navigation);
+                }
+            }
+        } catch (error) {
+            console.warn('WarningPage approval watch check failed', error);
+        } finally {
+            approvalCheckInFlight = false;
+        }
+    }
+
+    // A hidden tab skips its checks; showing it checks at once rather than at the next tick.
+    function checkApprovalWhenShown() {
+        if (approvalWatchTimer !== null && document.visibilityState === 'visible') {
+            checkApproval();
+        }
+    }
+
     function startApprovalWatch() {
         const blockedUrl = typeof currentContext?.blockedUrl === 'string' ? currentContext.blockedUrl : '';
 
@@ -739,6 +780,12 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         }
 
         approvalWatchAttempts = 0;
+        approvalWatchUrl = blockedUrl;
+
+        if (!approvalVisibilityListenerAdded) {
+            approvalVisibilityListenerAdded = true;
+            document.addEventListener('visibilitychange', checkApprovalWhenShown);
+        }
 
         approvalWatchTimer = setInterval(async () => {
             approvalWatchAttempts++;
@@ -748,23 +795,8 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
                 return;
             }
 
-            try {
-                const response = await browserAPI.runtimeSendMessage({
-                    messageType: messages.RECHECK_BLOCKED_URL,
-                    blockedUrl,
-                });
-
-                if (response?.ok === true && response.allowed === true) {
-                    const navigation = await sendNavigationMessage(buildActionMessage(messages.CONTINUE_TO_WEBSITE));
-
-                    if (navigation?.ok === true && navigation.navigated === true) {
-                        stopApprovalWatch();
-                    } else {
-                        console.warn('WarningPage approval watch could not resume the blocked URL', navigation);
-                    }
-                }
-            } catch (error) {
-                console.warn('WarningPage approval watch check failed', error);
+            if (document.visibilityState === 'visible') {
+                await checkApproval();
             }
         }, approvalWatchIntervalMS);
     }

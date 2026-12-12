@@ -1334,6 +1334,59 @@ test('warning page support link watches for administrator approval and resumes t
     assert.deepEqual(fixture.cleared, [101, 102]);
 });
 
+test('warning page approval watch pauses while the tab is hidden and checks again once it is shown', async () => {
+    let recheck = {ok: true, allowed: false};
+    const fixture = loadWarning({
+        app: {supportUrl: 'https://help.acme.example/unblock'},
+        reply: message => {
+            if (message.messageType !== 'recheck-blocked-url') {
+                return {ok: true, navigated: true};
+            }
+            return typeof recheck === 'function' ? recheck() : recheck;
+        },
+    });
+    await settle();
+    const link = fixture.get('supportContact').children.find(child => child.listeners?.has('click'));
+    await link.fire('click');
+    const watch = fixture.intervals[0];
+    const rechecks = () => fixture.sent.filter(message => message.messageType === 'recheck-blocked-url').length;
+
+    fixture.document.visibilityState = 'hidden';
+    fixture.fireDocument('visibilitychange');
+    await watch();
+    await watch();
+    assert.equal(rechecks(), 0, 'a hidden tab sends no rechecks');
+
+    // Shown while a check is still running: no second check starts.
+    let release;
+    recheck = () => new Promise(resolve => {
+        release = resolve;
+    });
+    fixture.document.visibilityState = 'visible';
+    const running = watch();
+    fixture.fireDocument('visibilitychange');
+    await settle();
+    assert.equal(rechecks(), 1);
+    release({ok: true, allowed: false});
+    await running;
+
+    // Approved while hidden: showing the tab checks right away and resumes the blocked URL.
+    fixture.document.visibilityState = 'hidden';
+    fixture.fireDocument('visibilitychange');
+    recheck = {ok: true, allowed: true};
+    fixture.document.visibilityState = 'visible';
+    fixture.fireDocument('visibilitychange');
+    await settle();
+    assert.equal(rechecks(), 2);
+    assert.equal(fixture.sent.at(-1).messageType, 'continue-to-website');
+    assert.deepEqual(fixture.cleared, [101]);
+
+    // With the watch stopped, showing the tab again sends nothing.
+    fixture.fireDocument('visibilitychange');
+    await settle();
+    assert.equal(rechecks(), 2);
+});
+
 test('warning page approval watch needs a blocked URL', async () => {
     const fixture = loadWarning({blockedUrl: null, app: {supportUrl: 'https://help.acme.example/'}});
     await settle();

@@ -85,6 +85,34 @@ if (typeof importScripts === 'function') {
     const reportLinkBuilder = globalThis.OspreyReportLinkBuilder;
     const resultAggregationService = globalThis.OspreyResultAggregationService;
 
+    // Each warning tab watching for an administrator's approval asks every minute, so the tabs share
+    // one refresh: a recheck joins one in flight, and one within the floor of the last successful
+    // refresh's start reads the config it loaded. A refresh that throws sets no floor.
+    const recheckRefreshFloorMS = 50 * 1000;
+    let recheckRefresh = null;
+    let lastRecheckRefreshStart = -Infinity;
+
+    const refreshForRecheck = () => {
+        if (recheckRefresh) {
+            return recheckRefresh;
+        }
+
+        const startedAt = Date.now();
+
+        if (startedAt - lastRecheckRefreshStart < recheckRefreshFloorMS) {
+            return Promise.resolve();
+        }
+
+        recheckRefresh = policyService.refreshRemoteConfig()
+            .then(() => {
+                lastRecheckRefreshStart = startedAt;
+            })
+            .finally(() => {
+                recheckRefresh = null;
+            });
+        return recheckRefresh;
+    };
+
     const respond = (sendResponse, payload) => {
         if (sendResponse) {
             sendResponse(payload);
@@ -204,7 +232,7 @@ if (typeof importScripts === 'function') {
 
             return respondAsync(
                 sendResponse,
-                policyService.refreshRemoteConfig()
+                refreshForRecheck()
                     .then(() => cacheService.getManagedListDecision(message.blockedUrl))
                     .then(decision => ({ok: true, allowed: decision.allowed === true && decision.blocked !== true})),
                 `Failed RECHECK_BLOCKED_URL for tab ${tabId}`,
