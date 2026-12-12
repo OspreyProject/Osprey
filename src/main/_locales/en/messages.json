@@ -374,6 +374,9 @@
   "policyWarningTitle": {
     "message": "This site is blocked by your organization's policy"
   },
+  "managedBlocklistName": {
+    "message": "Your organization"
+  },
   "lookalike": {
     "message": "Lookalike Domain"
   }

@@ -29,7 +29,13 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
 
     const safeTitleRegex = /[^\p{L}\p{N}\p{Z}\p{P}]/gu;
 
+    // Synthetic origins with no catalog definition: the ManagedBlocklist policy
+    // (provider-runtime-factory.js) and local domain intelligence (blocking-service.js).
+    const managedBlocklistOrigin = 'managed-blocklist';
+    const domainIntelOrigin = 'osprey';
+
     let currentOrigin = protectionResult.Origin.UNKNOWN;
+    let managedBlockSeen = false;
     let currentContext = null;
     let currentState = null;
     const domElements = {};
@@ -221,8 +227,24 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
     }
 
     function resolveProviderName(id) {
-        return typeof id === 'string' ? providerCatalog.getDefinition(id)?.displayName ?? id : LangUtil.UNKNOWN_ORIGIN;
+        if (typeof id !== 'string' || id === protectionResult.Origin.UNKNOWN) {
+            return LangUtil.UNKNOWN_ORIGIN;
+        }
+
+        if (id === managedBlocklistOrigin) {
+            return LangUtil.MANAGED_BLOCKLIST_NAME;
+        }
+
+        const displayName = providerCatalog.getDefinition(id)?.displayName;
+
+        if (displayName) {
+            return displayName;
+        }
+        return id === domainIntelOrigin ? LangUtil.translate('extensionShortName') : id;
     }
+
+    // The background refuses Continue and Allow for a URL on the managed blocklist, whichever origin is primary.
+    const isManagedBlock = () => currentContext?.origin === managedBlocklistOrigin || managedBlockSeen;
 
     function updateProviderLink(definition, name) {
         const link = domElements.reportedByLink;
@@ -370,6 +392,11 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
 
         const count = response?.count;
         const systemsArr = response?.systems;
+
+        if (Array.isArray(systemsArr) && systemsArr.includes(managedBlocklistOrigin) && !managedBlockSeen) {
+            managedBlockSeen = true;
+            syncActionVisibility();
+        }
 
         if (typeof count !== 'number' || !Array.isArray(systemsArr) || count <= 0) {
             resetReportedBy();
@@ -598,19 +625,27 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
     }
 
     function syncActionVisibility() {
-        if (!currentContext || !currentState) {
+        if (!currentContext) {
+            return;
+        }
+
+        const managedBlock = isManagedBlock();
+        setTextContent(domElements.warningTitle, managedBlock ? LangUtil.POLICY_WARNING_TITLE : LangUtil.WARNING_TITLE);
+
+        if (!currentState) {
             return;
         }
 
         const appState = currentState.app;
         const canAct = currentContext.actionable === true && !appState?.hideWarningProceedButton;
-        const canContinue = canAct && contextKnown === true;
+        const canProceed = canAct && !managedBlock;
+        const canContinue = canProceed && contextKnown === true;
 
         const canReport = canAct === true && currentContext.reportable === true &&
             !appState?.hideWarningReportButton && currentContext.cachedReportUrl !== null;
 
         setButtonState(domElements.reportWebsite, canReport, canReport);
-        const canAllow = canAct && !appState?.disableUserAllowlist && !appState?.lockUserAllowlist;
+        const canAllow = canProceed && !appState?.disableUserAllowlist && !appState?.lockUserAllowlist;
         setButtonState(domElements.allowWebsite, canAllow, canAllow);
         setButtonState(domElements.continueButton, canContinue, canContinue);
         setButtonState(domElements.backButton, true, true);

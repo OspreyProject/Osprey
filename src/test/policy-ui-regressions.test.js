@@ -302,6 +302,117 @@ test('options page hides provider controls under HideProviderControls', async ()
     assert.equal(providerRenders.length, 1);
 });
 
+const createWarningFixture = ({origin, app = {}, port = null}) => {
+    const elements = new Map();
+    const document = {
+        URL: `chrome-extension://test/warning-page.html?url=${encodeURIComponent('https://blocked.example/')}&or=${origin}&rs=malicious`,
+        title: '',
+        readyState: 'complete',
+        visibilityState: port ? 'visible' : 'hidden',
+        documentElement: {style: {}},
+        getElementById: id => {
+            if (!elements.has(id)) {
+                elements.set(id, new FakeElement('div'));
+            }
+            return elements.get(id);
+        },
+        querySelector: () => null,
+        createElement: tagName => new FakeElement(tagName),
+        createTextNode: text => ({textContent: text}),
+        addEventListener() {
+        },
+    };
+    const context = vm.createContext({
+        URL, URLSearchParams, document,
+        console: quietConsole,
+        LangUtil: createLangUtil(),
+        setTimeout: () => 1,
+        setInterval: () => 1,
+        clearInterval() {
+        },
+        addEventListener() {
+        },
+        OspreyBrowserAPI: {
+            runtimeSendMessage: async () => ({ok: true}),
+            api: port ? {runtime: {connect: () => port}} : undefined,
+        },
+        OspreyMessageBus: {
+            Messages: {BLOCKED_COUNTER_PING: 'ping', BLOCKED_COUNTER_PONG: 'pong'},
+            Ports: {BLOCKED_COUNTER: 'counter'},
+        },
+        OspreyProviderCatalog: {
+            getDefinition: id => id === 'provider' ? {displayName: 'Provider'} : null,
+            resolveIconUrl: () => '',
+        },
+        OspreyProviderStateStore: {getState: async () => ({})},
+        OspreyPolicyService: {
+            ensureCustomProviders: async () => {
+            },
+            applyToAppState: async () => ({effectiveApp: app}),
+        },
+        OspreyReportLinkBuilder: {},
+    });
+    load(context, 'platform/protection-result.js');
+    load(context, 'pages/warning/warning-page.js');
+    return {elements, context};
+};
+
+test('managed-blocklist warning offers no proceed actions and names the organization policy', async () => {
+    const fixture = createWarningFixture({origin: 'managed-blocklist'});
+    await settle();
+
+    // The background refuses Continue for a managed block (blocking-service continueToWebsite).
+    assert.equal(fixture.elements.get('continueButton').hidden, true);
+    assert.equal(fixture.elements.get('allowWebsite').hidden, true);
+    assert.equal(fixture.elements.get('warningTitle').textContent, 'POLICY_WARNING_TITLE');
+    assert.equal(fixture.elements.get('reportedByLink').textContent, 'MANAGED_BLOCKLIST_NAME');
+    assert.equal(fixture.elements.get('backButton').hidden, false);
+});
+
+test('provider warnings keep their actions, title, and provider name', async () => {
+    const fixture = createWarningFixture({origin: 'provider'});
+    await settle();
+
+    assert.equal(fixture.elements.get('continueButton').hidden, false);
+    assert.equal(fixture.elements.get('allowWebsite').hidden, false);
+    assert.equal(fixture.elements.get('warningTitle').textContent, 'WARNING_TITLE');
+    assert.equal(fixture.elements.get('reportedByLink').textContent, 'Provider');
+});
+
+test('a managed block reported alongside a provider also hides the proceed actions', async () => {
+    const listeners = [];
+    const port = {
+        onMessage: {addListener: listener => listeners.push(listener)},
+        onDisconnect: {
+            addListener() {
+            }
+        },
+        postMessage() {
+        },
+    };
+    const fixture = createWarningFixture({origin: 'provider', port});
+    await settle();
+    assert.equal(fixture.elements.get('continueButton').hidden, false);
+
+    // The background sends the other reporting origins over the blocked-counter port.
+    listeners[0]({
+        messageType: 'pong', known: true, count: 1, systems: ['managed-blocklist'],
+        primaryOrigin: 'provider', primaryResult: 'malicious', remaining: 2, total: 2,
+    });
+
+    assert.equal(fixture.elements.get('continueButton').hidden, true);
+    assert.equal(fixture.elements.get('allowWebsite').hidden, true);
+    assert.equal(fixture.elements.get('warningTitle').textContent, 'POLICY_WARNING_TITLE');
+});
+
+test('unknown and domain-intel origins show localized names instead of raw ids', async () => {
+    const unknown = createWarningFixture({origin: 'unknown'});
+    const intel = createWarningFixture({origin: 'osprey'});
+    await settle();
+    assert.equal(unknown.elements.get('reportedByLink').textContent, 'UNKNOWN_ORIGIN');
+    assert.equal(intel.elements.get('reportedByLink').textContent, 'extensionShortName');
+});
+
 test('allowWebsite refuses a URL on the managed blocklist before saving or navigating', async () => {
     const navigated = [];
     const allowed = [];
