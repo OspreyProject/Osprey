@@ -82,11 +82,14 @@ test('clearing during initial snapshot load removes persisted provider shards', 
         OspreyPolicyService: {getActionRestrictions: async () => ({})},
     });
     load(context, 'state/cache-service.js');
-    await shardRequested.promise;
     const cache = context.OspreyCacheService;
+    // The cache loads on first use.
+    const reading = cache.getBlockedEntry('provider', 'site');
+    await shardRequested.promise;
     const clearing = cache.clearAll();
     releaseShard.resolve();
     assert.equal((await clearing).ok, true);
+    await reading;
     await new Promise(resolve => setTimeout(resolve, 20));
     assert.deepEqual(Array.from(records.get('osprey_cache').providerIds), []);
     assert.equal(records.has(shardKey), false);

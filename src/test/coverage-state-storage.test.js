@@ -108,7 +108,7 @@ const drive = async (promise, timers) => {
 const createFakeIdb = ({records = new Map(), upgrade = false, hasStore = true} = {}) => {
     const ctl = {
         records, upgrade, hasStore,
-        opens: [], openFailures: [], txFailures: [], createdStores: [], dbs: [], modes: [], puts: [],
+        opens: [], openFailures: [], txFailures: [], createdStores: [], dbs: [], modes: [], puts: [], gets: [],
         lastOpenError: null,
     };
 
@@ -131,6 +131,7 @@ const createFakeIdb = ({records = new Map(), upgrade = false, hasStore = true} =
                     error: failure?.error ?? null,
                     objectStore: () => ({
                         get: key => {
+                            ctl.gets.push(key);
                             const request = {result: records.has(key) ? plain(records.get(key)) : undefined};
                             queueMicrotask(() => request.onsuccess?.());
                             return request;
@@ -296,9 +297,15 @@ const createCache = ({
 };
 
 const v3 = (providerIds = [], globalAllowPatterns = []) => ({version: 3, providerIds, globalAllowPatterns});
+// The cache loads on first use; this loads it and lets what the load started settle.
+const loadCache = async h => {
+    await h.cache.listExclusions();
+    await settle();
+};
+
 // Loads the cache and lets the one-time rewrite of old-layout records into buckets finish.
 const settleMigration = async h => {
-    await settle();
+    await loadCache(h);
     h.timers.fire();
     await settle();
 };
@@ -347,8 +354,8 @@ test('cache: new verdicts rewrite only a small part of each provider\'s stored e
     const allowed = Object.fromEntries(Array.from({length: 500}, (_, i) => [`https://site${i}.example/`, {exp: T0 + DAY}]));
     const records = new Map([[metaKey, v3(providerIds)], ...providerIds.map(id => [shardKey(id), {allowed, blocked: {}}])]);
     const h = createCache({records});
-    await settle();
-    // Let any start-up write (a cleanup or a format migration) finish first.
+    await loadCache(h);
+    // Let any write the load started (a cleanup or a format migration) finish first.
     h.timers.fire();
     await settle();
     h.ctl.puts.length = 0;
@@ -376,7 +383,7 @@ test('cache: new verdicts rewrite only a small part of each provider\'s stored e
 
 test('cache: the store is created only when missing, and a closed or replaced connection is reopened', async () => {
     const h = createCache({idb: {upgrade: true, hasStore: false}});
-    await settle();
+    await loadCache(h);
     assert.deepEqual(h.ctl.createdStores, ['kv']);
     assert.deepEqual(h.ctl.opens, [['osprey_cache', 1]]);
 
@@ -396,7 +403,7 @@ test('cache: the store is created only when missing, and a closed or replaced co
     assert.equal(storedProvider(h.records, 'a').blocked.k2.result, 'phishing');
 
     const existing = createCache({idb: {upgrade: true, hasStore: true}});
-    await settle();
+    await loadCache(existing);
     assert.deepEqual(existing.ctl.createdStores, []);
 });
 
@@ -407,7 +414,7 @@ for (const failure of ['error', 'blocked']) {
             [shardKey('a'), {allowed: {}, blocked: {k: {exp: T0 + 60000, result: 'malicious'}}}],
         ]);
         const h = createCache({records, openFailures: [failure, failure]});
-        await settle();
+        await assert.rejects(h.cache.getBlockedEntry('a', 'k'));
 
         const loadError = h.logs.error.find(args => args[0] === 'OspreyCacheService failed to load cache snapshot');
         assert.ok(loadError);
@@ -418,8 +425,6 @@ for (const failure of ['error', 'blocked']) {
             assert.equal(loadError[1].message, 'IndexedDB open blocked');
         }
 
-        assert.ok(h.logs.warn.some(args =>
-            args[0] === 'OspreyCacheService failed to cleanup on startup' && args[1] === loadError[1]));
         // The unreadable database was not mistaken for an empty one: nothing was migrated or written.
         assert.deepEqual(h.storageCalls, []);
         assert.equal(h.ctl.modes.includes('readwrite'), false);
@@ -543,7 +548,7 @@ test('cache: a legacy cache in storage.local moves into IndexedDB', async () => 
             [shardKey('a')]: {allowed: {}, blocked: {k: {exp, result: 'malicious'}}},
         },
     });
-    await settle();
+    await loadCache(h);
     assert.deepEqual(h.records.get(metaKey), {version: 3, providerIds: ['a', '', 5, 'b'], globalAllowPatterns: ['*.legacy.example']});
     // Copied as-is, in the old layout; the first flush rewrites it as buckets.
     assert.deepEqual(h.records.get(shardKey('a')), {allowed: {}, blocked: {k: {exp, result: 'malicious'}}});
@@ -563,7 +568,7 @@ test('cache: legacy migration is skipped when IndexedDB already has a cache or s
         records: new Map([[metaKey, v3([])]]),
         local: {[metaKey]: v3(['old'])},
     });
-    await settle();
+    await loadCache(stored);
     assert.deepEqual(stored.storageCalls, []);
     assert.equal(stored.localStore.has(metaKey), true);
 
@@ -575,13 +580,13 @@ test('cache: legacy migration is skipped when IndexedDB already has a cache or s
             },
         },
     });
-    await settle();
+    await loadCache(unreadable);
     assert.equal(unreadable.records.has(metaKey), false);
     assert.equal(unreadable.localStore.has(metaKey), true);
     assert.deepEqual(plain(await unreadable.cache.listExclusions()), {globalAllowPatterns: [], providers: {}});
 
     const empty = createCache();
-    await settle();
+    await loadCache(empty);
     assert.deepEqual(empty.storageCalls, [['get', 'local', metaKey]]);
 
     // The IndexedDB read failed once: migration is skipped, the load itself retries and succeeds.
@@ -590,20 +595,20 @@ test('cache: legacy migration is skipped when IndexedDB already has a cache or s
         local: {[metaKey]: v3(['old'])},
         openFailures: ['error'],
     });
-    await settle();
+    await loadCache(failedRead);
     assert.deepEqual(failedRead.storageCalls, []);
     assert.equal(await failedRead.cache.matchesGlobalPattern('https://kept.example/'), true);
 });
 
 test('cache: legacy migration handles odd metadata, missing shards, and failed writes or removals', async () => {
     const noIds = createCache({local: {[metaKey]: {version: 3, globalAllowPatterns: []}}});
-    await settle();
+    await loadCache(noIds);
     assert.deepEqual(noIds.records.get(metaKey), {version: 3, globalAllowPatterns: []});
     assert.deepEqual(noIds.storageCalls.at(-1), ['remove', 'local', [metaKey]]);
     assert.equal(noIds.storageCalls.length, 2);
 
     const nullMeta = createCache({local: {[metaKey]: null}});
-    await settle();
+    await loadCache(nullMeta);
     assert.equal(nullMeta.records.get(metaKey), null);
     assert.equal(nullMeta.localStore.size, 0);
     assert.deepEqual(plain(await nullMeta.cache.listExclusions()), {globalAllowPatterns: [], providers: {}});
@@ -612,7 +617,7 @@ test('cache: legacy migration handles odd metadata, missing shards, and failed w
         local: {[metaKey]: v3(['a'])},
         storage: {get: keys => (Array.isArray(keys) ? null : {[metaKey]: v3(['a'])})},
     });
-    await settle();
+    await loadCache(nullShards);
     assert.deepEqual(nullShards.records.get(metaKey), v3(['a']));
     assert.equal(nullShards.records.has(shardKey('a')), false);
 
@@ -628,7 +633,7 @@ test('cache: legacy migration handles odd metadata, missing shards, and failed w
             },
         },
     });
-    await settle();
+    await loadCache(failedShards);
     assert.equal(failedShards.logs.error.length, 0);
     assert.equal(failedShards.localStore.has(metaKey), true);
     assert.equal(failedShards.localStore.has(shardKey('a')), true);
@@ -642,7 +647,7 @@ test('cache: legacy migration handles odd metadata, missing shards, and failed w
         local: {[metaKey]: v3(['a'], ['*.x.example']), [shardKey('a')]: {allowed: {}, blocked: {}}},
         txFailures: [{mode: 'readwrite', kind: 'abort', error: new Error('quota')}],
     });
-    await settle();
+    await loadCache(failedWrite);
     const warning = failedWrite.logs.warn.find(args =>
         args[0] === 'OspreyCacheService failed to migrate legacy local cache to IndexedDB');
     assert.equal(warning[1].message, 'quota');
@@ -660,7 +665,7 @@ test('cache: legacy migration handles odd metadata, missing shards, and failed w
             },
         },
     });
-    await settle();
+    await loadCache(failedRemove);
     assert.equal(failedRemove.logs.warn.find(args =>
         args[0] === 'OspreyCacheService failed to migrate legacy local cache to IndexedDB')[1].message, 'remove failed');
     assert.deepEqual(failedRemove.records.get(metaKey), v3([], ['*.x.example']));
@@ -693,8 +698,10 @@ test('cache: a whole-snapshot record from an old version is split into shards, k
         providers: {a: [{lookupKey: 'user', exp: future}]},
     });
 
-    // The startup cleanup dropped the entry without an expiry and wrote the new layout right away.
-    assert.deepEqual(h.timers.delays(), []);
+    // The load dropped the entry without an expiry, and the next flush writes the new layout.
+    assert.deepEqual(h.timers.delays(), [500]);
+    h.timers.fire();
+    await settle();
     assert.deepEqual(h.records.get(metaKey), stored3(['a', 'c'], ['*.ok.example']));
     assert.deepEqual(storedProvider(h.records, 'a'), {
         allowed: {user: {exp: future, userAllowed: true}},
@@ -717,7 +724,7 @@ test('cache: whole-snapshot records at version 3 keep cached verdicts, and an ar
     assert.deepEqual(storedProvider(current.records, 'a'), {allowed: {cached: {exp: future}}, blocked: {}});
 
     const arrayProviders = createCache({records: new Map([[metaKey, {version: 3, providers: [{allowed: {}}]}]])});
-    await settle();
+    await loadCache(arrayProviders);
     arrayProviders.timers.fire();
     await settle();
     assert.deepEqual(arrayProviders.records.get(metaKey), stored3([]));
@@ -765,16 +772,50 @@ test('cache: sharded records from old versions drop cached verdicts, and current
     assert.deepEqual(bucketed.timers.delays(), []);
 
     const noIds = createCache({records: new Map([[metaKey, {version: 3, globalAllowPatterns: ['*.a.example']}]])});
-    await settle();
+    await loadCache(noIds);
     assert.deepEqual(noIds.timers.delays(), [500]);
     assert.equal(await noIds.cache.matchesGlobalPattern('https://a.example/'), true);
 
     // A corrupt metadata record is replaced by a valid empty one.
     const corrupt = createCache({records: new Map([[metaKey, 'corrupt']])});
-    await settle();
+    await loadCache(corrupt);
     corrupt.timers.fire();
     await settle();
     assert.deepEqual(corrupt.records.get(metaKey), stored3([]));
+});
+
+// The records a flush writes for the entries `write` stores, each in the bucket the service files it under.
+const seedRecords = async write => {
+    const seed = createCache();
+    await write(seed.cache);
+    seed.timers.fire();
+    await settle();
+    return seed.records;
+};
+
+test('cache: a worker start that never uses the cache reads nothing, and the first use reads the index once', async () => {
+    const records = await seedRecords(async cache => {
+        await cache.markBlocked('a', 'old', 'malicious', 1);
+        await cache.markBlocked('a', 'live', 'malicious', 60);
+    });
+    const h = createCache({records});
+    h.clock.now = T0 + 2000;
+    await settle();
+    assert.deepEqual(h.ctl.gets, [], 'loading the script reads nothing');
+
+    // The periodic cleanup does not load a cache nothing has read yet.
+    h.intervals[0].fn();
+    await settle();
+    assert.deepEqual(h.ctl.gets, []);
+
+    assert.equal((await h.cache.getBlockedEntry('a', 'live')).result, 'malicious');
+    assert.equal(h.ctl.gets.filter(key => key === metaKey).length, 1, 'the index record is read once');
+
+    // The first load prunes expired verdicts and writes the change on the next flush.
+    await settle();
+    h.timers.fire();
+    await settle();
+    assert.deepEqual(Object.keys(storedProvider(h.records, 'a').blocked), ['live']);
 });
 
 test('cache: managed allow and block lists parse hosts, ports, paths, and wildcards', async () => {
@@ -1151,7 +1192,7 @@ test('cache: the periodic cleanup drops expired lookups and verdicts and persist
             [shardKey('c'), {allowed: {later: {exp: T0 + DAY}}, blocked: {later: {exp: T0 + DAY, result: 'malicious'}}}],
         ]),
     });
-    await settle();
+    await loadCache(h);
     assert.equal(h.intervals.length, 1);
     assert.equal(h.intervals[0].ms, 5 * 60 * 1000);
 
@@ -1279,7 +1320,7 @@ test('cache: a provider map at the prune threshold drops expired entries before 
             [shardKey('small'), {allowed: {}, blocked: {old: {exp: T0 + 1000, result: 'malicious'}}}],
         ]),
     });
-    await settle();
+    await loadCache(h);
     h.clock.now = T0 + 2000;
 
     await h.cache.markBlocked('a', 'new', 'malicious', 60);

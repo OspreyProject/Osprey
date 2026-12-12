@@ -529,15 +529,18 @@ globalThis.OspreyCacheService = (() => {
         return ensureFlushPromise();
     };
 
+    const unknownMeta = Symbol('unknown index record');
+
+    // Returns the index record IndexedDB holds once this finishes, or unknownMeta when it could not be read.
     const migrateLegacyLocalCache = async () => {
         try {
-            const existing = await idb.getMany([metaKey]);
+            const existing = (await idb.getMany([metaKey]))?.[metaKey];
 
-            if (existing?.[metaKey] !== undefined) {
-                return;
+            if (existing !== undefined) {
+                return existing;
             }
         } catch {
-            return;
+            return unknownMeta;
         }
 
         let localMeta;
@@ -546,11 +549,11 @@ globalThis.OspreyCacheService = (() => {
             const metaStored = await browserAPI.storageGet('local', metaKey);
             localMeta = metaStored?.[metaKey];
         } catch {
-            return;
+            return undefined;
         }
 
         if (localMeta === undefined) {
-            return;
+            return undefined;
         }
 
         const providerIds = localMeta && Array.isArray(localMeta.providerIds) ?
@@ -566,7 +569,7 @@ globalThis.OspreyCacheService = (() => {
             } catch (error) {
                 // Migrating without the shards would then delete them, so leave everything for the next attempt.
                 console.warn('OspreyCacheService failed to read legacy cache shards; keeping them for the next attempt', error);
-                return;
+                return undefined;
             }
         }
 
@@ -578,19 +581,24 @@ globalThis.OspreyCacheService = (() => {
             }
         }
 
+        let written = false;
+
         try {
             await idb.setMany(payload);
+            written = true;
             await browserAPI.storageRemove('local', [metaKey, ...legacyShardKeys]);
         } catch (error) {
             console.warn('OspreyCacheService failed to migrate legacy local cache to IndexedDB', error);
         }
+        return written ? localMeta : undefined;
     };
 
     const loadSnapshot = async () => {
-        await migrateLegacyLocalCache();
+        let meta = await migrateLegacyLocalCache();
 
-        const metaStored = await idb.getMany([metaKey]);
-        const meta = metaStored?.[metaKey];
+        if (meta === unknownMeta) {
+            meta = (await idb.getMany([metaKey]))?.[metaKey];
+        }
 
         if (meta && typeof meta === 'object' && meta.providers && typeof meta.providers === 'object') {
             const migrated = normalizeSnapshot(meta);
@@ -663,12 +671,33 @@ globalThis.OspreyCacheService = (() => {
         };
     };
 
+    // Drops expired verdicts; returns whether any were dropped.
+    const pruneExpiredVerdicts = (snapshot, now) => {
+        let dirty = false;
+
+        for (const [providerId, provider] of snapshot.providers.entries()) {
+            const allowedDirty = pruneExpiredEntries(provider.allowed, now);
+            const blockedDirty = pruneExpiredEntries(provider.blocked, now);
+
+            if (allowedDirty || blockedDirty) {
+                markProviderDirty(providerId);
+                dirty = true;
+            }
+        }
+        return dirty;
+    };
+
     const resolveLoadingSnapshot = () => {
         const currentPromise = loadSnapshot()
             .then(snapshot => {
                 if (loadingPromise === currentPromise) {
                     cacheSnapshot = snapshot;
                     loadingPromise = null;
+
+                    // Pruned when first loaded rather than at worker start, which often never reads the cache.
+                    if (pruneExpiredVerdicts(snapshot, Date.now())) {
+                        scheduleFlush();
+                    }
                 }
                 /* c8 ignore next -- getSnapshot never passes fresh, so this load is always the current one and has just set cacheSnapshot */
                 return cacheSnapshot || snapshot;
@@ -695,19 +724,9 @@ globalThis.OspreyCacheService = (() => {
     };
 
     const cleanupExpired = async () => {
-        const snapshot = await getSnapshot();
         const now = Date.now();
-        let dirty = false;
-
-        for (const [providerId, provider] of snapshot.providers.entries()) {
-            const allowedDirty = pruneExpiredEntries(provider.allowed, now);
-            const blockedDirty = pruneExpiredEntries(provider.blocked, now);
-
-            if (allowedDirty || blockedDirty) {
-                markProviderDirty(providerId);
-                dirty = true;
-            }
-        }
+        // A cache nothing has read yet is pruned when it loads, so it is not loaded here.
+        const dirty = cacheSnapshot !== null && pruneExpiredVerdicts(cacheSnapshot, now);
 
         for (const [key, entry] of processing.entries()) {
             if (entry.exp < now) {
@@ -1380,10 +1399,6 @@ globalThis.OspreyCacheService = (() => {
     };
 
     setInterval(cleanupExpired, 5 * 60 * 1000);
-
-    cleanupExpired().catch(error => {
-        console.warn('OspreyCacheService failed to cleanup on startup', error);
-    });
 
     return Object.freeze({
         matchesGlobalPattern,
