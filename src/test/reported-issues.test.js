@@ -680,6 +680,7 @@ test('warning support link omits sensitive fields and approval watch resumes thr
         OspreyProtectionResult: {
             Origin: {UNKNOWN: 'unknown'}, resultTypes: {FAILED: 'failed'},
             normalize: value => value, messageKeys: {malicious: 'malicious', failed: 'failed'},
+            isKnown: value => value === 'malicious' || value === 'failed',
         },
         OspreyProviderCatalog: {getDefinition: () => null},
         OspreyProviderStateStore: {getState: async () => ({})},

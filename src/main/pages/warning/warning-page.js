@@ -119,7 +119,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
     /* c8 ignore next 2 -- normalize always returns a non-empty messageKeys entry, so the FAILED and 'failed' fallbacks never apply */
     const resultName = result => LangUtil[String(protectionResult.normalize(result) || protectionResult.resultTypes.FAILED).toUpperCase()] || LangUtil.FAILED;
     const resultNameEnglish = result => protectionResult.messageKeys[protectionResult.normalize(result)] || 'failed';
-    const isKnownResult = result => Boolean(protectionResult.messageKeys[protectionResult.normalize(result)]);
+    const isKnownResult = result => protectionResult.isKnown(result);
     const parseOriginParam = raw => typeof raw === 'string' && /^[A-Za-z0-9_-]+$/.test(raw) ? raw : protectionResult.Origin.UNKNOWN;
 
     function setTextContent(element, value) {
@@ -388,9 +388,10 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         }
 
         const nextPrimaryOrigin = typeof response?.primaryOrigin === 'string' ? response.primaryOrigin : null;
-        const nextPrimaryResult = typeof response?.primaryResult === 'string' ? protectionResult.normalize(response.primaryResult) : null;
+        // Checked before normalizing, which would turn an unrecognized result into 'failed'.
+        const nextPrimaryResult = isKnownResult(response?.primaryResult) ? protectionResult.normalize(response.primaryResult) : null;
 
-        if (nextPrimaryOrigin && nextPrimaryResult && currentContext && nextPrimaryOrigin !== currentContext.origin && isKnownResult(nextPrimaryResult)) {
+        if (nextPrimaryOrigin && nextPrimaryResult && currentContext && nextPrimaryOrigin !== currentContext.origin) {
             syncPrimaryContext(nextPrimaryOrigin, nextPrimaryResult);
         }
 
@@ -520,7 +521,6 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
 
     function parsePageContext(pageUrl) {
         const warningContext = extractWarningContext(pageUrl);
-        /* c8 ignore next -- isKnownResult normalizes first, and normalize maps every value to a known result */
         const result = isKnownResult(warningContext.result) ? warningContext.result : protectionResult.resultTypes.FAILED;
         const blockedUrlParsed = parseSafeHttpUrl(warningContext.blockedUrl);
 

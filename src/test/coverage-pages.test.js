@@ -952,6 +952,10 @@ test('warning page switches its primary provider when the background reports a d
     fixture.pong({known: true, primaryOrigin: 'other', primaryResult: 7});
     fixture.pong({known: true, primaryOrigin: 7, primaryResult: 'phishing'});
     assert.equal(get('reason').textContent, 'MALICIOUS');
+    // An unrecognized result from a new provider is ignored, not shown as a failed check.
+    fixture.pong({known: true, primaryOrigin: 'other', primaryResult: 'mystery'});
+    assert.equal(get('reason').textContent, 'MALICIOUS');
+    assert.equal(get('reportedByLink').textContent, 'Provider');
 
     fixture.pong({known: true, primaryOrigin: 'other', primaryResult: 'phishing'});
     assert.equal(get('reason').textContent, 'PHISHING');
@@ -999,10 +1003,14 @@ test('warning page Continue applies the next blocked context the background retu
     assert.equal(get('reportedBySuffix').textContent, '');
     assert.equal(get('continueButton').textContent, 'Continue (3/3)');
 
-    // A context without a primary origin is ignored.
+    // A context without a primary origin, or with an unrecognized result, is ignored.
     reply = {ok: true, context: {primaryResult: 'phishing', origins: []}};
     await fixture.click('continueButton');
     assert.equal(get('reason').textContent, 'MALICIOUS');
+    reply = {ok: true, context: {primaryOrigin: 'other', primaryResult: 'mystery', origins: ['other']}};
+    await fixture.click('continueButton');
+    assert.equal(get('reason').textContent, 'MALICIOUS');
+    assert.equal(get('reportedByLink').textContent, 'Provider');
 
     reply = {ok: true};
     await fixture.click('continueButton');
@@ -1111,6 +1119,12 @@ test('warning page holds action visibility until settings load', async () => {
     state.resolve({providers: {}});
     await settle();
     assert.equal(fixture.get('continueButton').hidden, true);
+});
+
+test('warning page shows a failed check for an unrecognized result in its URL', async () => {
+    const fixture = loadWarning({result: 'mystery'});
+    await settle();
+    assert.equal(fixture.get('reason').textContent, 'FAILED');
 });
 
 test('warning page without a usable blocked URL offers only Back', async () => {

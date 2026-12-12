@@ -126,6 +126,10 @@ globalThis.OspreyProtectionResult = (() => {
         lookalike: 'lookalike',
     });
 
+    // Whether normalize recognizes the value, rather than mapping an unknown one to 'failed'.
+    const isKnown = value => typeof value === 'string' &&
+        (messageKeys[value] !== undefined || legacyMap[value] !== undefined);
+
     const normalize = value => {
         if (!value) {
             return 'failed';
@@ -202,6 +206,7 @@ globalThis.OspreyProtectionResult = (() => {
         Origin: Object.freeze({
             UNKNOWN: 'unknown',
         }),
+        isKnown,
         normalize,
         fromProviderString,
         create,
