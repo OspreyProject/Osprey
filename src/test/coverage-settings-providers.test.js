@@ -962,6 +962,22 @@ test('direct card enables apply only while the key differs from the saved key', 
     assert.equal(apply.disabled, true);
 });
 
+test('direct card starts with apply disabled when the saved key needs cleanup to display', () => {
+    const {card} = createCardFixture();
+
+    for (const apiKey of [' padded ', 'x'.repeat(3000), 'line\r\nbreak']) {
+        const item = card.buildProviderCard(direct(), {apiKey});
+        const apply = item.querySelector('.apply-btn');
+        assert.equal(apply.disabled, true, JSON.stringify(apiKey.slice(0, 12)));
+        assert.ok(!apply.classList.contains('is-changed'));
+
+        // Typing back the value the field opened with still leaves nothing to apply.
+        const input = item.querySelector('.field-input');
+        input.fire('input');
+        assert.equal(apply.disabled, true);
+    }
+});
+
 test('direct card saves a new API key and announces the change', async () => {
     const {card, store, toasts, document} = createCardFixture();
     const item = card.buildProviderCard(direct(), {enabled: false, apiKey: ''});
@@ -1069,8 +1085,7 @@ test('direct card that needs no API key enables without one', async () => {
 
 test('direct card under a settings lock disables the key field, toggle, and apply', async () => {
     const {card, store} = createCardFixture();
-    // The saved key has surrounding spaces, so apply starts enabled; the lock must still stop it.
-    const item = card.buildProviderCard(direct(), {enabled: true, apiKey: ' padded '},
+    const item = card.buildProviderCard(direct(), {enabled: true, apiKey: 'k'},
         {effectiveState: {app: {lockProviderSettings: true}}});
     const input = item.querySelector('.field-input');
     const apply = item.querySelector('.apply-btn');
@@ -1079,7 +1094,12 @@ test('direct card under a settings lock disables the key field, toggle, and appl
     assert.equal(input.disabled, true);
     assert.equal(toggle.getAttribute('aria-disabled'), 'true');
     assert.equal(item.querySelector('.provider-bypass-checkbox').disabled, true);
-    assert.equal(apply.disabled, false);
+    assert.equal(apply.disabled, true);
+
+    // Even a changed value cannot enable apply while the fields are locked.
+    input.value = 'changed';
+    input.fire('input');
+    assert.equal(apply.disabled, true);
 
     apply.fire('click');
     toggle.fire('click');

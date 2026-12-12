@@ -612,8 +612,11 @@ globalThis.OspreyProviderCard = (() => {
 
         const providerName = formHelpers.normalizeProviderName(definition.displayName) || definition.id;
 
+        // The key as the field shows it; apply compares against this, not the raw stored value.
+        const displayedApiKey = formHelpers.sanitizeMultiline(savedApiKey, formHelpers.maxAPIKeyLength);
+
         const passwordField = formHelpers.createPasswordField({
-            value: formHelpers.sanitizeMultiline(savedApiKey, formHelpers.maxAPIKeyLength),
+            value: displayedApiKey,
             dataset: {field: 'apiKey'},
         });
 
@@ -631,7 +634,7 @@ globalThis.OspreyProviderCard = (() => {
 
         const syncApplyState = () => {
             const currentInputValue = formHelpers.sanitizeMultiline(passwordField.input.value, formHelpers.maxAPIKeyLength);
-            setActionButtonState(applyButton, currentInputValue !== savedApiKey, 'is-changed');
+            setActionButtonState(applyButton, !fieldsLocked && currentInputValue !== displayedApiKey, 'is-changed');
         };
 
         passwordField.input.addEventListener('input', syncApplyState, passiveListenerOptions);
