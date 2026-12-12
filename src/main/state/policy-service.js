@@ -779,6 +779,17 @@ globalThis.OspreyPolicyService = (() => {
         }
     };
 
+    // Whether managed policy names a signed remote config to fetch. A failed managed read does not show
+    // the admin removed it, so it counts as one rather than stopping scheduled refreshes.
+    const hasRemoteConfigSource = async () => {
+        const managed = await getManagedPolicies();
+
+        if (managedFallbacks.has(managed)) {
+            return true;
+        }
+        return Boolean(resolveConfigUrl(managed) && managed.ManagedConfigPublicKey);
+    };
+
     const refreshRemoteConfig = async () => {
         const revision = managedRevision;
         const managed = await getManagedPolicies({fresh: true});
@@ -1192,6 +1203,7 @@ globalThis.OspreyPolicyService = (() => {
         getReportingConfig,
         getProxyOrigin,
         isAllowedTransport,
+        hasRemoteConfigSource,
         refreshRemoteConfig,
         initRemoteConfig,
         ensureCustomProviders: seedCustomProviders,

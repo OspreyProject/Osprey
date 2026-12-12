@@ -418,6 +418,50 @@ if (typeof importScripts === 'function') {
         }
     };
 
+    const removeAlarm = async (alarms, name) => {
+        try {
+            await alarms.clear(name);
+        } catch (error) {
+            console.error(`Failed to clear the ${name} alarm`, error);
+        }
+    };
+
+    // Alarm updates driven by policy run one at a time, so an older policy read cannot re-create an
+    // alarm that a newer one cleared.
+    let alarmUpdateQueue = Promise.resolve();
+
+    const serially = task => {
+        const run = alarmUpdateQueue.then(task);
+        alarmUpdateQueue = run.catch(() => null);
+        return run;
+    };
+
+    const hasRemoteConfigSource = async () => {
+        if (typeof policyService.hasRemoteConfigSource !== 'function') {
+            return true;
+        }
+
+        try {
+            return await policyService.hasRemoteConfigSource();
+        } catch (error) {
+            // Keeping the alarm only costs a wake-up; dropping it would stop a configured install's refresh.
+            console.error('Failed to check for a remote config source', error);
+            return true;
+        }
+    };
+
+    // The hourly refresh has nothing to fetch without a config URL, so its alarm exists only while one is set.
+    const syncRemoteConfigAlarm = alarms => serially(async () => {
+        if (await hasRemoteConfigSource()) {
+            return ensureAlarm(alarms, policyService.remoteConfigAlarmName, policyService.remoteConfigRefreshMinutes);
+        }
+
+        if (typeof alarms?.clear === 'function') {
+            await removeAlarm(alarms, policyService.remoteConfigAlarmName);
+        }
+        return false;
+    });
+
     const setUpRemoteConfig = async (api, freshSession) => {
         if (!policyService || typeof policyService.initRemoteConfig !== 'function') {
             return;
@@ -429,7 +473,7 @@ if (typeof importScripts === 'function') {
             console.error('Failed to load persisted remote config', error);
         }
 
-        const created = await ensureAlarm(api.alarms, policyService.remoteConfigAlarmName, policyService.remoteConfigRefreshMinutes);
+        const created = await syncRemoteConfigAlarm(api.alarms);
 
         // Idle wake-ups use the persisted config; the alarm refreshes it. Fetch now only for a new session or alarm.
         if (await freshSession || created) {
@@ -477,14 +521,6 @@ if (typeof importScripts === 'function') {
         }
     };
 
-    const removeAlarm = async (alarms, name) => {
-        try {
-            await alarms.clear(name);
-        } catch (error) {
-            console.error(`Failed to clear the ${name} alarm`, error);
-        }
-    };
-
     // Both reporting handlers return at once without an endpoint, so their alarms exist only while one
     // is configured; otherwise they would wake the worker every few minutes for nothing.
     const applyReportingAlarms = async alarms => {
@@ -503,14 +539,7 @@ if (typeof importScripts === 'function') {
         };
     };
 
-    // Runs one update at a time, so an older policy read cannot re-create alarms a newer one cleared.
-    let reportingAlarmQueue = Promise.resolve();
-
-    const syncReportingAlarms = alarms => {
-        const run = reportingAlarmQueue.then(() => applyReportingAlarms(alarms));
-        reportingAlarmQueue = run.catch(() => null);
-        return run;
-    };
+    const syncReportingAlarms = alarms => serially(() => applyReportingAlarms(alarms));
 
     const setUpReporting = async (api, freshSession) => {
         if (!eventLogService || typeof eventLogService.flushToReporting !== 'function') {
@@ -556,6 +585,22 @@ if (typeof importScripts === 'function') {
         });
     };
 
+    // A config URL can only come from managed policy. Policy-service refreshes the remote config itself on
+    // that change, so only the alarm is re-checked here. The update logs its own failures and never rejects.
+    const registerRemoteConfigPolicyListener = api => {
+        if (!policyService || typeof policyService.initRemoteConfig !== 'function') {
+            return;
+        }
+
+        api.storage?.onChanged?.addListener((changes, area) => {
+            if (area === 'managed') {
+                syncRemoteConfigAlarm(api.alarms).then(() => {
+                    // ignored
+                });
+            }
+        });
+    };
+
     const init = async () => {
         const api = browserAPI.api;
 
@@ -583,6 +628,7 @@ if (typeof importScripts === 'function') {
 
         registerAlarmListeners(api);
         registerReportingPolicyListener(api);
+        registerRemoteConfigPolicyListener(api);
         navigationService.register();
 
         const freshSession = detectFreshSession();

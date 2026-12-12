@@ -1443,6 +1443,27 @@ test('policy: a missing or malformed config URL clears stored remote config', as
     }
 });
 
+test('policy: a remote config source needs a usable config URL and key, and an unread policy counts as one', async () => {
+    const keys = await generateKeys();
+    assert.equal(await createPolicy({managed: await signedManaged(keys)}).policy.hasRemoteConfigSource(), true);
+    assert.equal(await createPolicy().policy.hasRemoteConfigSource(), false);
+
+    for (const extra of [{ManagedConfigUrl: 'http://config.example/policy'}, {ManagedConfigUrl: ''}, {ManagedConfigPublicKey: ''}]) {
+        const fixture = createPolicy({managed: await signedManaged(keys, extra)});
+        assert.equal(await fixture.policy.hasRemoteConfigSource(), false, JSON.stringify(extra));
+    }
+
+    // A failed managed read does not show the admin removed the URL.
+    const failing = createPolicy({
+        browser: {
+            storageGet: async () => {
+                throw new Error('managed storage busy');
+            },
+        },
+    });
+    assert.equal(await failing.policy.hasRemoteConfigSource(), true);
+});
+
 test('policy: a managed-storage read failure keeps the stored remote config', async () => {
     const stored = {payload: '{}', signature: 'kept'};
     let failing = true;

@@ -1517,7 +1517,10 @@ const backgroundHarness = (options = {}) => {
         alarms: {
             onAlarm: event('alarm'),
             get: async name => existingAlarms[name],
-            create: (name, info) => calls.push(['createAlarm', name, info.periodInMinutes]),
+            create: (name, info) => {
+                existingAlarms[name] = {periodInMinutes: info.periodInMinutes};
+                calls.push(['createAlarm', name, info.periodInMinutes]);
+            },
             clear: async name => {
                 calls.push(['clearAlarm', name]);
                 return delete existingAlarms[name];
@@ -1872,9 +1875,59 @@ test('reporting alarms exist only while a reporting endpoint is configured', asy
     assert.deepEqual(h.named('createAlarm'), []);
 });
 
+test('the remote config alarm exists only while a config URL is configured', async () => {
+    const source = {configured: false};
+    const remoteAlarms = (h, name) => h.named(name).filter(call => call[1] === 'remote');
+    const install = await started({services: {policy: {hasRemoteConfigSource: async () => false}}});
+    assert.deepEqual(remoteAlarms(install, 'createAlarm'), []);
+
+    const h = await started({
+        existingAlarms: {remote: {periodInMinutes: 30}},
+        services: {policy: {hasRemoteConfigSource: async () => source.configured}},
+    });
+
+    // Without a config URL the hourly refresh has nothing to fetch, so no alarm wakes the worker
+    // and one left from an earlier policy is cleared. A fresh session still refreshes once, which
+    // drops any stored remote config.
+    assert.deepEqual(remoteAlarms(h, 'createAlarm'), []);
+    assert.deepEqual(remoteAlarms(h, 'clearAlarm'), [['clearAlarm', 'remote']]);
+    assert.equal(h.named('refreshRemoteConfig').length, 1);
+
+    // A managed change that adds a config URL schedules the alarm. Policy-service refreshes on that
+    // change by itself, so no second refresh is started here.
+    h.calls.length = 0;
+    source.configured = true;
+    h.fire('storageChanged', {ManagedConfigUrl: {newValue: 'https://config.example/policy'}}, 'managed');
+    await settle();
+    assert.deepEqual(remoteAlarms(h, 'createAlarm'), [['createAlarm', 'remote', 30]]);
+    assert.equal(h.named('refreshRemoteConfig').length, 0);
+
+    // Only a managed change re-checks it; removing the URL clears the alarm again.
+    h.calls.length = 0;
+    source.configured = false;
+    h.fire('storageChanged', {remoteConfig: {newValue: {}}}, 'local');
+    await settle();
+    assert.deepEqual(remoteAlarms(h, 'clearAlarm'), []);
+    h.fire('storageChanged', {}, 'managed');
+    await settle();
+    assert.deepEqual(remoteAlarms(h, 'clearAlarm'), [['clearAlarm', 'remote']]);
+
+    // A failed check keeps the alarm, so a configured install is never left without its refresh.
+    h.calls.length = 0;
+    h.services.policy.hasRemoteConfigSource = rejecting('policy unavailable');
+    h.fire('storageChanged', {}, 'managed');
+    await settle();
+    assert.deepEqual(remoteAlarms(h, 'createAlarm'), [['createAlarm', 'remote', 30]]);
+    assert.deepEqual(h.logs.error, ['Failed to check for a remote config source']);
+});
+
 test('policy-driven reporting alarm updates run in order and log their failures', async () => {
     const pending = [];
-    const h = await started({session: {[sessionMarker]: true}, existingAlarms: {remote: {periodInMinutes: 30}}});
+    const h = await started({
+        session: {[sessionMarker]: true},
+        existingAlarms: {remote: {periodInMinutes: 30}},
+        services: {policy: {getReportingConfig: async () => ({endpoint: ''})}},
+    });
     h.services.policy.getReportingConfig = () => new Promise(resolve => pending.push(resolve));
     h.calls.length = 0;
 
