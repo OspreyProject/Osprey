@@ -149,7 +149,7 @@ test('API keys persist for direct providers and all shared-request group members
     assert.equal(state.providers['group-b'].apiKey, 'group-key');
 });
 
-const blockingFixture = ({managedAllowed = false, hideProceed = false} = {}) => {
+const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSet = null} = {}) => {
     const navigated = [];
     const logged = [];
     const scans = [];
@@ -248,6 +248,16 @@ const blockingFixture = ({managedAllowed = false, hideProceed = false} = {}) => 
     });
     load(context, 'platform/url-service.js');
     load(context, 'platform/domain-intel.js');
+
+    // With a storageSet, the real aggregation service replaces the stub, persisting through it.
+    if (storageSet) {
+        context.OspreyBrowserAPI.storageGet = async () => ({});
+        context.OspreyBrowserAPI.storageSet = storageSet;
+        context.OspreyEventLogService.recordDetection = () => undefined;
+        context.OspreyProtectionResult.severityRank = () => 0;
+        load(context, 'background/result-aggregation-service.js');
+    }
+
     load(context, 'background/blocking-service.js');
     return {
         context, contextByTab, navigated, logged, scans, notificationUrls, resetHosts,
@@ -477,6 +487,41 @@ test('a protected domain is never blocked as a lookalike of another protected do
         withProtectedDomains(fixture, protectedDomains);
         await fixture.service.handleNavigation({tabId: 2, url: 'https://northwimd.com/'});
         assert.ok(fixture.navigated[0]?.includes('warning-page.html'), protectedDomains.join());
+    }
+});
+
+test('a late verdict for the previous page never redirects the tab after it navigates on', async () => {
+    // One supporting provider meets the threshold alone; one of four does not (threshold 2).
+    for (const [supporting, navigateAway] of [[['a'], false], [['a'], true], [['a', 'b', 'c', 'd'], true]]) {
+        const label = `${supporting.length} supporting, navigate away: ${navigateAway}`;
+        let hold = null;
+        const fixture = blockingFixture({storageSet: () => hold ? hold.promise : Promise.resolve()});
+        fixture.context.OspreyProviderRuntimeFactory.createRuntime = async () => ({
+            providers: supporting.map(id => ({id, state: {enabled: true}})),
+            effectiveState: {app: {domainIntelMode: '', notificationProtection: 'off', cacheExpirationSeconds: 60}},
+            blockingProviderIdsByResult: {malicious: new Set(supporting)},
+            providersById: new Map(supporting.map(id => [id, {}])),
+        });
+        await fixture.service.handleNavigation({tabId: 1, url: 'https://first.example/'});
+        await fixture.context.OspreyResultAggregationService.persist();
+
+        // The verdict's session-storage write is still pending when the user clicks to another page.
+        hold = deferred();
+        const late = fixture.scans[0].onResult({isBlocking: true, origin: 'a', result: 'malicious'});
+        await tick();
+
+        if (navigateAway) {
+            await fixture.service.handleNavigation({tabId: 1, url: 'https://second.example/'});
+        }
+
+        hold.resolve();
+        await late;
+
+        if (navigateAway) {
+            assert.deepEqual(fixture.navigated, [], label);
+        } else {
+            assert.ok(fixture.navigated[0]?.includes('warning-page.html'), label);
+        }
     }
 });
 

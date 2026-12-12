@@ -388,7 +388,16 @@ globalThis.OspreyBlockingService = (() => {
 
         await resultAggregationService.persist();
 
+        // The tab may have moved on while the write was pending: a new navigation clears this
+        // context and replaces the frame-zero URL, and with no context there is nothing to block.
         const blockedContext = resultAggregationService.getBlockedContext(tabId);
+        const latestUrl = resultAggregationService.getFrameZeroUrl(tabId);
+
+        if (!blockedContext || blockedContext.url !== navigationUrl || resultAggregationService.isRetired(tabId) ||
+            (latestUrl && latestUrl !== navigationUrl)) {
+            return;
+        }
+
         const analysis = getBlockingAnalysis(runtime, blockedContext, protectionResult.result);
 
         if (analysis.blockedCount < analysis.requiredBlockedCount) {
