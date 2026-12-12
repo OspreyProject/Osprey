@@ -501,13 +501,13 @@ test('validateCustom checks report templates by type', () => {
         [{type: 'mailto_false_positive', email: 5, productName: 'Feed'}, 'Invalid report email for test-feed'],
         [{type: 'mailto_false_positive', email: 'no-at-sign', productName: 'Feed'}, 'Invalid report email for test-feed'],
         [{type: 'mailto_false_positive', email: 'a@b.example'}, 'Missing report product name for test-feed'],
-        [{type: 'external_url', url: 'javascript:alert(1)'}, 'External report URL for test-feed must be a valid URL'],
+        [{type: 'external_url', url: 'javascript:alert(1)'}, 'External report URL for test-feed uses an unsupported protocol'],
         [{type: 'external_url'}, 'External report URL for test-feed must be a valid URL'],
         [{type: 'url_template', template: 'https://feed.example/report'},
             'URL-template report for test-feed must include {url} or {hostname}'],
         [{type: 'url_template', template: 5}, 'URL-template report for test-feed must include {url} or {hostname}'],
         [{type: 'url_template', template: 'ftp://feed.example/{url}'},
-            'Template report URL for test-feed must be a valid URL'],
+            'Template report URL for test-feed uses an unsupported protocol'],
     ];
 
     for (const [value, message] of rejected) {
@@ -587,19 +587,24 @@ test('request URLs need https unless the host is private', () => {
     }
 
     for (const host of ['example.com', '8.8.8.8', '11.0.0.1', '172.15.0.1', '172.32.0.1', '192.169.0.1', '169.255.0.1']) {
-        // The specific "must use https" message is replaced by the generic one in ensureUrl's catch.
-        assert.match(errorFor(validator, template(`http://${host}/check?u={url}`)), /^Request URL for test-feed must/, host);
+        // Checked twice: the second answer comes from the URL cache and must keep the same message.
+        for (let round = 0; round < 2; round++) {
+            assert.equal(errorFor(validator, template(`http://${host}/check?u={url}`)),
+                'Request URL for test-feed must use https for non-private hosts', host);
+        }
     }
 
-    for (const url of ['ftp://feed.example/{url}', 'not a url']) {
-        assert.equal(errorFor(validator, template(url)), 'Request URL for test-feed must be a valid URL', url);
+    for (let round = 0; round < 2; round++) {
+        assert.equal(errorFor(validator, template('ftp://feed.example/{url}')),
+            'Request URL for test-feed uses an unsupported protocol');
+        assert.equal(errorFor(validator, template('not a url')), 'Request URL for test-feed must be a valid URL');
     }
 });
 
 test('cached URL verdicts give the same answer as a fresh check, before and after the cache fills', () => {
     const validator = createValidator();
     const template = url => directDefinition({request: {urlTemplate: url, headers: []}});
-    const invalid = 'ftp://cached.example/';
+    const invalid = 'not a url';
     const valid = 'https://cached.example/';
 
     for (let round = 0; round < 2; round++) {
