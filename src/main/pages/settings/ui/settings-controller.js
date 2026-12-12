@@ -190,7 +190,9 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
         const sequence = ++refreshSequence;
 
         try {
-            const runtime = await providerRuntimeFactory.createRuntime();
+            // A change event can arrive before storage.onChanged invalidates the cached runtime,
+            // and nothing re-renders later, so always build from the saved state.
+            const runtime = await providerRuntimeFactory.createRuntime({fresh: true});
 
             // A newer refresh has started, so this result may already be stale.
             if (sequence !== refreshSequence) {

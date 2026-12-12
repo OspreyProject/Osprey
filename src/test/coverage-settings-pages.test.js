@@ -1257,7 +1257,7 @@ const createController = ({
     const extra = {
         OspreyBrowserAPI: {api: api === undefined ? {runtime: {getManifest: () => ({version: '1.2.3'})}} : api},
         OspreyProviderList: {render: (state, runtime) => calls.providers.push([state, runtime])},
-        OspreyProviderRuntimeFactory: {createRuntime: () => fixture.createRuntime()},
+        OspreyProviderRuntimeFactory: {createRuntime: options => fixture.createRuntime(options)},
     };
 
     if (withExclusions) {
@@ -1470,6 +1470,29 @@ test('a stale refresh result is discarded in favor of the newer one', async () =
     await settle();
     assert.equal(fixture.calls.providers.length, 1);
     assert.equal(fixture.calls.providers[0][1], newer);
+});
+
+test('a settings change renders the saved state even before storage invalidates the runtime cache', async () => {
+    // Models the runtime factory's cache: storage.onChanged has not invalidated it yet when the
+    // page's write resolves and announces the change.
+    let stored = {app: {}, saved: 'before'};
+    let cached = null;
+    const fixture = createController({
+        createRuntime: async ({fresh = false} = {}) => {
+            if (fresh || cached === null) {
+                cached = {effectiveState: stored};
+            }
+            return cached;
+        },
+    });
+    fixture.controller.initialize();
+    await settle();
+    assert.equal(fixture.calls.providers.at(-1)[0].saved, 'before');
+
+    stored = {app: {}, saved: 'after'};
+    fixture.document.dispatchEvent(new FakeCustomEvent('osprey:settings-changed'));
+    await settle();
+    assert.equal(fixture.calls.providers.at(-1)[0].saved, 'after');
 });
 
 test('a failed refresh is logged and leaves the page as it was', async () => {
