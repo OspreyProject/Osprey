@@ -67,6 +67,7 @@ globalThis.OspreyToast = (() => {
     }
 
     function dismiss(index) {
+        /* c8 ignore next 2 -- every caller (click handler, eviction, and the timer, which dismiss clears) only passes an active slot */
         if (activeStates[index] === 0) {
             return;
         }

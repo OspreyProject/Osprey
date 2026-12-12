@@ -42,6 +42,7 @@ globalThis.PopupSingleton = globalThis.PopupSingleton || (() => {
 
         try {
             const parsed = new URL(trimmed);
+            /* c8 ignore next -- http(s) URLs with an empty host fail to parse, so a parsed one always has a hostname */
             return parsed.hostname ? parsed.toString() : null;
         } catch {
             return null;

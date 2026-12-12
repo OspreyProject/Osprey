@@ -198,6 +198,7 @@ globalThis.OspreyCacheService = (() => {
     };
 
     const normalizeSnapshot = input => {
+        /* c8 ignore next -- the only caller (loadSnapshot) passes a record it has already checked is an object */
         const value = input && typeof input === 'object' ? input : {};
         const providers = new Map();
 
@@ -398,6 +399,7 @@ globalThis.OspreyCacheService = (() => {
 
         const write = persistFlush();
         const settled = write.then(() => {
+            /* c8 ignore next -- persistFlush catches storage errors, and the code before its try cannot throw once the snapshot is loaded */
         }, () => {
         });
         activeFlush = settled;
@@ -420,6 +422,7 @@ globalThis.OspreyCacheService = (() => {
         flushTimer = setTimeout(() => {
             flushTimer = null;
 
+            /* c8 ignore next 2 -- flush only rejects if persistFlush does, which it does not (see flush) */
             flush().catch(error => {
                 console.error('OspreyCacheService failed to flush cache snapshot', error);
             });
@@ -534,6 +537,7 @@ globalThis.OspreyCacheService = (() => {
                     cacheSnapshot = snapshot;
                     loadingPromise = null;
                 }
+                /* c8 ignore next -- getSnapshot never passes fresh, so this load is always the current one and has just set cacheSnapshot */
                 return cacheSnapshot || snapshot;
             }).catch(error => {
                 if (loadingPromise === currentPromise) {
@@ -687,6 +691,7 @@ globalThis.OspreyCacheService = (() => {
         }
 
         if (pattern.pathPrefix) {
+            /* c8 ignore next -- parsedUrl comes from parseHttpUrl, and an http(s) URL's pathname is never empty */
             const path = (parsedUrl.pathname || '/').toLowerCase();
 
             if (path !== pattern.pathPrefix && !path.startsWith(`${pattern.pathPrefix}/`)) {
@@ -885,6 +890,7 @@ globalThis.OspreyCacheService = (() => {
         }
 
         for (let i = 0, len = labels.length; i < len; i++) {
+            /* c8 ignore next 2 -- resolveHostFromInput only passes hosts that isAcceptableHost or parseHttpUrl accepted, which have no empty labels */
             if (labels[i].length === 0) {
                 return false;
             }

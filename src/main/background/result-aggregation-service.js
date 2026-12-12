@@ -265,6 +265,7 @@ globalThis.OspreyResultAggregationService = (() => {
     };
 
     const cloneContext = current => {
+        /* c8 ignore next 2 -- every caller passes a stored context, and stored contexts are never null */
         if (!current) {
             return null;
         }
@@ -272,6 +273,7 @@ globalThis.OspreyResultAggregationService = (() => {
         const entries = current.entries;
         const length = entries.size;
 
+        /* c8 ignore next 2 -- stored contexts always have an entry: removeOrigin deletes a tab's context when its last entry goes */
         if (length === 0) {
             return null;
         }

@@ -382,6 +382,7 @@ globalThis.OspreyPolicyService = (() => {
     const getStaticDefinitions = () => providerCatalog.getBuiltins();
 
     const sanitizeCustomProviders = list => {
+        /* c8 ignore next 3 -- the only caller checks Array.isArray before calling */
         if (!Array.isArray(list)) {
             return [];
         }
@@ -549,6 +550,7 @@ globalThis.OspreyPolicyService = (() => {
         }
 
         const remote = await getRemoteConfig();
+        /* c8 ignore next -- getRemoteConfig always returns a frozen customProviders array */
         const raw = Array.isArray(remote.customProviders) ? remote.customProviders : [];
         const seedKey = JSON.stringify(raw);
 

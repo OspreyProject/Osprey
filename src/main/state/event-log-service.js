@@ -245,6 +245,7 @@ globalThis.OspreyEventLogService = (() => {
             flushTimer = null;
         }
 
+        /* c8 ignore next 2 -- every scheduleFlush and flushNow call happens after the log has loaded */
         if (events === null) {
             return;
         }
@@ -273,6 +274,7 @@ globalThis.OspreyEventLogService = (() => {
         flushTimer = setTimeout(() => {
             flushTimer = null;
 
+            /* c8 ignore next 2 -- flushNow catches its storage errors, so it never rejects */
             flushNow().catch(error => {
                 console.warn('OspreyEventLogService failed to flush event log', error);
             });

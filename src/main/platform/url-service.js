@@ -183,6 +183,7 @@ globalThis.OspreyUrlService = (() => {
         const protocol = url.protocol;
         const port = url.port;
 
+        /* c8 ignore next 2 -- WHATWG URL never reports the scheme's default port (the parser and the port and protocol setters drop it), so this never matches */
         if (protocol === 'https:' && port === '443' || protocol === 'http:' && port === '80') {
             url.port = '';
         }
@@ -367,6 +368,7 @@ globalThis.OspreyUrlService = (() => {
             return false;
         }
 
+        /* c8 ignore next 2 -- WHATWG URL never reports the scheme's default port, so the '80'/'443' tests are always false */
         const lPort = left.port === '80' && left.protocol === 'http:' || left.port === '443' && left.protocol === 'https:' ? '' : left.port;
         const rPort = right.port === '80' && right.protocol === 'http:' || right.port === '443' && right.protocol === 'https:' ? '' : right.port;
         return lPort === rPort;

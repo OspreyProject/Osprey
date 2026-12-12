@@ -66,6 +66,7 @@ globalThis.OspreyBadgeService = (() => {
         for (const tabId of dirtyTabs) {
             const desired = desiredCounts.get(tabId);
 
+            /* c8 ignore next 2 -- a dirty tab always has a count: request sets it first, reapply needs one, and clearTab removes both */
             if (desired === undefined) {
                 continue;
             }

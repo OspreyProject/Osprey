@@ -285,6 +285,7 @@ globalThis.OspreyProviderEngine = (() => {
     const fetchSharedProviderResults = async (providers, targetUrl, parentSignal, expirationSeconds, onResult, tabId, globalAllowMatched) => {
         const providersLen = providers.length;
 
+        /* c8 ignore next 2 -- scanUrl creates a group only when adding its first member, and retries pass one provider */
         if (providersLen === 0) {
             return;
         }

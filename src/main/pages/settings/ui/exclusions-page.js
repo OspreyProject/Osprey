@@ -69,6 +69,7 @@ globalThis.OspreyExclusionsPage = (() => {
             const parsed = urlService.parseHttpUrl(key);
 
             if (parsed) {
+                /* c8 ignore next -- parseHttpUrl only returns http(s) URLs, whose pathname is always at least '/' */
                 let detail = parsed.pathname || '';
 
                 if (detail === '/') {
@@ -438,6 +439,7 @@ globalThis.OspreyExclusionsPage = (() => {
 
     const groupBypasses = providers => {
         const groups = new Map();
+        /* c8 ignore next -- buildContent always passes an object, so the fallback never runs */
         const providerIds = Object.keys(providers || {});
 
         for (let i = 0, len = providerIds.length; i < len; i++) {

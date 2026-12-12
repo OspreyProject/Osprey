@@ -46,18 +46,23 @@
                 kind: 'proxy_builtin',
                 proxyBaseUrl: defaultProxyBaseURL,
                 id: def.id,
+                /* c8 ignore next -- every built-in entry lists its aliases */
                 aliases: def.aliases || [],
                 displayName: def.displayName,
                 group: def.group,
+                /* c8 ignore next -- every built-in entry has an icon */
                 icon: def.icon || '',
+                /* c8 ignore next -- every built-in entry is enabled by default */
                 enabledByDefault: def.enabledByDefault || false,
                 bypassBlockingThreshold: def.bypassBlockingThreshold || false,
                 blockCategories: def.blockCategories || emptyBlockCategories,
                 endpoint: def.endpoint,
+                /* c8 ignore next -- every builtin() entry lists tags and hostnameBuiltin sets them */
                 tags: def.tags || ['proxy'],
 
                 report: def.report,
                 lookupTarget: def.lookupTarget || 'url',
+                /* c8 ignore next -- every built-in entry has a website */
                 website: def.website || '',
             });
 

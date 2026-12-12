@@ -185,6 +185,7 @@ globalThis.OspreyFormHelpers = (() => {
         combinedOptions.value = options.value ?? '';
         combinedOptions.placeholder = options.placeholder;
         combinedOptions.spellcheck = false;
+        /* c8 ignore next -- the only caller, createPasswordField, always sets autocomplete */
         combinedOptions.autocomplete = options.autocomplete ?? 'off';
         combinedOptions.dataset = options.dataset;
         return createElement(tagName, combinedOptions);
@@ -193,6 +194,7 @@ globalThis.OspreyFormHelpers = (() => {
     function createEditableInput(options) {
         return createEditableField('input', options, {
             className: 'field-input field-enabled',
+            /* c8 ignore next -- the only caller, createPasswordField, always sets type to 'password' */
             type: options.type ?? 'text',
         });
     }

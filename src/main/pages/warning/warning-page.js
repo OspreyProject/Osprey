@@ -116,6 +116,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         }
     };
 
+    /* c8 ignore next 2 -- normalize always returns a non-empty messageKeys entry, so the FAILED and 'failed' fallbacks never apply */
     const resultName = result => LangUtil[String(protectionResult.normalize(result) || protectionResult.resultTypes.FAILED).toUpperCase()] || LangUtil.FAILED;
     const resultNameEnglish = result => protectionResult.messageKeys[protectionResult.normalize(result)] || 'failed';
     const isKnownResult = result => Boolean(protectionResult.messageKeys[protectionResult.normalize(result)]);
@@ -168,6 +169,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         try {
             const parsed = new URL(rawValue);
 
+            /* c8 ignore next 3 -- http(s) URLs with an empty host fail to parse, so a parsed one always has a hostname */
             if (!parsed.hostname) {
                 return null;
             }
@@ -195,6 +197,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         const result = protectionResult.normalize(fields.result);
         const origin = parseOriginParam(fields.origin);
         const blockedUrl = typeof fields.blockedUrl === 'string' && fields.blockedUrl.length > 0 ? fields.blockedUrl : null;
+        /* c8 ignore next -- every caller passes actionable (parsePageContext, the authoritative URL update, or a spread of a built context) */
         const actionable = fields.actionable ?? Boolean(blockedUrl);
         const reportable = origin !== protectionResult.Origin.UNKNOWN;
         const resultTextEN = resultNameEnglish(result);
@@ -314,6 +317,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
     }
 
     function applyOriginVisuals(origin) {
+        /* c8 ignore next 2 -- origin is currentOrigin, which parseOriginParam always makes a string */
         const definition = typeof origin === 'string' ? providerCatalog.getDefinition(origin) : null;
         const systemName = typeof origin === 'string' ? resolveProviderName(origin) : LangUtil.UNKNOWN_ORIGIN;
 
@@ -516,6 +520,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
 
     function parsePageContext(pageUrl) {
         const warningContext = extractWarningContext(pageUrl);
+        /* c8 ignore next -- isKnownResult normalizes first, and normalize maps every value to a known result */
         const result = isKnownResult(warningContext.result) ? warningContext.result : protectionResult.resultTypes.FAILED;
         const blockedUrlParsed = parseSafeHttpUrl(warningContext.blockedUrl);
 
@@ -625,6 +630,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
     }
 
     function syncActionVisibility() {
+        /* c8 ignore next 3 -- every caller runs after initialize sets currentContext, which is never cleared */
         if (!currentContext) {
             return;
         }

@@ -126,6 +126,7 @@ if (typeof importScripts === 'function') {
     ]);
 
     const migratableProviderSettings = Object.freeze({
+        /* c8 ignore next 4 -- no entry in the frozen emergencySettingsMigrations list targets the enabled setting */
         enabled: {
             read: providerState => providerState.enabled,
             apply: (providerId, value) => providerStateStore.applyEmergencySetting(providerId, 'enabled', value),
@@ -137,6 +138,7 @@ if (typeof importScripts === 'function') {
     });
 
     const runEmergencySettingsMigrations = async () => {
+        /* c8 ignore next 2 -- emergencySettingsMigrations is a frozen, non-empty constant */
         if (emergencySettingsMigrations.length === 0) {
             return;
         }
@@ -350,6 +352,7 @@ if (typeof importScripts === 'function') {
             return;
         }
 
+        /* c8 ignore next 3 -- openWelcomePage catches every failure itself, so it never rejects */
         openWelcomePage().catch(error => {
             console.error('Welcome page handling failed', error);
         });

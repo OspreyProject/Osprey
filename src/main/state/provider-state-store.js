@@ -54,6 +54,7 @@ globalThis.OspreyProviderStateStore = (() => {
     };
 
     const cloneState = state => {
+        /* c8 ignore next 3 -- the only caller passes getState's result, which is always a normalized state object */
         if (!state) {
             return null;
         }
@@ -254,6 +255,7 @@ globalThis.OspreyProviderStateStore = (() => {
     const updateState = updater => enqueueWrite(async () => {
         const current = await getState({strict: true});
         const draft = cloneState(current);
+        /* c8 ignore next -- updateState is private and every caller passes a function */
         const result = typeof updater === 'function' ? await updater(draft) : undefined;
         const modifiedDraft = result || draft;
 

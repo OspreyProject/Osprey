@@ -76,6 +76,7 @@ globalThis.OspreyCatalogValidator = (() => {
     };
 
     const isPrivateHost = hostname => {
+        /* c8 ignore next 3 -- both callers pass the hostname of a parsed http: URL, which is never empty */
         const host = String(hostname || '').toLowerCase();
 
         if (!host) {

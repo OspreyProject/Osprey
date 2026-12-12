@@ -144,6 +144,7 @@ globalThis.OspreyProviderCard = (() => {
         const header = event.currentTarget;
         const currentItem = headerContextMap.get(header);
 
+        /* c8 ignore next 3 -- the listener is only added to headers just stored in headerContextMap, which never removes them */
         if (!currentItem) {
             return;
         }
@@ -185,6 +186,7 @@ globalThis.OspreyProviderCard = (() => {
 
     function createProviderLogo(name, logoUrl) {
         const safeName = formHelpers.normalizeProviderName(name) || LangUtil.PROVIDER_NAME_FALLBACK;
+        /* c8 ignore next -- logoUrl comes from providerCatalog.resolveIconUrl, which always returns a string */
         const source = String(logoUrl ?? '').trim();
 
         if (!source) {
@@ -356,6 +358,7 @@ globalThis.OspreyProviderCard = (() => {
 
             providerStateStore.setProviderEnabled(providerId, nextState)
                 .then(() => {
+                    /* c8 ignore next 3 -- no caller passes onStateChanged (createBuiltInCard and createDirectProviderCard omit it) */
                     if (onStateChanged) {
                         onStateChanged();
                     }
