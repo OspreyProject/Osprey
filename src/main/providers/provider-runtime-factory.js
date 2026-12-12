@@ -104,6 +104,7 @@ globalThis.OspreyProviderRuntimeFactory = (() => {
             policies,
             appManagedKeys,
             providerManagedIds,
+            providerManagedFields,
             commercialDisabledIds,
         } = policyResult;
 
@@ -233,6 +234,7 @@ globalThis.OspreyProviderRuntimeFactory = (() => {
             policies,
             appManagedKeys,
             providerManagedIds,
+            providerManagedFields,
             commercialDisabledIds,
             providers,
             providersById,

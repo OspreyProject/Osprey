@@ -264,7 +264,18 @@ globalThis.OspreyPolicyService = (() => {
         }
     };
 
-    const applyManagedProviderSettings = (providers, policies, providerManagedIds) => {
+    // Which of a provider's settings a policy sets, so the settings page locks only those controls.
+    const managedFieldsFor = (providerManagedFields, id) => {
+        let fields = providerManagedFields.get(id);
+
+        if (!fields) {
+            fields = {enabled: false, bypassBlockingThreshold: false, requestTimeoutMs: false, blockCategories: new Set()};
+            providerManagedFields.set(id, fields);
+        }
+        return fields;
+    };
+
+    const applyManagedProviderSettings = (providers, policies, providerManagedIds, providerManagedFields) => {
         const settings = policies.ManagedProviderSettings;
 
         if (!settings || typeof settings !== 'object') {
@@ -285,15 +296,18 @@ globalThis.OspreyPolicyService = (() => {
             }
 
             const providerState = ensureProviderState(providers, definition);
+            const fields = {enabled: false, bypassBlockingThreshold: false, requestTimeoutMs: false, blockCategories: new Set()};
             let managed = false;
 
             if (typeof override.enabled === 'boolean') {
                 providerState.enabled = override.enabled;
+                fields.enabled = true;
                 managed = true;
             }
 
             if (typeof override.bypassBlockingThreshold === 'boolean') {
                 providerState.bypassBlockingThreshold = override.bypassBlockingThreshold;
+                fields.bypassBlockingThreshold = true;
                 managed = true;
             }
 
@@ -301,6 +315,7 @@ globalThis.OspreyPolicyService = (() => {
 
             if (Number.isFinite(timeout) && timeout >= 1000 && timeout <= 60000) {
                 providerState.requestTimeoutMs = timeout;
+                fields.requestTimeoutMs = true;
                 managed = true;
             }
 
@@ -317,6 +332,7 @@ globalThis.OspreyPolicyService = (() => {
                 for (const key of Object.keys(override.blockCategories)) {
                     if (typeof override.blockCategories[key] === 'boolean') {
                         nextCategories[key] = override.blockCategories[key];
+                        fields.blockCategories.add(key);
                     }
                 }
 
@@ -326,6 +342,7 @@ globalThis.OspreyPolicyService = (() => {
 
             if (managed) {
                 providerManagedIds.add(definition.id);
+                providerManagedFields.set(definition.id, fields);
             }
         }
     };
@@ -951,10 +968,11 @@ globalThis.OspreyPolicyService = (() => {
 
         const appManagedKeys = new Set();
         const providerManagedIds = new Set();
+        const providerManagedFields = new Map();
 
         applyAppPolicies(effective.app, policies, appManagedKeys);
 
-        applyManagedProviderSettings(effective.providers, policies, providerManagedIds);
+        applyManagedProviderSettings(effective.providers, policies, providerManagedIds, providerManagedFields);
 
         await syncEffectiveCategories(effective.providers);
 
@@ -982,6 +1000,7 @@ globalThis.OspreyPolicyService = (() => {
 
             ensureProviderState(effective.providers, definition).enabled = false;
             providerManagedIds.add(definition.id);
+            managedFieldsFor(providerManagedFields, definition.id).enabled = true;
             commercialDisabledIds.add(definition.id);
         }
 
@@ -990,6 +1009,7 @@ globalThis.OspreyPolicyService = (() => {
             effectiveState: effective,
             appManagedKeys,
             providerManagedIds,
+            providerManagedFields,
             commercialDisabledIds,
         });
     };

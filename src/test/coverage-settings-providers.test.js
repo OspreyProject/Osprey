@@ -864,6 +864,62 @@ test('locked built-in card disables its controls and ignores clicks', async () =
     }
 });
 
+test('a managed provider locks only the controls for the fields the policy sets', async () => {
+    const definition = builtIn({
+        blockCategories: [{key: 'ads', label: 'l', tooltip: 't'}, {key: 'adult', label: 'l', tooltip: 't'}],
+    });
+    // As the policy service reports them: which fields ManagedProviderSettings sets for each provider.
+    const runtimeFor = fields => ({
+        providerManagedIds: new Set(['alpha']),
+        providerManagedFields: new Map([['alpha', {
+            enabled: false, bypassBlockingThreshold: false, requestTimeoutMs: false, blockCategories: new Set(), ...fields,
+        }]]),
+    });
+    const input = (item, id) => item.querySelectorAll('INPUT').find(element => element.id === id);
+    const locked = item => ({
+        toggle: parts(item).toggle.getAttribute('aria-disabled') === 'true',
+        bypass: input(item, 'bypass-threshold-alpha').disabled,
+        ads: input(item, 'block-category-alpha-ads').disabled,
+        adult: input(item, 'block-category-alpha-adult').disabled,
+    });
+
+    const {card, store} = createCardFixture();
+    const timeoutOnly = card.buildProviderCard(definition, {enabled: true}, runtimeFor({requestTimeoutMs: true}));
+    assert.deepEqual(locked(timeoutOnly), {toggle: false, bypass: false, ads: false, adult: false});
+
+    // The unmanaged toggle still saves.
+    parts(timeoutOnly).toggle.fire('click');
+    await settle();
+    assert.deepEqual(store.calls, [['setProviderEnabled', 'alpha', false]]);
+
+    assert.deepEqual(locked(card.buildProviderCard(definition, {enabled: true}, runtimeFor({enabled: true}))),
+        {toggle: true, bypass: false, ads: false, adult: false});
+    assert.deepEqual(locked(card.buildProviderCard(definition, {enabled: true}, runtimeFor({bypassBlockingThreshold: true}))),
+        {toggle: false, bypass: true, ads: false, adult: false});
+    assert.deepEqual(locked(card.buildProviderCard(definition, {enabled: true}, runtimeFor({blockCategories: new Set(['ads'])}))),
+        {toggle: false, bypass: false, ads: true, adult: false});
+});
+
+test('a managed direct provider locks only the toggle or bypass the policy sets', () => {
+    const runtimeFor = fields => ({
+        providerManagedIds: new Set(['delta']),
+        providerManagedFields: new Map([['delta', {
+            enabled: false, bypassBlockingThreshold: false, requestTimeoutMs: false, blockCategories: new Set(), ...fields,
+        }]]),
+    });
+    const locked = item => ({
+        toggle: item.querySelector('.toggle-switch').getAttribute('aria-disabled') === 'true',
+        bypass: item.querySelectorAll('INPUT').find(element => element.id === 'bypass-threshold-delta').disabled,
+        key: item.querySelector('.field-input').disabled,
+    });
+    const {card} = createCardFixture();
+    const build = fields => card.buildProviderCard(direct(), {enabled: true, apiKey: 'k'}, runtimeFor(fields));
+
+    assert.deepEqual(locked(build({requestTimeoutMs: true})), {toggle: false, bypass: false, key: false});
+    assert.deepEqual(locked(build({enabled: true})), {toggle: true, bypass: false, key: false});
+    assert.deepEqual(locked(build({bypassBlockingThreshold: true})), {toggle: false, bypass: true, key: false});
+});
+
 test('disable-all gates expansion on the card being enabled', () => {
     const {card} = createCardFixture();
     const runtime = {effectiveState: {app: {disableAllProviders: true}}};

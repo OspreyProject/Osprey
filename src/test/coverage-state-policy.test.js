@@ -1106,6 +1106,29 @@ test('policy: managed provider settings skip invalid entries and create missing 
     assert.deepEqual([...result.providerManagedIds], ['default-off']);
 });
 
+test('policy: managed provider settings report which fields they set', async () => {
+    const fixture = createPolicy({
+        managed: {
+            ManagedProviderSettings: {
+                'default-off': {requestTimeoutMs: 5000},
+                'default-on': {enabled: false, blockCategories: {ads: true, adult: 'yes'}},
+            },
+        },
+    });
+    const result = await fixture.policy.applyToState({app: {}, providers: {}});
+    const fields = id => {
+        const entry = result.providerManagedFields.get(id);
+        return {...entry, blockCategories: [...entry.blockCategories]};
+    };
+
+    assert.deepEqual(fields('default-off'),
+        {enabled: false, bypassBlockingThreshold: false, requestTimeoutMs: true, blockCategories: []});
+    // A non-boolean category value is ignored, so it is not managed either.
+    assert.deepEqual(fields('default-on'),
+        {enabled: true, bypassBlockingThreshold: false, requestTimeoutMs: false, blockCategories: ['ads']});
+    assert.equal(result.providerManagedFields.has('third'), false);
+});
+
 test('policy: CommercialDisabledProviders is honored only from remote config', async () => {
     const {keys, fixture, serve} = await remoteFixture({managed: {CommercialDisabledProviders: ['default-off']}});
     const before = await fixture.policy.applyToState({app: {}, providers: {'default-off': {enabled: true}}});
@@ -1120,6 +1143,7 @@ test('policy: CommercialDisabledProviders is honored only from remote config', a
     assert.equal(after.effectiveState.providers['default-off'].enabled, true);
     assert.deepEqual([...after.commercialDisabledIds], ['default-on']);
     assert.ok(after.providerManagedIds.has('default-on'));
+    assert.equal(after.providerManagedFields.get('default-on').enabled, true);
 });
 
 test('policy: an admin credential is never sent to a destination only remote config set', async () => {
