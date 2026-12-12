@@ -111,11 +111,11 @@ globalThis.OspreyProviderEngine = (() => {
         const blockingCandidates = [];
         let sawSoftCategory = false;
         let sawAllowSignal = false;
-        let sawFailed = false;
 
         for (const raw of list) {
             const value = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
 
+            // A blank or non-string verdict is not evidence of safety, so it only falls through to FAILED.
             if (!value) {
                 continue;
             }
@@ -134,11 +134,9 @@ globalThis.OspreyProviderEngine = (() => {
                 continue;
             }
 
+            // An unrecognized verdict is not evidence of safety either, matching fromProviderString.
             if (value === allowedResult || value === knownSafeResult || value === 'safe') {
                 sawAllowSignal = true;
-            } else {
-                // An unrecognized verdict is not evidence of safety, matching fromProviderString.
-                sawFailed = true;
             }
         }
 
@@ -151,7 +149,8 @@ globalThis.OspreyProviderEngine = (() => {
         if (sawSoftCategory || sawAllowSignal) {
             return allowedResult;
         }
-        return sawFailed ? failedResult : allowedResult;
+        // Every remaining verdict was blank, unrecognized, or an unranked block: none is evidence of safety.
+        return failedResult;
     };
 
     const fetchJsonResponse = async (provider, targetUrl, parentSignal) => {

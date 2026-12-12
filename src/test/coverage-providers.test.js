@@ -1154,15 +1154,18 @@ test('categorized proxy verdicts block only on enabled categories and never trea
     assert.deepEqual((await harness.scanWith(1, 'https://plain.example/', [plain], {result: 'lookalike'})).verdicts(), ['lookalike']);
 });
 
-test('a categorized proxy answer with only blank or non-string verdicts is never a block', async () => {
-    // Covers the final fallthrough of resolveProxyBuiltinOutcome. Only the non-blocking part is asserted;
-    // see the report for whether ALLOWED (and its cache entry) is the intended result here.
+test('a categorized proxy answer with only blank or non-string verdicts fails and caches nothing', async () => {
+    // Blank and non-string entries are not evidence of safety, like an unrecognized verdict.
     const harness = createEngineHarness();
     const provider = direct('proxy', {kind: 'proxy_builtin', blockCategoryState: {suspicious: true}});
     const scan = await harness.scanWith(1, 'https://blank.example/', [provider], {results: ['', 7, '   ']});
-    assert.equal(scan.results.length, 1);
-    assert.equal(scan.results[0].isBlocking, false);
+    assert.deepEqual(scan.verdicts(), ['failed']);
     assert.equal(harness.markedBlocked.length, 0);
+    assert.equal(harness.markedAllowed.length, 0);
+
+    // An allow signal beside a blank entry still allows.
+    const mixed = await harness.scanWith(1, 'https://mixed.example/', [provider], {results: ['', 'safe']});
+    assert.deepEqual(mixed.verdicts(), ['allowed']);
 });
 
 test('HTTP errors and network failures emit FAILED, cache nothing, and release the lookup', async () => {
