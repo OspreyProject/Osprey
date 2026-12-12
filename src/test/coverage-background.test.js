@@ -1101,6 +1101,28 @@ test('clearing a tab forgets its warning port', async () => {
     assert.equal(port.posted.length, 1);
 });
 
+test('a verdict that lands after its tab closed or was cleared is dropped', async () => {
+    // releaseTab runs when the tab closes; clear runs when allow or continue ends the navigation.
+    for (const end of ['releaseTab', 'clear']) {
+        const h = blockingHarness();
+        const writes = [];
+        h.fakes.browser.storageSet = async (area, entries) => {
+            writes.push(Object.keys(entries));
+        };
+        await h.service.handleNavigation({tabId: 4, url: blockedUrl});
+        const scan = h.scans.at(-1);
+
+        h.aggregation[end](4);
+        await settle();
+        writes.length = 0;
+        await scan.onResult({isBlocking: true, origin: 'a', result: 'malicious'});
+        await settle();
+        assert.equal(h.aggregation.getBlockedContext(4), null, `${end}: no context is re-created for the tab`);
+        assert.deepEqual(h.navigated, [], `${end}: the tab is not sent to a warning page`);
+        assert.deepEqual(writes, [], `${end}: nothing is persisted for the tab`);
+    }
+});
+
 test('warning pages reactivate retired contexts and adopt the context of a closed tab', async () => {
     const h = blockingHarness();
     await h.block(1, blockedUrl);

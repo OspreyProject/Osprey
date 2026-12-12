@@ -157,6 +157,7 @@ const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSe
     const resetHosts = [];
     const allowedEntries = new Set();
     const contextByTab = new Map();
+    const frameZeroByTab = new Map();
     const context = vm.createContext({
         URL, console, setTimeout, clearTimeout,
         OspreyBrowserAPI: {
@@ -230,19 +231,24 @@ const blockingFixture = ({managedAllowed = false, hideProceed = false, storageSe
             },
             persist: async () => {
             },
-            retire: tabId => contextByTab.delete(tabId),
-            clear: tabId => contextByTab.delete(tabId),
+            retire: tabId => {
+                contextByTab.delete(tabId);
+                frameZeroByTab.delete(tabId);
+            },
+            clear: tabId => {
+                contextByTab.delete(tabId);
+                frameZeroByTab.delete(tabId);
+            },
             recordBlockingResult: (tabId, url, origin, result) => contextByTab.set(tabId,
                 {url, origins: [origin], primaryOrigin: origin, primaryResult: result}),
-            getFrameZeroUrl: () => '',
+            getFrameZeroUrl: tabId => frameZeroByTab.get(tabId) ?? '',
             isRetired: () => false,
             isRedirected: () => false,
             markRedirected() {
             },
             beginNavigation() {
             },
-            setFrameZeroUrl() {
-            },
+            setFrameZeroUrl: (tabId, url) => frameZeroByTab.set(tabId, url),
         },
         OspreyProtectionResult: {create: value => ({...value, isBlocking: true})},
     });

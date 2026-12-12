@@ -374,9 +374,12 @@ globalThis.OspreyBlockingService = (() => {
             return;
         }
 
+        // Every scan starts after its navigation sets the frame-zero URL, and closing the tab or
+        // ending the navigation (allow, continue, a new page) removes it, so an empty URL means the
+        // verdict is stale and must not re-create a context for the tab.
         const currentUrl = resultAggregationService.getFrameZeroUrl(tabId);
 
-        if (currentUrl && currentUrl !== navigationUrl) {
+        if (currentUrl !== navigationUrl) {
             return;
         }
 
@@ -396,7 +399,7 @@ globalThis.OspreyBlockingService = (() => {
         const latestUrl = resultAggregationService.getFrameZeroUrl(tabId);
 
         if (!blockedContext || blockedContext.url !== navigationUrl || resultAggregationService.isRetired(tabId) ||
-            (latestUrl && latestUrl !== navigationUrl)) {
+            latestUrl !== navigationUrl) {
             return;
         }
 
