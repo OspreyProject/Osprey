@@ -90,7 +90,10 @@ test('clearing during initial snapshot load removes persisted provider shards', 
     releaseShard.resolve();
     assert.equal((await clearing).ok, true);
     await reading;
-    await new Promise(resolve => setTimeout(resolve, 20));
+
+    for (let i = 0; i < 10; i++) {
+        await tick();
+    }
     assert.deepEqual(Array.from(records.get('osprey_cache').providerIds), []);
     assert.equal(records.has(shardKey), false);
     assert.equal(await cache.getAllowedEntry('provider', 'site'), null);
