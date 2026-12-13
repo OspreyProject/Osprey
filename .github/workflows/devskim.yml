@@ -26,6 +26,10 @@ jobs:
 
       - name: 'Run DevSkim Analysis'
         uses: microsoft/DevSkim-Action@734c6ed89671b1c7a5211ed334c79db261e3f221 # v1
+        with:
+          # The action's defaults plus the tests, whose plain-HTTP and malformed URLs are inputs
+          # to the code under test, not requests the extension makes.
+          ignore-globs: '**/.git/**,**/bin/**,**/src/test/**'
 
       - name: 'Upload DevSkim Results'
         uses: github/codeql-action/upload-sarif@v4.39.6

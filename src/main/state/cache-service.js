@@ -856,11 +856,12 @@ globalThis.OspreyCacheService = (() => {
 
         // The entry is parsed the way navigation URLs are, so its host and path take the same form
         // as the URLs it is compared with: IPv6 literals stay whole, Unicode hosts become punycode,
-        // and spaces and non-ASCII path characters are percent-encoded.
+        // and spaces and non-ASCII path characters are percent-encoded. The URL is only parsed, never
+        // requested, so the plain-HTTP scheme carries no transport risk.
         let parsedEntry;
 
         try {
-            parsedEntry = new URL(`http://${bareHost}${path}`);
+            parsedEntry = new URL(`http://${bareHost}${path}`); // DevSkim: ignore DS137138
         } catch {
             return null;
         }
