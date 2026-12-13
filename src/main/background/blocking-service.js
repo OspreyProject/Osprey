@@ -705,7 +705,10 @@ globalThis.OspreyBlockingService = (() => {
             verdict: allowContext?.primaryResult ?? null,
         });
 
-        const pattern = '*.' + urlService.canonicalizeHostname(parsed.hostname);
+        // The allowlist entry covers the canonical host (no www.) and its subdomains, so the
+        // notification reset below covers the same hosts.
+        const allowedHost = urlService.canonicalizeHostname(parsed.hostname);
+        const pattern = '*.' + allowedHost;
 
         const providers = runtime.providers;
         const allowResult = await cacheService.allowPattern(pattern);
@@ -718,7 +721,7 @@ globalThis.OspreyBlockingService = (() => {
         // action into an error the user sees while the site is in fact allowed. It is best-effort.
         if (globalThis.OspreyNotificationService) {
             try {
-                const reset = await globalThis.OspreyNotificationService.resetForHost(parsed.hostname);
+                const reset = await globalThis.OspreyNotificationService.resetForHost(allowedHost);
 
                 if (!reset?.ok) {
                     console.warn('OspreyBlockingService could not fully reset notification protection for an allowed website');

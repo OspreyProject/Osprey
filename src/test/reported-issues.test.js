@@ -317,7 +317,7 @@ test('domain intel warn records findings and an analysis failure still scans pro
     assert.equal(fixture.scans.length, 3);
 });
 
-test('notification blocking uses the original origin and allowing resets that exact host', async () => {
+test('notification blocking uses the original origin and allowing resets the host it allowlists', async () => {
     const fixture = blockingFixture();
     fixture.context.OspreyProviderRuntimeFactory.createRuntime = async () => ({
         providers: [{id: 'provider', state: {enabled: true}}],
@@ -333,7 +333,7 @@ test('notification blocking uses the original origin and allowing resets that ex
     fixture.context.OspreyCacheService.clearBlockedForLookup = async () => {
     };
     await fixture.service.allowWebsite(12, url);
-    assert.deepEqual(fixture.resetHosts, ['www.example.com']);
+    assert.deepEqual(fixture.resetHosts, ['example.com']);
     // A failed notification reset is best-effort: the allowlist entry is already saved, so the
     // action still succeeds and navigates instead of reporting a failure for an allowed site.
     fixture.context.OspreyNotificationService.resetForHost = async () => ({ok: false});
@@ -344,6 +344,39 @@ test('notification blocking uses the original origin and allowing resets that ex
         throw new Error('contentSettings unavailable');
     };
     assert.equal((await fixture.service.allowWebsite(12, url)).ok, true);
+});
+
+test('allowing a www page reverts the notification block of every host its allowlist entry covers', async () => {
+    const fixture = blockingFixture();
+    let registry = {
+        'https://example.com/*': 1, 'https://www.example.com:8443/*': 2, 'https://login.example.com/*': 3,
+        'https://other.example/*': 4,
+    };
+    fixture.context.chrome = {
+        storage: {
+            local: {
+                get: (_, callback) => callback({osprey_notification_origins: registry}),
+                set: (data, callback) => {
+                    registry = data.osprey_notification_origins;
+                    callback();
+                },
+            },
+        },
+        contentSettings: {notifications: {set: (_, callback) => callback()}},
+    };
+    load(fixture.context, 'state/notification-service.js');
+    const patterns = [];
+    fixture.context.OspreyCacheService.allowPattern = async pattern => {
+        patterns.push(pattern);
+        return {ok: true};
+    };
+    fixture.context.OspreyCacheService.clearBlockedForLookup = async () => {
+    };
+
+    assert.equal((await fixture.service.allowWebsite(12, 'https://www.example.com:8443/attack')).ok, true);
+    assert.deepEqual(patterns, ['*.example.com']);
+    // The allowlist entry covers example.com and all its subdomains, so none of them keeps a block.
+    assert.deepEqual(Object.keys(registry), ['https://other.example/*']);
 });
 
 test('notification service records unsupported browsers and resets only tracked origins', async () => {
