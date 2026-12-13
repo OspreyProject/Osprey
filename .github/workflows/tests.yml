@@ -20,5 +20,10 @@ jobs:
         with:
           node-version: '26.15.0'
 
+      - name: 'Lint Extension Code'
+        run: |
+          npm install -g --ignore-scripts jshint@2.13.6
+          jshint src/main
+
       - name: 'Run Unit Tests'
         run: node --test src/test/*.test.js

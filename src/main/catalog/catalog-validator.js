@@ -242,8 +242,11 @@ globalThis.OspreyCatalogValidator = (() => {
                 fail(`Unsafe response rule regex for ${definition.id}`);
             }
 
+            // Constructing the RegExp is the check: an invalid pattern throws.
             try {
+                // jshint -W031
                 new RegExp(pattern);
+                // jshint +W031
             } catch {
                 fail(`Invalid response rule regex for ${definition.id}`);
             }

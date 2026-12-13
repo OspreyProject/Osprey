@@ -3,6 +3,7 @@
   "enforceall": true,
   "es3": false,
   "es5": false,
+  "-W014": false,
   "-W016": false,
   "-W018": false,
   "-W030": false,
@@ -13,6 +14,7 @@
   "-W106": false,
   "-W116": false,
   "-W117": false,
+  "-W126": false,
   "-W127": false,
   "-W140": false
 }
