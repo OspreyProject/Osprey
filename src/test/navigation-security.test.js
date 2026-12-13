@@ -133,7 +133,7 @@ test('managed popup-hiding policy cannot skip external URLs containing the popup
 
 // Browser events reach the real navigation, blocking, aggregation and engine services; only the
 // provider's HTTP lookups, storage and the badge are fakes. The provider checks full URLs.
-const navigationHarness = () => {
+const navigationHarness = ({managedBlocklist = []} = {}) => {
     const listeners = new Map();
     const event = name => ({
         addListener: listener => listeners.set(name, listener),
@@ -147,6 +147,14 @@ const navigationHarness = () => {
         blockingProviderIdsByResult: {malicious: new Set(['urls'])},
         providersById: new Map([['urls', {}]]),
     };
+
+    // As the runtime factory adds it when ManagedBlocklist has entries: it bypasses the threshold.
+    if (managedBlocklist.length > 0) {
+        const managed = {id: 'managed-blocklist', kind: 'managed_local', bypassBlockingThreshold: true, state: {enabled: true}};
+        runtime.providers.push(managed);
+        runtime.providersById.set(managed.id, managed);
+        runtime.blockingProviderIdsByResult.malicious.add(managed.id);
+    }
     const context = createContext({
         AbortController,
         console: quiet,
@@ -174,7 +182,9 @@ const navigationHarness = () => {
         },
         OspreyBadgeService: {clear() {}, syncWithContext() {}, reapply() {}},
         OspreyCacheService: {
-            getManagedListDecision: async () => ({allowed: false, blocked: false}),
+            getManagedListDecision: async url => ({
+                allowed: false, blocked: managedBlocklist.includes(new URL(String(url)).hostname),
+            }),
             matchesGlobalPattern: async () => false,
             getAllowedEntry: async () => null,
             getBlockedEntry: async () => null,
@@ -315,6 +325,27 @@ test('a page the tab left for a browser page is not blocked by its late verdict'
     late.respond('malicious');
     await h.settle();
     assert.equal(h.navigated.length, 0, 'the tab stays on the page the user opened');
+});
+
+test('a managed blocklist entry for an internal host blocks it without asking any provider', async () => {
+    // A public host on the list is blocked as before; its provider lookup may still start.
+    const listed = navigationHarness({managedBlocklist: ['listed.example']});
+    await listed.fire('onBeforeNavigate', 'https://listed.example/');
+    assert.ok(listed.navigated.some(([, warning]) => new URL(warning).searchParams.get('or') === 'managed-blocklist'));
+
+    for (const url of ['http://10.0.0.5/admin', 'http://printer.local/', 'http://[fd00::1]/']) {
+        const host = new URL(url).hostname;
+        const h = navigationHarness({managedBlocklist: [host]});
+        await h.fire('onBeforeNavigate', url);
+        await h.fire('onCommitted', url);
+        assert.ok(h.navigated.some(([, warning]) => new URL(warning).searchParams.get('or') === 'managed-blocklist'), url);
+        assert.equal(h.lookups.length, 0, `${url}: internal hosts are never sent to providers`);
+    }
+
+    // An internal host the blocklist does not name is still neither blocked nor looked up.
+    const h = navigationHarness({managedBlocklist: ['10.0.0.5']});
+    await h.fire('onBeforeNavigate', 'http://10.0.0.6/');
+    assert.deepEqual([h.navigated.length, h.lookups.length], [0, 0]);
 });
 
 test('navigation and alarm listeners are ready before startup storage resolves', async () => {

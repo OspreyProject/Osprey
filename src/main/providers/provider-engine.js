@@ -464,8 +464,20 @@ globalThis.OspreyProviderEngine = (() => {
             return;
         }
 
-        if (!urlService.isNavigableHost(parsedUrl.hostname) || urlService.isInternalHostname(parsedUrl.hostname)) {
+        if (!urlService.isNavigableHost(parsedUrl.hostname)) {
             return;
+        }
+
+        // Internal hosts are never sent to a provider, but the managed blocklist still applies to them:
+        // with only the managed provider, the scan checks the blocklist and asks no one else.
+        let scanProviders = providers;
+
+        if (urlService.isInternalHostname(parsedUrl.hostname)) {
+            scanProviders = providers.filter(provider => provider.kind === 'managed_local');
+
+            if (scanProviders.length === 0) {
+                return;
+            }
         }
 
         // Registered before the first await, so a caller that replaces this scan meanwhile ends it.
@@ -480,7 +492,7 @@ globalThis.OspreyProviderEngine = (() => {
         scans.set(scanId, controller);
 
         try {
-            await runScan(parsedUrl, controller, tabId, providers, expirationSeconds, onResult);
+            await runScan(parsedUrl, controller, tabId, scanProviders, expirationSeconds, onResult);
         } finally {
             const current = abortControllers.get(tabId);
 
