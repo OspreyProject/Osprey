@@ -30,6 +30,10 @@ jobs:
           # The action's defaults plus the tests, whose plain-HTTP and malformed URLs are inputs
           # to the code under test, not requests the extension makes.
           ignore-globs: '**/.git/**,**/bin/**,**/src/test/**'
+          # DS172411 (setTimeout with untrusted data): the manifest's script-src has no 'unsafe-eval',
+          # which MV3 forbids adding, so a string timer cannot run code; every timer passes a function.
+          # DS162092 (localhost): the extension names localhost only to classify internal hosts.
+          exclude-rules: 'DS172411,DS162092'
 
       - name: 'Upload DevSkim Results'
         uses: github/codeql-action/upload-sarif@v4.39.6
