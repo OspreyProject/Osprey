@@ -878,11 +878,22 @@ globalThis.OspreyPolicyService = (() => {
             return {ok: false, reason: 'policy-changed'};
         }
 
-        let storedSequence = -1;
+        // With no stored config there is no sequence to compare against. One that cannot be read may
+        // hold a higher sequence, though, so the refresh stops rather than accept any document.
+        let stored;
 
         try {
-            const stored = await browserAPI.storageGet('local', remoteConfigStorageKey);
+            stored = await browserAPI.storageGet('local', remoteConfigStorageKey);
+        } catch (error) {
+            console.warn('OspreyPolicyService could not read the stored remote config; keeping last-known-good', error);
+            return {ok: false, reason: 'storage-unavailable'};
+        }
 
+        let storedSequence = -1;
+
+        // A stored config that fails verification (the key or URL it was issued for changed) is not
+        // one this source issued, so its sequence does not apply.
+        try {
             if (stored?.[remoteConfigStorageKey]) {
                 storedSequence = (await verifyRemoteDocumentOnce(stored[remoteConfigStorageKey], managed)).sequence;
             }

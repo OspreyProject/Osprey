@@ -252,6 +252,26 @@ test('a policy read that a refresh overtakes returns the refreshed policies', as
     assert.equal((await read).lockUserAllowlist, true);
 });
 
+test('a stored remote config that cannot be read blocks a refresh instead of allowing any sequence', async () => {
+    const {keys, fixture, serve} = await signedFixture();
+    const audience = 'https://config.example/policy';
+    serve(await sign(keys, {audience, sequence: 5, policies: {LockUserAllowlist: true}}));
+    assert.equal((await fixture.policy.refreshRemoteConfig()).ok, true);
+
+    const browser = fixture.context.OspreyBrowserAPI;
+    const realGet = browser.storageGet;
+    browser.storageGet = async (area, key) => {
+        if (key === 'osprey_remote_config') {
+            throw new Error('storage unavailable');
+        }
+        return realGet(area, key);
+    };
+    serve(await sign(keys, {audience, sequence: 4, policies: {LockUserAllowlist: false}}));
+    assert.equal((await fixture.policy.refreshRemoteConfig()).ok, false);
+    assert.equal(JSON.parse(fixture.local.osprey_remote_config.payload).sequence, 5);
+    assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, true);
+});
+
 test('a failed state read scans with defaults but never lets a write overwrite stored settings', async () => {
     const fixture = createPolicy();
     const store = fixture.context.OspreyProviderStateStore;
