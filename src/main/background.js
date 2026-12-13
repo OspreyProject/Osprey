@@ -165,6 +165,11 @@ if (typeof importScripts === 'function') {
         },
     });
 
+    // Each migration corrects a shipped default once; recording it keeps a later change the user makes
+    // in settings from being reverted on every worker start.
+    const appliedMigrationsKey = 'osprey_applied_emergency_migrations';
+    const migrationId = migration => `${migration.providerId}/${migration.setting}/${migration.value}`;
+
     const runEmergencySettingsMigrations = async () => {
         /* c8 ignore next 2 -- emergencySettingsMigrations is a frozen, non-empty constant */
         if (emergencySettingsMigrations.length === 0) {
@@ -172,9 +177,17 @@ if (typeof importScripts === 'function') {
         }
 
         try {
+            const stored = await browserAPI.storageGet('local', appliedMigrationsKey);
+            const appliedList = stored?.[appliedMigrationsKey];
+            const applied = new Set(Array.isArray(appliedList) ? appliedList : []);
+            const appliedBefore = applied.size;
             const state = await providerStateStore.getState();
 
             for (const migration of emergencySettingsMigrations) {
+                if (applied.has(migrationId(migration))) {
+                    continue;
+                }
+
                 const handler = migratableProviderSettings[migration.setting];
                 const providerState = state?.providers?.[migration.providerId];
 
@@ -186,6 +199,11 @@ if (typeof importScripts === 'function') {
                 if (handler.read(providerState) !== migration.value) {
                     await handler.apply(migration.providerId, migration.value);
                 }
+                applied.add(migrationId(migration));
+            }
+
+            if (applied.size > appliedBefore) {
+                await browserAPI.storageSet('local', {[appliedMigrationsKey]: [...applied]});
             }
         } catch (error) {
             console.error('Failed to apply emergency settings migrations', error);

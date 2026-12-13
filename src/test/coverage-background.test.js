@@ -1690,6 +1690,7 @@ test('report links open only for web and mail URLs, and failures are reported', 
 
 const uninstallSurveyUrl = 'https://osprey.ac/uninstall';
 const sessionMarker = 'osprey_session_started';
+const appliedMigrations = 'osprey_applied_emergency_migrations';
 
 const backgroundHarness = (options = {}) => {
     const {
@@ -1877,7 +1878,10 @@ test('a fresh browser session schedules alarms, refreshes config and reports rig
     assert.deepEqual(Object.keys(h.listeners).sort(), ['alarm', 'connect', 'installed', 'message', 'removed', 'storageChanged']);
     assert.equal(h.listeners.alarm.length, 2);
     assert.equal(h.named('navigation.register').length, 1);
-    assert.deepEqual(h.named('storageSet'), [['storageSet', 'session', {[sessionMarker]: true}]]);
+    assert.deepEqual(h.named('storageSet'), [
+        ['storageSet', 'session', {[sessionMarker]: true}],
+        ['storageSet', 'local', {[appliedMigrations]: ['phishunt-io/bypassBlockingThreshold/false']}],
+    ]);
     assert.deepEqual(h.named('applyEmergencySetting'), [['applyEmergencySetting', 'phishunt-io', 'bypassBlockingThreshold', false]]);
     assert.deepEqual(h.named('createAlarm'), [['createAlarm', 'remote', 30], ['createAlarm', 'flush', 15], ['createAlarm', 'heartbeat', 60]]);
     assert.equal(h.named('initRemoteConfig').length, 1);
@@ -1895,7 +1899,10 @@ test('a worker restart in the same session keeps matching alarms and skips immed
         providerState: {providers: {'phishunt-io': {bypassBlockingThreshold: false}}},
         services: {policy: {isUninstallSurveyDisabled: async () => true}},
     });
-    assert.deepEqual(h.named('storageSet'), []);
+    // A setting that already has the migration's value needs no change, and the migration is recorded as done.
+    assert.deepEqual(h.named('storageSet'), [
+        ['storageSet', 'local', {[appliedMigrations]: ['phishunt-io/bypassBlockingThreshold/false']}],
+    ]);
     assert.deepEqual(h.named('createAlarm'), []);
     assert.deepEqual(h.named('applyEmergencySetting'), []);
     assert.equal(h.named('initRemoteConfig').length, 1);
@@ -1903,6 +1910,16 @@ test('a worker restart in the same session keeps matching alarms and skips immed
     assert.equal(h.named('flush').length, 0);
     assert.equal(h.named('heartbeat').length, 0);
     assert.deepEqual(h.named('setUninstallURL'), [['setUninstallURL', '']]);
+});
+
+test('an emergency settings migration runs once, so the user can turn the setting back on', async () => {
+    const first = await started();
+    assert.deepEqual(first.named('applyEmergencySetting'), [['applyEmergencySetting', 'phishunt-io', 'bypassBlockingThreshold', false]]);
+
+    // The user turns the setting back on, and the worker restarts with what the first start stored.
+    const stored = Object.assign({}, ...first.named('storageSet').map(call => call[2]));
+    const restarted = await started({session: stored, providerState: {providers: {'phishunt-io': {bypassBlockingThreshold: true}}}});
+    assert.deepEqual(restarted.named('applyEmergencySetting'), []);
 });
 
 test('alarms whose period changed are recreated and run right away', async () => {
