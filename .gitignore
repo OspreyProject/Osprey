@@ -96,6 +96,7 @@ machinet.conf
 /.run/
 
 # Extensions
+/dist/
 *.crx
 *.pem
 static-analysis-findings.md
