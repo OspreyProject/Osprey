@@ -97,8 +97,8 @@ For example, the decoded `payload` may contain:
       "alphamountain": {
         "enabled": true,
         "blockCategories": {
-          "adult_content": true,
-          "gambling": true
+          "suspicious": true,
+          "newly_registered": true
         }
       }
     }
