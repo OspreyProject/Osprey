@@ -1,38 +1,27 @@
-# Contribution Guidelines
+# Contributing
 
-Thank you for considering contributing to this project. Your help is appreciated.
+Thanks for helping. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Code of Conduct
+Report security vulnerabilities privately as described in [SECURITY.md](../SECURITY.md), not in a public issue.
 
-This project and everyone participating in it is governed by the project's [Code of Conduct](CODE_OF_CONDUCT.md).
+## Bugs and feature requests
 
-By participating, you are expected to uphold this code.
+Open an issue with a clear title. For a bug, give the exact steps to reproduce it and what you expected instead. For a
+feature, describe the change and an example of how it would be used.
 
-## How Can I Contribute?
+## Pull requests
 
-### Reporting Bugs
+- Fill in the pull request template, and add screenshots for anything visible.
+- Add or update tests for what you change.
+- Run the same checks as CI before you push (CI uses jshint 2.13.6, installed with `npm install -g jshint@2.13.6`):
 
-This section guides you through submitting a bug report for this project. Following these guidelines helps maintainers
-and the community understand your report, reproduce the behavior, and find related reports.
+  ```
+  jshint src/main
+  node --test src/test/*.test.js
+  ```
 
-- Use a clear and descriptive title for the issue to identify the problem.
-- Describe the exact steps which reproduce the problem in as many details as possible.
-- Provide specific examples to demonstrate the steps.
+- Check coverage, which the project keeps at 100% for lines, branches, and functions:
 
-### Suggesting Features
-
-This section guides you through submitting a feature request for this project,
-including completely new features and minor improvements to existing functionality.
-
-- Use a clear and descriptive title for the issue to identify the suggestion.
-- Provide a step-by-step description of the suggested improvement in as many details as possible.
-- Provide specific examples to demonstrate the steps.
-
-### Pull Requests
-
-- Fill in the required template.
-- Include screenshots in your pull request whenever possible.
-- Make sure your code follows the project's coding standards.
-- Make sure all tests pass.
-
-Thank you for reading, and we look forward to your contributions!
+  ```
+  node src/test/coverage.js --check
+  ```
