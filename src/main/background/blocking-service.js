@@ -890,8 +890,15 @@ globalThis.OspreyBlockingService = (() => {
         };
     };
 
+    // The warning page hides Report under HideWarningReportButton; a message sent without that page
+    // is refused the same way, as allowWebsite enforces HideWarningProceedButton.
     const reportWebsite = async reportUrl => {
         try {
+            if ((await policyService.getActionRestrictions()).hideWarningReportButton) {
+                console.warn('OspreyBlockingService refused REPORT_WEBSITE under managed policy');
+                return failureResult;
+            }
+
             const reportUrlObject = new URL(reportUrl);
 
             if (/^(http|https|mailto):$/.test(reportUrlObject.protocol)) {

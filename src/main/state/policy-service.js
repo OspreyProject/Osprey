@@ -1241,6 +1241,7 @@ globalThis.OspreyPolicyService = (() => {
             lockUserAllowlist: policies.LockUserAllowlist === true,
             disableUserAllowlist: policies.DisableUserAllowlist === true,
             hideWarningProceedButton: policies.HideWarningProceedButton === true,
+            hideWarningReportButton: policies.HideWarningReportButton === true,
         };
     };
 
