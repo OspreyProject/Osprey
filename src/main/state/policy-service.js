@@ -829,7 +829,20 @@ globalThis.OspreyPolicyService = (() => {
         return Boolean(resolveConfigUrl(managed) && managed.ManagedConfigPublicKey);
     };
 
-    const refreshRemoteConfig = async () => {
+    // Refreshes run one at a time: each compares the fetched sequence with the stored one and then
+    // stores its document, so an overlapping run could store an older document after a newer one.
+    let refreshQueue = Promise.resolve();
+
+    const refreshRemoteConfig = () => {
+        const run = refreshQueue.then(refreshRemoteConfigNow);
+
+        refreshQueue = run.catch(() => {
+            // ignored
+        });
+        return run;
+    };
+
+    const refreshRemoteConfigNow = async () => {
         const revision = managedRevision;
         const managed = await getManagedPolicies({fresh: true});
         const url = resolveConfigUrl(managed);
@@ -902,7 +915,7 @@ globalThis.OspreyPolicyService = (() => {
         }
 
         if (revision !== managedRevision) {
-            return refreshRemoteConfig();
+            return refreshRemoteConfigNow();
         }
 
         cachedRemoteConfig = Object.freeze({

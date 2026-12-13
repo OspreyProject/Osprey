@@ -178,6 +178,80 @@ test('remote config rejects a lower sequence but accepts the same or a higher on
     assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, false);
 });
 
+test('an older remote config fetched by an overlapping refresh never replaces a newer one', async () => {
+    const {keys, fixture} = await signedFixture();
+    const audience = 'https://config.example/policy';
+    const older = await sign(keys, {audience, sequence: 5, policies: {LockUserAllowlist: false}});
+    const newer = await sign(keys, {audience, sequence: 6, policies: {LockUserAllowlist: true}});
+    const served = [older, newer];
+    fixture.context.fetch = async () => {
+        const envelope = served.shift();
+        return {ok: true, url: audience, headers: {get: () => null}, body: null, text: async () => JSON.stringify(envelope)};
+    };
+
+    // The first refresh reads the stored config before the second stores its newer one, and
+    // continues only once that write happened (or, when refreshes do not overlap, after a while).
+    const browser = fixture.context.OspreyBrowserAPI;
+    const realGet = browser.storageGet;
+    const realSet = browser.storageSet;
+    let releaseHeldRead;
+    const writeOrTimeout = new Promise(resolve => {
+        releaseHeldRead = resolve;
+        setTimeout(resolve, 300);
+    });
+    let held = false;
+    browser.storageGet = async (area, key) => {
+        if (key === 'osprey_remote_config' && !held) {
+            held = true;
+            const snapshot = await realGet(area, key);
+            await writeOrTimeout;
+            return snapshot;
+        }
+        return realGet(area, key);
+    };
+    browser.storageSet = async (area, entries) => {
+        await realSet(area, entries);
+
+        if (entries.osprey_remote_config) {
+            releaseHeldRead();
+        }
+    };
+
+    const [first, second] = await Promise.all([fixture.policy.refreshRemoteConfig(), fixture.policy.refreshRemoteConfig()]);
+    assert.equal(first.ok, true);
+    assert.equal(second.ok, true);
+    assert.equal(JSON.parse(fixture.local.osprey_remote_config.payload).sequence, 6);
+    assert.equal((await fixture.policy.getActionRestrictions()).lockUserAllowlist, true);
+});
+
+test('a policy read that a refresh overtakes returns the refreshed policies', async () => {
+    const {keys, fixture, serve} = await signedFixture();
+    serve(await sign(keys, {audience: 'https://config.example/policy', sequence: 1, policies: {LockUserAllowlist: true}}));
+
+    // The read's managed storage access waits until the refresh has stored its document.
+    const browser = fixture.context.OspreyBrowserAPI;
+    const realGet = browser.storageGet;
+    let release;
+    const gate = new Promise(resolve => {
+        release = resolve;
+    });
+    let held = false;
+    browser.storageGet = async (area, key) => {
+        if (area === 'managed' && !held) {
+            held = true;
+            const snapshot = await realGet(area, key);
+            await gate;
+            return snapshot;
+        }
+        return realGet(area, key);
+    };
+
+    const read = fixture.policy.getActionRestrictions();
+    assert.equal((await fixture.policy.refreshRemoteConfig()).ok, true);
+    release();
+    assert.equal((await read).lockUserAllowlist, true);
+});
+
 test('a failed state read scans with defaults but never lets a write overwrite stored settings', async () => {
     const fixture = createPolicy();
     const store = fixture.context.OspreyProviderStateStore;
