@@ -124,6 +124,7 @@ globalThis.OspreyEventLogService = (() => {
     // never overwritten by a partial in-memory one.
     let pendingEvents = [];
     let flushTimer = null;
+    let flushDueAt = 0;
     let cachedVersion = null;
     let reportingPromise = null;
     let heartbeatPromise = null;
@@ -266,11 +267,20 @@ globalThis.OspreyEventLogService = (() => {
         }
     };
 
+    // A pending flush due no later than this one already writes the change; restarting it on every
+    // change would let steady activity postpone the write for as long as the activity lasts.
     const scheduleFlush = (delayMs = flushDelay) => {
+        const dueAt = Date.now() + delayMs;
+
         if (flushTimer !== null) {
+            if (flushDueAt <= dueAt) {
+                return;
+            }
+
             clearTimeout(flushTimer);
         }
 
+        flushDueAt = dueAt;
         flushTimer = setTimeout(() => {
             flushTimer = null;
 

@@ -484,6 +484,46 @@ test('cache: a failed write keeps every change dirty and retries with capped exp
     assert.deepEqual(h.timers.delays(), [500]);
 });
 
+// Timers that fire when the harness clock passes their due time, so steady activity can be modeled.
+const clockTimers = h => {
+    let nextId = 1;
+    const pending = new Map();
+    h.context.setTimeout = (fn, ms = 0) => {
+        const id = nextId++;
+        pending.set(id, {fn, due: h.clock.now + ms});
+        return id;
+    };
+    h.context.clearTimeout = id => {
+        pending.delete(id);
+    };
+    return async ms => {
+        h.clock.now += ms;
+
+        for (const [id, timer] of [...pending]) {
+            if (timer.due <= h.clock.now && pending.delete(id)) {
+                timer.fn();
+            }
+        }
+        await settle();
+    };
+};
+
+test('cache: changes arriving faster than the flush delay are still written within it', async () => {
+    const h = createCache();
+    await settle();
+    const advance = clockTimers(h);
+    await h.cache.markBlocked('quiet', 'k', 'malicious', 60);
+    await advance(500);
+    assert.equal(storedProvider(h.records, 'quiet')?.blocked.k?.result, 'malicious', 'a lone change is written');
+
+    // A change every 400 ms, each one sooner than the 500 ms flush delay.
+    for (let i = 0; i < 5; i++) {
+        await h.cache.markBlocked('a', `k${i}`, 'malicious', 60);
+        await advance(400);
+    }
+    assert.equal(storedProvider(h.records, 'a')?.blocked.k0?.result, 'malicious');
+});
+
 test('cache: clearAll waits for a running flush, then cancels the pending timer and writes the cleared state', async () => {
     const h = createCache();
     await settle();
@@ -1481,9 +1521,39 @@ const createEventLog = ({
     load(context, 'state/event-log-service.js');
     return {
         log: context.OspreyEventLogService, ctl: fake.ctl, records, timers, clock, logs, requests, responder,
-        runtimeCalls, policyState,
+        runtimeCalls, policyState, context,
     };
 };
+
+test('event log: events arriving faster than the flush delay are still written within it', async () => {
+    const h = createEventLog();
+    const advance = clockTimers({context: h.context, clock: h.clock});
+    await h.log.getEvents();
+    await h.log.recordDetection({url: 'https://quiet.example/', providerId: 'p', verdict: 'malicious'});
+    await advance(250);
+    assert.equal(h.records.get(logKey)?.events.length, 1, 'a lone event is written');
+
+    // An event every 200 ms, each one sooner than the 250 ms flush delay.
+    for (let i = 0; i < 5; i++) {
+        await h.log.recordDetection({url: `https://e${i}.example/`, providerId: 'p', verdict: 'malicious'});
+        await advance(200);
+    }
+    assert.ok(h.records.get(logKey)?.events.some(event => event.url === 'https://e0.example/'));
+});
+
+test('event log: a new event writes on its usual delay instead of waiting out a slower retry', async () => {
+    const h = createEventLog();
+    const advance = clockTimers({context: h.context, clock: h.clock});
+    await h.log.getEvents();
+    h.ctl.txFailures.push({mode: 'readwrite', kind: 'abort'});
+    await h.log.recordDetection({url: 'https://failed.example/', providerId: 'p', verdict: 'malicious'});
+    await advance(250);
+    assert.equal(h.records.get(logKey), undefined, 'the first write failed and a 5 s retry waits');
+
+    await h.log.recordDetection({url: 'https://next.example/', providerId: 'p', verdict: 'malicious'});
+    await advance(250);
+    assert.equal(h.records.get(logKey)?.events.length, 2);
+});
 
 const storedEvent = (overrides = {}) => ({
     id: 'e', ts: T0 - 1000, type: 'block', action: null, url: 'https://stored.example/', providerId: 'p',

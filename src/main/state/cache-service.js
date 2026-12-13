@@ -148,6 +148,7 @@ globalThis.OspreyCacheService = (() => {
     let cacheSnapshot = null;
     let loadingPromise = null;
     let flushTimer = null;
+    let flushDueAt = 0;
     let flushPromise = null;
     let flushResolver = null;
     let activeFlush = null;
@@ -532,11 +533,20 @@ globalThis.OspreyCacheService = (() => {
     };
 
     // After failed writes, back off exponentially so a broken database is not retried in a tight loop.
+    // A pending flush due no later than this one already writes the change; restarting it on every
+    // change would let steady activity postpone the write for as long as the activity lasts.
     const scheduleFlush = (delayMs = Math.min(flushDelay * 2 ** flushFailures, maxFlushRetryDelay)) => {
+        const dueAt = Date.now() + delayMs;
+
         if (flushTimer) {
+            if (flushDueAt <= dueAt) {
+                return ensureFlushPromise();
+            }
+
             clearTimeout(flushTimer);
         }
 
+        flushDueAt = dueAt;
         flushTimer = setTimeout(() => {
             flushTimer = null;
 
