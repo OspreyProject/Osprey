@@ -1,73 +1,60 @@
 # Remote configuration
 
-> Managing a fleet? The [Osprey Management Console](https://console.osprey.ac) builds and hosts this configuration
-> per client and updates every enrolled device automatically. Plans are on the
-> [pricing page](https://osprey.ac/pricing/). The rest of this document describes the underlying extension behavior
-> for administrators who host their own configuration.
+> Managing a fleet? The [Osprey Management Console](https://console.osprey.ac) builds, signs, and hosts this
+> configuration for each client. Plans are on the [pricing page](https://osprey.ac/pricing/). This page is for
+> administrators who host their own.
 
-The `ManagedConfigUrl` managed policy points the extension at a signed JSON document that the administrator hosts and
-controls. Set `ManagedConfigPublicKey` in managed storage to the JSON-encoded P-256 public JWK corresponding to the
-private key used to sign the document. Without both settings, no remote policy is applied. The extension fetches this
-document on startup and on a recurring schedule, then applies it, so enrolled endpoints pick up changes on their next
-refresh without a Group Policy or Intune re-push.
+A remote configuration is a signed JSON document you host. Endpoints fetch it and apply its policies, so you can change
+settings for a whole fleet without re-pushing Group Policy or Intune.
 
-## How values are applied
+## Setup
 
-Fetched values are merged **under** managed storage. Anything an administrator sets locally through Group Policy,
-Intune, or a plist always wins, and the fetched document fills in the rest. This lets a client keep a few locally pinned
-settings while everything else is driven from the hosted file.
+Set two keys in managed storage (Group Policy, Intune, or a plist):
 
-On a fetch failure the extension keeps the last document it successfully fetched. A network outage or a bad deploy never
-drops settings or protection. The last-known-good document is stored on the endpoint and is reloaded on the next startup
-only after its signature is verified again against the current managed key. Removing `ManagedConfigUrl` or
-`ManagedConfigPublicKey` deactivates remote policy immediately and removes the stored document. Replacing the key
-invalidates documents signed with the old key.
+- `ManagedConfigUrl`: the HTTPS URL of the document.
+- `ManagedConfigPublicKey`: the JSON-encoded P-256 public JWK that verifies its signature.
 
-`ManagedConfigUrl` and `ManagedConfigPublicKey` can only be set through managed storage. A fetched document cannot
-change its own source or verification key.
+Without both, no remote configuration is used. These two keys only work from managed storage; a fetched document cannot
+change its own URL or key.
 
-## Refresh timing
+## How it behaves
 
-The extension fetches the document once at startup and then every 60 minutes through a browser alarm. Fetches use a
-15-second timeout, and documents larger than 512 KB are rejected. The URL and its final redirect must use `https`. Proxy
-and reporting endpoints also require HTTPS.
+- **Managed storage wins.** Remote values fill in only what managed storage leaves unset.
+- **Refresh:** at startup, then every 60 minutes.
+- **Limits:** 15-second timeout, 512 KB maximum size. The URL and any redirect must use HTTPS.
+- **Failures keep the last good document.** It is stored on the endpoint and verified again against the current key
+  before it is used after a restart. If the stored document cannot be read, the refresh is skipped rather than trusted.
+- **Removing either key** turns remote configuration off and deletes the stored document. Changing the key invalidates
+  documents signed with the old one.
+- **CORS:** the extension only has host permission for `https://api.osprey.ac`, so your server must send
+  `Access-Control-Allow-Origin` (the extension origin, or `*`). The same applies to a self-hosted proxy, the reporting
+  endpoint, and custom provider endpoints; those also need to answer the `OPTIONS` preflight.
 
-## Host permission
+## Signing the document
 
-The extension only holds host permission for `https://api.osprey.ac`. Every other origin it calls (the managed config
-URL, a self-hosted proxy, the reporting endpoint, and custom provider endpoints) is reached as an ordinary cross-origin
-request, so that server must answer with CORS headers that allow the extension's origin
-(`chrome-extension://<id>` or `moz-extension://<id>`, or `*`). The Osprey console and OspreyProxy already do. The config
-fetch is a simple `GET`, so it needs only `Access-Control-Allow-Origin`; the proxy and reporting calls send JSON and an
-auth header, so their servers must also answer the `OPTIONS` preflight.
-
-## Document shape
-
-The fetched JSON is an envelope with a `payload` string containing the serialized configuration document and a
-base64-encoded `signature`. Sign the UTF-8 bytes of the **exact payload string** using ECDSA P-256 with SHA-256. The
-signature must use the Web Crypto (IEEE P1363) format: 32-byte `r` followed by 32-byte `s`. Keep the private key on the
-signing server; deploy only its public JWK via managed storage. Unsigned documents and previously cached unsigned
-documents are rejected.
-
-The signed payload must also carry two binding fields, and documents without them are rejected:
-
-- `audience` is the exact `ManagedConfigUrl` the document is served at. A document signed for one client's URL is
-  rejected at any other URL, so one signing key can safely serve many clients.
-- `sequence` is a non-negative integer that must never decrease. The extension rejects a document whose sequence is
-  lower than the last one it accepted, so an older signed document cannot be replayed to roll policy back. Re-serving
-  the current sequence is fine. An optional `issuedAt` (epoch milliseconds) is ignored by the extension but useful for
-  auditing.
-
-The inner document also has two content sections:
+The served file is an envelope:
 
 ```json
 {
-  "payload": "{\"version\":1,\"audience\":\"https://config.msp.example/acme.json\",\"sequence\":42,\"policies\":{\"DisableUserAllowlist\":true},\"customProviders\":[]}",
-  "signature": "<base64-encoded 64-byte signature>"
+  "payload": "{\"version\":1,\"audience\":\"https://config.msp.example/acme.json\",\"sequence\":42,\"policies\":{}}",
+  "signature": "<base64 signature>"
 }
 ```
 
-For example, the decoded `payload` may contain:
+- Sign the UTF-8 bytes of the exact `payload` string with ECDSA P-256 and SHA-256.
+- The signature is base64 of the 64-byte Web Crypto (IEEE P1363) form: `r` then `s`, 32 bytes each.
+- Keep the private key on your signing server. Unsigned documents are rejected.
+
+The payload must include:
+
+- `audience`: the exact `ManagedConfigUrl` it is served from. A document signed for one URL is rejected at any other, so
+  one key can serve many clients.
+- `sequence`: a non-negative integer that never goes down. A lower sequence than the last accepted one is rejected, which
+  stops an old document from being replayed. Serving the same sequence again is fine.
+
+`issuedAt` (epoch milliseconds) is optional and ignored by the extension.
+
+## Payload
 
 ```json
 {
@@ -76,13 +63,8 @@ For example, the decoded `payload` may contain:
   "sequence": 42,
   "issuedAt": 1700000000000,
   "policies": {
-    "ManagedAllowlist": [
-      "intranet.example.com",
-      "*.corp.example.com"
-    ],
-    "ManagedBlocklist": [
-      "*.malware.example"
-    ],
+    "ManagedAllowlist": ["intranet.example.com", "*.corp.example.com"],
+    "ManagedBlocklist": ["*.malware.example"],
     "ProxyBaseUrl": "https://osprey.msp.example",
     "BrandName": "Acme Secure Browsing",
     "SupportEmail": "help@msp.example",
@@ -90,95 +72,59 @@ For example, the decoded `payload` may contain:
     "DisableUninstallSurvey": true,
     "DisableWelcomePage": true,
     "ManagedProviderSettings": {
-      "phishunt-io": {
-        "enabled": true,
-        "bypassBlockingThreshold": false
-      },
-      "alphamountain": {
-        "enabled": true,
-        "blockCategories": {
-          "suspicious": true,
-          "newly_registered": true
-        }
-      }
+      "phishunt-io": {"enabled": true, "bypassBlockingThreshold": false},
+      "alphamountain": {"enabled": true, "blockCategories": {"suspicious": true, "newly_registered": true}}
     }
   },
   "customProviders": []
 }
 ```
 
-The `policies` object accepts the same keys as managed storage, with two exceptions:
+### Policies
 
-- `ManagedConfigUrl` and `ManagedConfigPublicKey` are ignored if present, because a document cannot change its own
-  source or verification key.
-- Prototype keys such as `__proto__` are ignored.
+`policies` takes the same keys as managed storage. Every key, with its type and meaning, is listed in
+[`src/main/policies.json`](../src/main/policies.json). Values with the wrong type are ignored without affecting the rest.
 
-Set `DisableUninstallSurvey` to `true` to stop the extension from opening its uninstall feedback page when a user
-removes the extension. It defaults to `false`, so a consumer install still shows the survey; a managed MSP deployment
-normally sets it to `true`.
+A few rules apply only to the remote document:
 
-Set `DisableWelcomePage` to `true` to stop the extension from opening its welcome page in a new tab the first time it is
-installed. It defaults to `false`, so a consumer install sees the page; a managed MSP deployment normally sets it to
-`true`. The policy is read when the install event fires, so it must already be present in managed storage at install
-time.
+- `ManagedConfigUrl`, `ManagedConfigPublicKey`, and `__proto__`, `constructor`, or `prototype` are ignored.
+- If managed storage sets `ReportingAuthToken` or `ProxyApiKey` without setting its destination (`ReportingEndpoint` or
+  `ProxyBaseUrl`), the remote document cannot set that destination. A locally set secret is only ever sent where the
+  local administrator pointed it.
+- `CommercialDisabledProviders` (an array of provider ids) works only from the remote document. Those providers are
+  turned off after every other policy and shown locked in settings. The hosted console adds it when a feed's license
+  does not allow commercial use.
+- Without a `policies` object, every top-level key except `version`, `audience`, `sequence`, `issuedAt`, and
+  `customProviders` is read as a policy. The nested form is clearer.
 
-The warning page's support link opens `SupportUrl` as configured and does not transmit the user's email or the blocked
-URL as query parameters; users provide any details needed for an unblock request on the support site. (The former
-`UserEmail` policy only fed that prefill and has been removed.)
+Notes on some keys:
 
-`ManagedNotificationProtection` (`""` or `"on"`) blocks the browser notification permission for any origin Osprey flags,
-so a scam page the user proceeds past can never weaponize the notification prompt. Osprey records every origin it sets
-and only ever reverts its own entries (on allowlist addition); the user's notification choices on other sites are never
-touched. Chrome and Edge only: Firefox has no contentSettings API, and the device records the degraded state in its
-local event log once. Defaults off; the managed baseline in the console enables it.
-
-`ManagedDomainIntelMode` (`""`, `"warn"`, or `"block"`) turns on fully local lookalike and domain-shape analysis:
-homograph and typo lookalikes of the domains listed in `ManagedProtectedDomains` (an array of the client's own real
-domains), mixed-script labels, and DGA-shaped hostnames. Everything computes on the device; nothing new leaves the
-browser. In `warn` mode findings are recorded to the on-device event log only and are never reported, because the
-outbound event schema has no non-blocking signal type; use `warn` to trial protected domains before switching to
-`block`. In `block` mode a lookalike of a protected
-domain blocks with a Lookalike Domain warning; the other signals stay log-only. Both keys default off.
-
-`blockCategories` inside a `ManagedProviderSettings` entry force-sets that provider's block-category toggles. For
-AlphaMountain this covers the security-adjacent toggles (`suspicious`, `newly_registered`, `dynamic_dns`).
-
-`CommercialDisabledProviders` is an array of provider ids that are force-disabled on the endpoint. It is honored only
-when it arrives through this remote document; the same key in managed storage (Group Policy, Intune, or a plist) is
-ignored, so self-managed non-commercial deployments are never affected. Providers on the list are disabled after every
-other policy is applied, including `ManagedProviderSettings` entries that set
-`enabled: true`, and their cards render greyed out and locked in the settings page. The hosted console injects this key
-into every document it serves when a threat feed's license does not permit commercial use; documents served from other
-sources normally omit it.
-
-A flat object of policy keys is also accepted. When the top-level object has no
-`policies` field, every key other than `version` and `customProviders` is treated as a policy value. The nested form is
-recommended for clarity.
-
-Unknown or wrongly typed policy values are ignored by the runtime, so a malformed entry never breaks the rest of the
-document.
+- `DisableUninstallSurvey` and `DisableWelcomePage` default to `false`. Managed deployments usually set both to `true`.
+  The welcome page check runs when the extension is installed, so that key must already be in managed storage then.
+- `ManagedNotificationProtection: "on"` blocks the notification permission for any site Osprey flags. Osprey only ever
+  reverts the entries it set, when that site is allowlisted. Chrome and Edge only; on Firefox the device logs once that
+  it is unavailable.
+- `ManagedDomainIntelMode` (`"warn"` or `"block"`) turns on on-device lookalike detection for the domains in
+  `ManagedProtectedDomains`. `warn` only logs locally; `block` shows a Lookalike Domain warning. Nothing extra leaves
+  the device.
+- `blockCategories` in `ManagedProviderSettings` sets a provider's category toggles. AlphaMountain's are `suspicious`,
+  `newly_registered`, and `dynamic_dns`.
+- `SupportUrl` is opened as configured; the warning page adds nothing about the user or the blocked URL.
 
 ## Custom providers
 
-The `customProviders` array lets the document define an MSP's own threat feed or another custom provider. Each entry is
-validated with the same catalog validator that checks the built-in providers before it is applied. Entries that fail
-validation are dropped individually and logged, so one malformed entry does not discard the rest.
+`customProviders` adds your own threat feeds. Each entry is checked by the same validator as the built-in providers;
+an invalid entry is dropped and logged, and the others still apply.
 
-Rules enforced during validation:
+- `id` must match `^[a-z0-9-]+$` and not reuse a built-in id or alias.
+- `group` is one of `official_partners`, `security_filters`, `feeds`, or `direct_integrations`.
+- `kind` is `proxy_builtin` or `direct_static`.
+- `sharedRequestGroup` is not allowed.
 
-- `id` must match `^[a-z0-9-]+$` and must not collide with a built-in provider id or alias.
-- `group` must be one of `official_partners`, `security_filters`, `feeds`, or
-  `direct_integrations` (retained for existing custom-provider configurations).
-- `kind` must be `proxy_builtin` or `direct_static`.
-- `sharedRequestGroup` is not allowed: each custom provider sends its own request.
+### `proxy_builtin`
 
-A custom `proxy_builtin` provider keeps its own `proxyBaseUrl` even when the global
-`ProxyBaseUrl` policy is set, so pointing the built-in providers at a self-hosted backend does not reroute a separate
-custom feed.
-
-### `proxy_builtin` example
-
-Use this when the feed speaks the Osprey proxy protocol, for example a feed served by a self-hosted `OspreyProxy`.
+For a feed that speaks the Osprey proxy protocol, such as a self-hosted `OspreyProxy`. It keeps its own `proxyBaseUrl`
+even when the `ProxyBaseUrl` policy reroutes the built-in providers.
 
 ```json
 {
@@ -189,24 +135,19 @@ Use this when the feed speaks the Osprey proxy protocol, for example a feed serv
   "icon": "https://cdn.msp.example/acme.png",
   "enabledByDefault": true,
   "lookupTarget": "url",
-  "tags": [
-    "proxy"
-  ],
+  "tags": ["proxy"],
   "aliases": [],
   "proxyBaseUrl": "https://osprey.msp.example",
   "endpoint": "acmefeed",
-  "report": {
-    "type": "none"
-  }
+  "report": {"type": "none"}
 }
 ```
 
-### `direct_static` example
+### `direct_static`
 
-Use this when the feed is a plain HTTP endpoint. The `request` templates and
-`responseRules` specify how the response is interpreted. For `regex` rules, patterns are limited to 512 characters, may
-have at most one quantifier, and cannot contain groups, alternation, counted repetitions, or backreferences. Regex
-matching skips response values over 1024 characters to prevent untrusted provider data from stalling URL checks.
+For a plain HTTP endpoint. `request` describes the call and `responseRules` how to read the answer. A `regex` rule's
+pattern can be at most 512 characters with at most one quantifier, and no groups, alternation, counted repetition, or
+backreferences. Response values longer than 1024 characters never match a regex rule.
 
 ```json
 {
@@ -224,14 +165,8 @@ matching skips response values over 1024 characters to prevent untrusted provide
     "headers": []
   },
   "responseRules": [
-    {
-      "path": "listed",
-      "operator": "truthy",
-      "result": "MALICIOUS"
-    }
+    {"path": "listed", "operator": "truthy", "result": "MALICIOUS"}
   ],
-  "report": {
-    "type": "none"
-  }
+  "report": {"type": "none"}
 }
 ```

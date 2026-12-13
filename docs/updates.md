@@ -1,50 +1,41 @@
-# Update channels and version control
+# Update channels
 
-This document is the endpoint side of controlling which version of Osprey runs on a managed machine. The server side,
-which packages builds and decides which build each channel offers, lives with the backend in `OspreyProxy` at
-`docs/updates.md`. Read this to understand how a managed browser is pointed at that server.
+This page covers the endpoint side: how to point a managed browser at your own update server. Building packages and
+deciding which version each channel serves is done on the server, documented in `OspreyProxy` at `docs/updates.md`.
 
-## Where the extension gets updates
+## How endpoints get updates
 
-The published build carries an `update_url` in `manifest.json` that points at the public web store. That is correct for
-users who install Osprey themselves, because the store keeps them current on the browser's own schedule.
+The published `manifest.json` has an `update_url` for the public web store, which keeps self-installed copies current.
 
-A managed, force-installed deployment does not use that field. When an administrator force-installs the extension, the
-update URL comes from the browser's force-install policy value, not from the `update_url` inside the extension. The
-policy value is the extension id and the update URL joined by a semicolon. This is the hook an MSP uses to move update
-control to its own infrastructure without changing the shipped extension. The public build keeps its store `update_url`,
-and managed endpoints override it through policy.
+A force-installed extension ignores that field. It uses the update URL from the browser's force-install policy instead,
+so you can move a fleet to your own update server without changing the extension.
 
-## Pointing an endpoint at a self-hosted update server
+## Pointing endpoints at your server
 
-On Chrome and Edge, and on the Chromium-based Brave and Vivaldi, the force-install list is `ExtensionInstallForcelist`.
-Each entry is one string that names the extension id and the channel manifest URL served by the self-hosted update
-server.
+On Chrome, Edge, Brave, and Vivaldi the policy is `ExtensionInstallForcelist`. Each entry is the extension id and the
+channel manifest URL, separated by a semicolon:
 
 ```
 aaaabbbbccccddddeeeeffffgggghhhh;https://updates.example.com/updates/stable.xml
 ```
 
-The part before the semicolon is the extension id, which stays constant as long as the operator signs every build with
-the same key. The part after it is the channel manifest URL. Assigning a group of endpoints to a channel is done by
-giving that group the matching channel URL, so a beta group points at `/updates/beta.xml` while everyone else points at
-`/updates/stable.xml`.
+The id stays the same as long as every build is signed with the same key. To put a group of endpoints on a channel,
+give that group the channel's URL, for example `/updates/beta.xml` for a beta group and `/updates/stable.xml` for
+everyone else.
 
-## Channels, pinning, and rollback in one line each
+## What endpoints see
 
-The behavior these produce is defined entirely on the server, and this is only how an endpoint experiences them. An
-endpoint on a channel receives whatever version that channel currently offers. An endpoint on a pinned channel stays on
-one exact version until the operator moves the pin. An endpoint that took a bad build receives the operator's rollback
-build, which is the good code republished under a higher version, as an ordinary update on its next poll.
+- **Channel:** the endpoint installs whatever version the channel offers.
+- **Pin:** the endpoint stays on one version until you move the pin.
+- **Rollback:** the good build is republished under a higher version and arrives as a normal update.
 
 ## Preventing removal
 
-Stopping a user from removing or disabling the extension is a browser-level control, set through the same force-install
-policy, and it is not something the extension itself enforces. Configure it as part of the deployment. The cross-browser
-deployment templates and the managed storage path for each browser are documented on the Osprey site's deployment page.
+The browser enforces this, not the extension: force-installing through the same policy stops users from removing or
+disabling it. Deployment templates and the managed storage path for each browser are on the Osprey site's deployment
+page.
 
-## The rest of the mechanism
+## More
 
-Packaging a CRX, authoring the release catalog and channel configuration, staging a beta, pinning a client, rolling
-back, and subscribing to the release feed are all covered in `OspreyProxy/docs/updates.md`. Firefox uses a different
-signing and update model and is covered there as well.
+Packaging a CRX, the release catalog, channel configuration, beta staging, pinning, rollback, the release feed, and
+Firefox's separate signing and update model are all in `OspreyProxy/docs/updates.md`.
