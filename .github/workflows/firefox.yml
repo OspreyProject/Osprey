@@ -70,15 +70,14 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.npm
-          key: npm-tools-${{ runner.os }}-htmlminifierterser7-terser5-cleancss5-svgo4
+          key: npm-tools-${{ runner.os }}-htmlminifierterser7-terser5-cleancss5
 
       - name: 'Install Minifiers'
         run: |
           npm install -g \
             html-minifier-terser@7 \
             terser@5 \
-            clean-css-cli@5 \
-            svgo@4
+            clean-css-cli@5
 
       - name: 'Minify HTML, CSS, JS, JSON'
         run: |
