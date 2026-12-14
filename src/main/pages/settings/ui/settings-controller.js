@@ -26,8 +26,10 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
     const providerRuntimeFactory = globalThis.OspreyProviderRuntimeFactory;
 
     const defaultPage = 'providers';
+    const welcomePagePath = 'pages/welcome/welcome-page.html';
 
     let cachedExtensionVersion = null;
+    let boundWelcomeButton = null;
     let isInitialized = false;
     let activePage = defaultPage;
     let currentRuntime = null;
@@ -65,6 +67,29 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
             themeToggle.setAttribute('aria-label', LangUtil.THEME_TOGGLE_LABEL);
             themeToggle.setAttribute('title', LangUtil.THEME_TOGGLE_LABEL);
         }
+
+        const welcomeButton = document.getElementById('welcomeButton');
+
+        if (welcomeButton !== null) {
+            welcomeButton.setAttribute('aria-label', LangUtil.WELCOME_BUTTON_LABEL);
+            welcomeButton.setAttribute('title', LangUtil.WELCOME_BUTTON_LABEL);
+
+            // initFooter runs again after a dispose and re-initialize; one click must still open one tab.
+            if (welcomeButton !== boundWelcomeButton) {
+                welcomeButton.addEventListener('click', openWelcomePage);
+                boundWelcomeButton = welcomeButton;
+            }
+        }
+    }
+
+    // Opened the way the background opens it on install, so its Done button can close the tab.
+    function openWelcomePage() {
+        const url = browserAPI.safeRuntimeURL(welcomePagePath);
+
+        browserAPI.tabsCreate({url, active: true}).catch(error => {
+            console.error('Failed to open the welcome page', error);
+            globalThis.open(url, '_blank', 'noopener');
+        });
     }
 
     const navItems = () => [

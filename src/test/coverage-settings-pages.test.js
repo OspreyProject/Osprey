@@ -1229,7 +1229,7 @@ test('a failed import shows a save error and allows a retry', async () => {
 // --- settings-controller.js ---
 
 const createController = ({
-    withNav = true, withFooter = true, api, createRuntime, preset, withExclusions = true, withAbout = true,
+    withNav = true, withFooter = true, api, createRuntime, preset, withExclusions = true, withAbout = true, browser = {},
 } = {}) => {
     const document = createDocument();
     const nav = withNav ? addElement(document, 'nav', 'settingsNav') : null;
@@ -1243,6 +1243,7 @@ const createController = ({
     if (withFooter) {
         addElement(document, 'span', 'version');
         addElement(document, 'span', null, 'bannerText');
+        addElement(document, 'button', 'welcomeButton');
         addElement(document, 'button', 'themeToggle');
     }
 
@@ -1255,7 +1256,7 @@ const createController = ({
         return runtime;
     });
     const extra = {
-        OspreyBrowserAPI: {api: api === undefined ? {runtime: {getManifest: () => ({version: '1.2.3'})}} : api},
+        OspreyBrowserAPI: {api: api === undefined ? {runtime: {getManifest: () => ({version: '1.2.3'})}} : api, ...browser},
         OspreyProviderList: {render: (state, runtime) => calls.providers.push([state, runtime])},
         OspreyProviderRuntimeFactory: {createRuntime: options => fixture.createRuntime(options)},
     };
@@ -1321,6 +1322,56 @@ test('initializing builds the navigation, shows the providers page, and fills th
     await settle();
     assert.equal(fixture.nav.querySelectorAll('.nav-item').length, 3);
     assert.equal(fixture.runtimes.length, 1);
+});
+
+test('the help button reopens the welcome page in a new tab', async () => {
+    const opened = [];
+    const fixture = createController({
+        browser: {
+            safeRuntimeURL: path => `chrome-extension://osprey/${path}`,
+            tabsCreate: async properties => {
+                opened.push({...properties});
+            },
+        },
+    });
+    fixture.controller.initialize();
+    await settle();
+
+    const help = fixture.document.getElementById('welcomeButton');
+    assert.equal(help.getAttribute('aria-label'), 'WELCOME_BUTTON_LABEL');
+    assert.equal(help.getAttribute('title'), 'WELCOME_BUTTON_LABEL');
+
+    help.click();
+    await settle();
+    assert.deepEqual(opened, [{url: 'chrome-extension://osprey/pages/welcome/welcome-page.html', active: true}]);
+
+    // Initializing again after a dispose does not make one click open two tabs.
+    fixture.controller.dispose();
+    fixture.controller.initialize();
+    await settle();
+    help.click();
+    await settle();
+    assert.equal(opened.length, 2);
+});
+
+test('the help button falls back to window.open when the tab cannot be created', async () => {
+    const fixture = createController({
+        browser: {
+            safeRuntimeURL: path => `chrome-extension://osprey/${path}`,
+            tabsCreate: async () => {
+                throw new Error('tabs unavailable');
+            },
+        },
+    });
+    const windows = [];
+    fixture.context.open = (...args) => windows.push(args);
+    fixture.controller.initialize();
+    await settle();
+
+    fixture.document.getElementById('welcomeButton').click();
+    await settle();
+    assert.deepEqual(windows, [['chrome-extension://osprey/pages/welcome/welcome-page.html', '_blank', 'noopener']]);
+    assert.equal(fixture.logs.error.length, 1);
 });
 
 test('the footer copes with missing elements and a missing or empty manifest version', async () => {

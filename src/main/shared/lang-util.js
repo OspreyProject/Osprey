@@ -56,6 +56,7 @@
         STATUS_ICON_ALT_PROTECTED: 'statusIconAltProtected',
         OPEN_SETTINGS: 'openSettings',
         THEME_TOGGLE_LABEL: 'themeToggleLabel',
+        WELCOME_BUTTON_LABEL: 'welcomeButtonLabel',
         TERMS_LINK: 'termsLink',
         WARNING_TITLE: 'warningTitle',
         RECOMMENDATION: 'recommendation',

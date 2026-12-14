@@ -98,18 +98,25 @@ html, body {
     text-decoration: underline;
 }
 
-.banner .theme-toggle {
+.banner .theme-toggle,
+.banner .welcome-button {
     align-self: center;
     width: 1.8rem;
     height: 1.8rem;
-    margin-left: auto;
     margin-right: 8px;
     position: relative;
     z-index: 1;
 }
 
+/* The first button pushes both to the right edge, with the theme toggle last. */
+.banner .welcome-button {
+    margin-left: auto;
+    margin-right: 2px;
+}
+
 /* 16px so it renders at 20px (matching the website) under the 1.25 body zoom */
-.banner .theme-toggle svg {
+.banner .theme-toggle svg,
+.banner .welcome-button svg {
     width: 16px;
     height: 16px;
 }

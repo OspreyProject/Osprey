@@ -196,6 +196,9 @@
   "themeToggleLabel": {
     "message": "Toggle light/dark mode"
   },
+  "welcomeButtonLabel": {
+    "message": "Open the welcome page"
+  },
   "unknownOrigin": {
     "message": "Unknown"
   },

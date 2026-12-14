@@ -186,7 +186,8 @@ html[data-theme="light"] {
    shows the sun (tap for light), light shows the moon (tap for dark). The
    hidden icon is display:none, so an inline SVG costs nothing to keep around.
 -------------------------------------------------- */
-.theme-toggle {
+.theme-toggle,
+.welcome-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -201,12 +202,14 @@ html[data-theme="light"] {
     line-height: 0;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.welcome-button:hover {
     color: var(--accent-ink);
     background-color: var(--surface-hover);
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.welcome-button svg {
     display: block;
     width: 20px;
     height: 20px;
