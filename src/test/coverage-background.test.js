@@ -1709,7 +1709,13 @@ const backgroundHarness = (options = {}) => {
     };
     const {logs, console} = createConsole();
     const sessionStore = {...session};
+    const popups = [];
     const api = 'api' in options ? options.api : {
+        action: {
+            setPopup: async details => {
+                popups.push(plain(details));
+            },
+        },
         runtime: {
             id: 'osprey',
             onMessage: event('message'),
@@ -1769,6 +1775,7 @@ const backgroundHarness = (options = {}) => {
             refreshRemoteConfig: resolving('refreshRemoteConfig'),
             isUninstallSurveyDisabled: resolving('isUninstallSurveyDisabled', false),
             isWelcomePageDisabled: resolving('isWelcomePageDisabled', false),
+            applyToState: async state => ({effectiveState: state}),
         },
         catalog: {getDefinition: origin => origin === 'known-provider' ? {report: {kind: 'form'}} : undefined},
         engine: {abortTab: record('engine.abortTab')},
@@ -1817,7 +1824,7 @@ const backgroundHarness = (options = {}) => {
     const context = vm.createContext(sandbox);
     load(context, 'platform/message-bus.js');
     return {
-        context, listeners, calls, logs, services: merged, api,
+        context, listeners, calls, logs, popups, services: merged, api,
         start: () => load(context, 'background.js'),
         fire: (name, ...args) => (listeners[name] ?? []).map(listener => listener(...args)),
         named: name => calls.filter(call => call[0] === name),
@@ -1981,6 +1988,7 @@ test('startup failures are logged and do not stop the remaining steps', async ()
         'Failed to apply emergency settings migrations',
         'Failed to load persisted remote config',
         'Failed to resolve the uninstall survey policy',
+        'Failed to resolve whether the popup is hidden',
         'Failed to schedule the flush alarm',
         'Failed to schedule the heartbeat alarm',
         'Failed to schedule the remote alarm',
@@ -2412,4 +2420,55 @@ test('exclusion messages validate their payload and pass it to the cache', async
     assert.deepEqual(h.named('addGlobalHost'), [['addGlobalHost', 'example.com']]);
     assert.deepEqual(h.named('removeGlobalPattern'), [['removeGlobalPattern', '*.example.com']]);
     assert.deepEqual(h.named('removeProviderAllowed'), [['removeProviderAllowed', 'a', 'example.com']]);
+});
+
+test('the toolbar button opens no popup while policy hides the provider controls', async () => {
+    const popupPage = 'pages/popup/popup-page.html';
+    const effective = {hideProviderControls: true};
+    const h = await started({
+        services: {policy: {applyToState: async () => ({effectiveState: {app: {...effective}}})}},
+    });
+
+    // The popup would only close itself after loading its state, so the browser would draw it for a frame.
+    assert.deepEqual(h.popups, [{popup: ''}]);
+
+    // A managed policy change that shows the controls again brings the popup back.
+    effective.hideProviderControls = false;
+    h.fire('storageChanged', {HideProviderControls: {newValue: false}}, 'managed');
+    await settle();
+    assert.deepEqual(h.popups.at(-1), {popup: popupPage});
+
+    // The signed remote config also carries policies.
+    effective.hideProviderControls = true;
+    h.fire('storageChanged', {remoteConfig: {newValue: {}}}, 'local');
+    await settle();
+    assert.deepEqual(h.popups.at(-1), {popup: ''});
+
+    // Other storage changes leave the popup alone.
+    h.popups.length = 0;
+    h.fire('storageChanged', {osprey_state: {newValue: {}}}, 'local');
+    h.fire('storageChanged', undefined, 'local');
+    h.fire('storageChanged', {remoteConfig: {newValue: {}}}, 'sync');
+    await settle();
+    assert.deepEqual(h.popups, []);
+});
+
+test('the toolbar popup stays when its policy cannot be read or set', async () => {
+    const unreadable = await started({services: {policy: {applyToState: rejecting('storage busy')}}});
+    assert.deepEqual(unreadable.popups, []);
+    assert.deepEqual(unreadable.logs.error, ['Failed to resolve whether the popup is hidden']);
+
+    const unsettable = await started({services: {policy: {applyToState: async () => ({effectiveState: null})}}});
+    assert.deepEqual(unsettable.popups, [{popup: 'pages/popup/popup-page.html'}]);
+    unsettable.api.action.setPopup = rejecting('no action');
+    unsettable.fire('storageChanged', {}, 'managed');
+    await settle();
+    assert.deepEqual(unsettable.logs.error, ['Failed to update the toolbar popup']);
+
+    // A browser without the action API keeps its manifest popup.
+    const noAction = await started({services: {policy: {applyToState: rejecting('never read')}}});
+    delete noAction.api.action;
+    noAction.fire('storageChanged', {}, 'managed');
+    await settle();
+    assert.deepEqual(noAction.logs.error, ['Failed to resolve whether the popup is hidden']);
 });

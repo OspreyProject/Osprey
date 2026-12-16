@@ -647,6 +647,52 @@ if (typeof importScripts === 'function') {
         });
     };
 
+    const popupPath = 'pages/popup/popup-page.html';
+
+    // While policy hides the provider controls, the popup closes itself, but only after it has loaded
+    // its state, so the browser draws it for a frame first. Taking the popup off the toolbar button
+    // keeps the click from opening anything. Updates run one at a time, so an older policy read cannot
+    // undo a newer one. A read that fails keeps the current popup; the update never rejects.
+    let popupUpdateQueue = Promise.resolve();
+
+    const applyActionPopup = async api => {
+        if (typeof api.action?.setPopup !== 'function') {
+            return;
+        }
+
+        let hidden;
+
+        try {
+            const result = await policyService.applyToState(await providerStateStore.getState());
+            hidden = Boolean(result?.effectiveState?.app?.hideProviderControls);
+        } catch (error) {
+            console.error('Failed to resolve whether the popup is hidden', error);
+            return;
+        }
+
+        try {
+            await api.action.setPopup({popup: hidden ? '' : popupPath});
+        } catch (error) {
+            console.error('Failed to update the toolbar popup', error);
+        }
+    };
+
+    const syncActionPopup = api => {
+        popupUpdateQueue = popupUpdateQueue.then(() => applyActionPopup(api));
+        return popupUpdateQueue;
+    };
+
+    // HideProviderControls comes from managed policy or the signed remote config.
+    const registerPopupPolicyListener = api => {
+        api.storage?.onChanged?.addListener((changes, area) => {
+            if (area === 'managed' || area === 'local' && Boolean(changes?.[policyService.remoteConfigStorageKey])) {
+                syncActionPopup(api).then(() => {
+                    // ignored
+                });
+            }
+        });
+    };
+
     const init = async () => {
         const api = browserAPI.api;
 
@@ -675,7 +721,12 @@ if (typeof importScripts === 'function') {
         registerAlarmListeners(api);
         registerReportingPolicyListener(api);
         registerRemoteConfigPolicyListener(api);
+        registerPopupPolicyListener(api);
         navigationService.register();
+
+        syncActionPopup(api).then(() => {
+            // ignored
+        });
 
         const freshSession = detectFreshSession();
 
