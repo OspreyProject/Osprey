@@ -6,7 +6,7 @@
 [![Firefox Users](https://img.shields.io/amo/users/osprey-browser-protection?label=Firefox%20Users&color=00CC00)](https://osprey.ac/firefox)
 
 **Osprey** is a free, open-source browser security extension that protects you from phishing, malware, scams, and other
-malicious websites. As you browse, Osprey checks every site you visit against more than **20 threat-intelligence
+malicious websites. As you browse, Osprey checks every site you visit against **17 threat-intelligence
 providers**, then blocks or warns you the moment one of them flags a site as dangerous.
 
 [Website](https://osprey.ac)
