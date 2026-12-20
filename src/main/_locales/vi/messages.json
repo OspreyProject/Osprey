@@ -332,30 +332,30 @@
     "message": "Đã bật tất cả nhà cung cấp bảo vệ."
   },
   "welcomeTitle": {
-    "message": "Chào mừng đến với Osprey"
+    "message": "Chào mừng đến với Osprey: Bảo vệ trình duyệt"
   },
   "welcomeWhyHeading": {
-    "message": "Tại sao tôi cần nó?"
+    "message": "Osprey làm gì?"
   },
   "welcomeWhyBody": {
-    "message": "Một số trang web là giả mạo. Chúng giả làm ngân hàng của bạn, công ty giao hàng hoặc một nền tảng trực tuyến như Instagram để đánh cắp mật khẩu, thông tin ngân hàng hoặc thông tin cá nhân của bạn. Những trang giả này có thể trông cực kỳ giống thật. Osprey chặn tới 99% số đó trước khi chúng mở ra để bạn duyệt web an toàn."
+    "message": "Osprey chặn các trang web nguy hiểm, như các trang lừa đảo và tấn công giả mạo (phishing). Nếu ai đó gửi cho bạn đường link đến một trang web gian lận mạo danh ngân hàng của bạn hoặc một công ty giao hàng, Osprey sẽ chặn trang đó trước khi bạn đưa thông tin của mình cho họ."
   },
   "welcomeHowHeading": {
     "message": "Nó hoạt động như thế nào?"
   },
   "welcomeHowStep2": {
-    "message": "Nếu bạn cố mở một trang web nguy hiểm, Osprey sẽ chặn nó và hiển thị một trang cảnh báo thay thế."
+    "message": "Trong khi bạn duyệt web, Osprey kiểm tra mọi đường link bạn truy cập với một cơ sở dữ liệu khổng lồ gồm các đường link nguy hiểm đã biết. Nếu bạn truy cập một trang web nguy hiểm, Osprey sẽ ngăn trang đó mở ra và hiển thị một trang cảnh báo thay thế:"
   },
   "welcomeIconHeading": {
-    "message": "Osprey ở đâu?"
+    "message": "Làm sao tôi biết nó đang hoạt động?"
   },
   "welcomeIconBody": {
-    "message": "Osprey hoạt động âm thầm trong nền. Biểu tượng nằm ở góc trên của trình duyệt (nhấp vào biểu tượng mảnh ghép nếu bạn không thấy). Bạn có thể nhấp vào đó để thấy mình đang được bảo vệ."
+    "message": "Nếu bạn đang đọc dòng này, Osprey đã âm thầm hoạt động trong nền. Nếu bạn cần thay đổi cài đặt hoặc thêm một trang web vào danh sách loại trừ, bạn có thể tìm biểu tượng của Osprey bằng cách nhấp vào biểu tượng mảnh ghép ở góc trên bên phải trình duyệt."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Ví dụ về trang cảnh báo"
   },
   "welcomeDoneButton": {
-    "message": "Đã hiểu"
+    "message": "Nhấp để đóng trang này"
   }
 }

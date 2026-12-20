@@ -332,30 +332,30 @@
     "message": "Az összes védelmi szolgáltató engedélyezve."
   },
   "welcomeTitle": {
-    "message": "Üdvözli az Osprey"
+    "message": "Üdvözli az Osprey: Böngészővédelem"
   },
   "welcomeWhyHeading": {
-    "message": "Miért van erre szükségem?"
+    "message": "Mit csinál az Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Egyes weboldalak hamisak. A bankjának, egy futárcégnek vagy egy online platformnak, például az Instagramnak adják ki magukat, hogy ellopják a jelszavait, a banki adatait vagy a személyes adatait. Ezek a hamis oldalak nagyon valódinak tűnhetnek. Az Osprey akár 99%-ukat blokkolja, mielőtt megnyílnának, hogy a böngészése biztonságos maradjon."
+    "message": "Az Osprey letiltja a veszélyes weboldalakat, például a csalásokat és az adathalász támadásokat. Ha valaki egy olyan hamis weboldal linkjét küldi el Önnek, amely a bankjának vagy egy futárszolgálatnak adja ki magát, az Osprey letiltja, mielőtt megadná nekik az adatait."
   },
   "welcomeHowHeading": {
     "message": "Hogyan működik?"
   },
   "welcomeHowStep2": {
-    "message": "Ha veszélyes weboldalt próbál megnyitni, az Osprey blokkolja, és helyette egy figyelmeztető oldalt mutat."
+    "message": "Böngészés közben az Osprey minden megnyitott linket összevet az ismert veszélyes linkek hatalmas adatbázisával. Ha veszélyes weboldalt nyit meg, az Osprey megakadályozza a betöltését, és helyette egy figyelmeztető oldalt mutat:"
   },
   "welcomeIconHeading": {
-    "message": "Hol van az Osprey?"
+    "message": "Honnan tudom, hogy működik?"
   },
   "welcomeIconBody": {
-    "message": "Az Osprey csendben, a háttérben működik. Az ikon a böngésző felső sarkában található (kattintson a kirakódarab ikonra, ha nem látja). Rákattintva láthatja, hogy védve van."
+    "message": "Ha ezt olvassa, az Osprey már csendben dolgozik a háttérben. Ha módosítani szeretné a beállításait, vagy egy weboldalt a kivételekhez szeretne adni, az Osprey ikonját a böngésző jobb felső sarkában található puzzle-darab ikonra kattintva találja meg."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Példa a figyelmeztető oldalra"
   },
   "welcomeDoneButton": {
-    "message": "Értem"
+    "message": "Kattintson az oldal bezárásához"
   }
 }

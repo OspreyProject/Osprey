@@ -332,30 +332,30 @@
     "message": "Alle beskyttelsesleverandører aktivert."
   },
   "welcomeTitle": {
-    "message": "Velkommen til Osprey"
+    "message": "Velkommen til Osprey: Nettleserbeskyttelse"
   },
   "welcomeWhyHeading": {
-    "message": "Hvorfor trenger jeg dette?"
+    "message": "Hva gjør Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Noen nettsteder er falske. De later som om de er banken din, et leveringsfirma eller en nettplattform som Instagram for å stjele passordene, bankopplysningene eller personopplysningene dine. Disse falske nettstedene kan se svært ekte ut. Osprey blokkerer opptil 99 % av dem før de åpnes, slik at du surfer trygt."
+    "message": "Osprey blokkerer farlige nettsteder, som svindel og phishingangrep. Hvis noen sender deg en lenke til et falskt nettsted som utgir seg for å være banken din eller et leveringsfirma, blokkerer Osprey det før du gir dem opplysningene dine."
   },
   "welcomeHowHeading": {
     "message": "Hvordan fungerer det?"
   },
   "welcomeHowStep2": {
-    "message": "Hvis du prøver å åpne et farlig nettsted, blokkerer Osprey det og viser en advarselsside i stedet."
+    "message": "Mens du surfer, sjekker Osprey hver lenke du besøker mot en enorm database over kjente farlige lenker. Hvis du besøker et farlig nettsted, hindrer Osprey det i å åpnes og viser deg en advarselsside i stedet:"
   },
   "welcomeIconHeading": {
-    "message": "Hvor er Osprey?"
+    "message": "Hvordan vet jeg at det virker?"
   },
   "welcomeIconBody": {
-    "message": "Osprey jobber stille i bakgrunnen. Ikonet ligger i det øverste hjørnet av nettleseren (klikk på puslespillbrikke-ikonet hvis du ikke ser det). Du kan klikke på det for å se at du er beskyttet."
+    "message": "Hvis du leser dette, jobber Osprey allerede stille i bakgrunnen. Hvis du vil endre innstillingene dine eller legge til et nettsted i unntakene dine, finner du Osprey-ikonet ved å klikke på puslebrikkeikonet øverst til høyre i nettleseren."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Eksempel på advarselssiden"
   },
   "welcomeDoneButton": {
-    "message": "Forstått"
+    "message": "Klikk for å lukke denne siden"
   }
 }

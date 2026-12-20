@@ -332,30 +332,30 @@
     "message": "모든 보호 공급자를 활성화했습니다."
   },
   "welcomeTitle": {
-    "message": "Osprey에 오신 것을 환영합니다"
+    "message": "Osprey: 브라우저 보호에 오신 것을 환영합니다"
   },
   "welcomeWhyHeading": {
-    "message": "왜 필요한가요?"
+    "message": "Osprey는 무엇을 하나요?"
   },
   "welcomeWhyBody": {
-    "message": "어떤 웹사이트는 가짜입니다. 은행, 택배 회사 또는 Instagram 같은 온라인 플랫폼인 척하면서 비밀번호, 은행 정보, 개인정보를 훔치려 합니다. 이런 가짜 웹사이트는 매우 진짜처럼 보일 수 있습니다. Osprey는 그중 최대 99%를 열리기 전에 차단하여 안전하게 인터넷을 사용할 수 있게 합니다."
+    "message": "Osprey는 사기 사이트나 피싱 공격 같은 위험한 웹사이트를 차단합니다. 누군가 은행이나 택배 회사를 사칭하는 사기 웹사이트 링크를 보내더라도, 정보를 입력하기 전에 Osprey가 차단합니다."
   },
   "welcomeHowHeading": {
     "message": "어떻게 작동하나요?"
   },
   "welcomeHowStep2": {
-    "message": "위험한 웹사이트를 열려고 하면 Osprey가 이를 차단하고 대신 경고 페이지를 보여줍니다."
+    "message": "Osprey는 웹을 탐색하는 동안 방문하는 모든 링크를 알려진 위험한 링크가 담긴 방대한 데이터베이스와 대조합니다. 위험한 웹사이트를 방문하면 Osprey가 사이트가 열리지 않도록 막고 대신 경고 페이지를 보여줍니다:"
   },
   "welcomeIconHeading": {
-    "message": "Osprey는 어디에 있나요?"
+    "message": "제대로 작동하는지 어떻게 알 수 있나요?"
   },
   "welcomeIconBody": {
-    "message": "Osprey는 백그라운드에서 조용히 작동합니다. 아이콘은 브라우저 위쪽 모서리에 있습니다(보이지 않으면 퍼즐 조각 아이콘을 클릭하세요). 클릭하면 보호되고 있음을 확인할 수 있습니다."
+    "message": "이 글을 읽고 계신다면 Osprey는 이미 백그라운드에서 조용히 작동하고 있습니다. 설정을 변경하거나 웹사이트를 제외 목록에 추가하려면 브라우저 오른쪽 위의 퍼즐 조각 아이콘을 클릭하여 Osprey 아이콘을 찾으세요."
   },
   "welcomeWarningPreviewAlt": {
     "message": "경고 페이지 예시"
   },
   "welcomeDoneButton": {
-    "message": "알겠습니다"
+    "message": "클릭하여 이 페이지 닫기"
   }
 }

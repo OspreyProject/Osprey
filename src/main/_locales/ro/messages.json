@@ -332,30 +332,30 @@
     "message": "Toți furnizorii de protecție activați."
   },
   "welcomeTitle": {
-    "message": "Bun venit la Osprey"
+    "message": "Bun venit la Osprey: Protecția browserului"
   },
   "welcomeWhyHeading": {
-    "message": "De ce am nevoie de asta?"
+    "message": "Ce face Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Unele site-uri sunt false. Se prefac că sunt banca dvs., o firmă de curierat sau o platformă online precum Instagram pentru a vă fura parolele, datele bancare sau informațiile personale. Aceste site-uri false pot părea extrem de reale. Osprey blochează până la 99% dintre ele înainte să se deschidă, pentru ca navigarea dvs. să fie sigură."
+    "message": "Osprey blochează site-urile periculoase, cum ar fi înșelătoriile și atacurile de phishing. Dacă cineva vă trimite un link către un site fraudulos care se dă drept banca dumneavoastră sau o firmă de curierat, Osprey îl va bloca înainte să le dați informațiile dumneavoastră."
   },
   "welcomeHowHeading": {
     "message": "Cum funcționează?"
   },
   "welcomeHowStep2": {
-    "message": "Dacă încercați să deschideți un site periculos, Osprey îl blochează și afișează în schimb o pagină de avertizare."
+    "message": "În timp ce navigați, Osprey verifică fiecare link pe care îl accesați într-o bază de date uriașă cu linkuri periculoase cunoscute. Dacă accesați un site periculos, Osprey îl împiedică să se deschidă și vă afișează în schimb o pagină de avertizare:"
   },
   "welcomeIconHeading": {
-    "message": "Unde este Osprey?"
+    "message": "Cum știu că funcționează?"
   },
   "welcomeIconBody": {
-    "message": "Osprey lucrează discret în fundal. Pictograma este în colțul de sus al browserului (faceți clic pe pictograma piesei de puzzle dacă nu o vedeți). Puteți face clic pe ea pentru a vedea că sunteți protejat."
+    "message": "Dacă citiți acest text, Osprey funcționează deja discret în fundal. Dacă trebuie să vă modificați setările sau să adăugați un site la excepții, găsiți pictograma Osprey făcând clic pe pictograma în formă de piesă de puzzle din colțul din dreapta sus al browserului."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Exemplu de pagină de avertizare"
   },
   "welcomeDoneButton": {
-    "message": "Am înțeles"
+    "message": "Faceți clic pentru a închide această pagină"
   }
 }

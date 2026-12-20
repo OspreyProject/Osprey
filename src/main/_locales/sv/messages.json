@@ -332,30 +332,30 @@
     "message": "Alla skyddsleverantörer aktiverade."
   },
   "welcomeTitle": {
-    "message": "Välkommen till Osprey"
+    "message": "Välkommen till Osprey: Webbläsarskydd"
   },
   "welcomeWhyHeading": {
-    "message": "Varför behöver jag detta?"
+    "message": "Vad gör Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Vissa webbplatser är falska. De låtsas vara din bank, ett leveransföretag eller en onlineplattform som Instagram för att stjäla dina lösenord, dina bankuppgifter eller dina personuppgifter. Dessa falska webbplatser kan se mycket äkta ut. Osprey blockerar upp till 99 % av dem innan de öppnas så att du kan surfa säkert."
+    "message": "Osprey blockerar farliga webbplatser, som bedrägerier och nätfiskeattacker. Om någon skickar en länk till dig till en bedräglig webbplats som utger sig för att vara din bank eller ett leveransföretag, blockerar Osprey den innan du lämnar ut dina uppgifter."
   },
   "welcomeHowHeading": {
     "message": "Hur fungerar det?"
   },
   "welcomeHowStep2": {
-    "message": "Om du försöker öppna en farlig webbplats blockerar Osprey den och visar en varningssida i stället."
+    "message": "Medan du surfar kontrollerar Osprey varje länk du besöker mot en enorm databas med kända farliga länkar. Om du besöker en farlig webbplats hindrar Osprey den från att öppnas och visar en varningssida i stället:"
   },
   "welcomeIconHeading": {
-    "message": "Var finns Osprey?"
+    "message": "Hur vet jag att det fungerar?"
   },
   "welcomeIconBody": {
-    "message": "Osprey arbetar tyst i bakgrunden. Ikonen finns i webbläsarens övre hörn (klicka på pusselbitsikonen om du inte ser den). Du kan klicka på den för att se att du är skyddad."
+    "message": "Om du läser det här arbetar Osprey redan tyst i bakgrunden. Om du vill ändra dina inställningar eller lägga till en webbplats i dina undantag hittar du Ospreys ikon genom att klicka på pusselbitsikonen i webbläsarens övre högra hörn."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Exempel på varningssidan"
   },
   "welcomeDoneButton": {
-    "message": "Jag förstår"
+    "message": "Klicka för att stänga den här sidan"
   }
 }

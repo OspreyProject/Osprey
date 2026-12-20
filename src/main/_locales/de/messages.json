@@ -332,30 +332,30 @@
     "message": "Alle Schutzanbieter aktiviert."
   },
   "welcomeTitle": {
-    "message": "Willkommen bei Osprey"
+    "message": "Willkommen bei Osprey: Browserschutz"
   },
   "welcomeWhyHeading": {
-    "message": "Warum brauche ich das?"
+    "message": "Was macht Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Manche Webseiten sind gefälscht. Sie geben sich als Ihre Bank, ein Paketdienst oder eine Online-Plattform wie Instagram aus, um Ihre Passwörter, Ihre Bankdaten oder Ihre persönlichen Daten zu stehlen. Diese gefälschten Webseiten können täuschend echt aussehen. Osprey blockiert bis zu 99 % davon, bevor sie sich öffnen, damit Sie sicher surfen."
+    "message": "Osprey blockiert gefährliche Websites wie Betrugsseiten und Phishing-Angriffe. Wenn Ihnen jemand einen Link zu einer gefälschten Website schickt, die sich als Ihre Bank oder ein Lieferdienst ausgibt, blockiert Osprey sie, bevor Sie Ihre Daten preisgeben."
   },
   "welcomeHowHeading": {
     "message": "Wie funktioniert es?"
   },
   "welcomeHowStep2": {
-    "message": "Wenn Sie eine gefährliche Webseite öffnen möchten, blockiert Osprey sie und zeigt stattdessen eine Warnseite an."
+    "message": "Während Sie surfen, prüft Osprey jeden Link, den Sie besuchen, anhand einer riesigen Datenbank bekannter gefährlicher Links. Wenn Sie eine gefährliche Website besuchen, verhindert Osprey, dass sie sich öffnet, und zeigt Ihnen stattdessen eine Warnseite an:"
   },
   "welcomeIconHeading": {
-    "message": "Wo ist Osprey?"
+    "message": "Woran erkenne ich, dass es funktioniert?"
   },
   "welcomeIconBody": {
-    "message": "Osprey arbeitet leise im Hintergrund. Das Symbol befindet sich in der oberen Ecke Ihres Browsers (klicken Sie auf das Puzzleteil-Symbol, falls Sie es nicht sehen). Klicken Sie darauf, um zu sehen, dass Sie geschützt sind."
+    "message": "Wenn Sie das hier lesen, arbeitet Osprey bereits unbemerkt im Hintergrund. Wenn Sie Ihre Einstellungen ändern oder eine Website zu Ihren Ausnahmen hinzufügen möchten, finden Sie das Osprey-Symbol, indem Sie auf das Puzzleteil-Symbol oben rechts in Ihrem Browser klicken."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Beispiel der Warnseite"
   },
   "welcomeDoneButton": {
-    "message": "Verstanden"
+    "message": "Klicken Sie hier, um diese Seite zu schließen"
   }
 }

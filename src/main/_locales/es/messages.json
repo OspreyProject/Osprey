@@ -332,30 +332,30 @@
     "message": "Todos los proveedores de protección activados."
   },
   "welcomeTitle": {
-    "message": "Bienvenido a Osprey"
+    "message": "Bienvenido a Osprey: Protección del navegador"
   },
   "welcomeWhyHeading": {
-    "message": "¿Por qué necesito esto?"
+    "message": "¿Qué hace Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Algunos sitios web son falsos. Se hacen pasar por su banco, una empresa de reparto o una plataforma en línea como Instagram para robarle sus contraseñas, sus datos bancarios o su información personal. Estos sitios falsos pueden parecer muy reales. Osprey bloquea hasta el 99% de ellos antes de que se abran para que navegue con seguridad."
+    "message": "Osprey bloquea los sitios web peligrosos, como las estafas y los ataques de phishing. Si alguien le envía un enlace a un sitio web fraudulento que se hace pasar por su banco o por una empresa de mensajería, Osprey lo bloqueará antes de que les dé su información."
   },
   "welcomeHowHeading": {
     "message": "¿Cómo funciona?"
   },
   "welcomeHowStep2": {
-    "message": "Si intenta abrir un sitio web peligroso, Osprey lo bloquea y muestra una página de aviso en su lugar."
+    "message": "Mientras navega, Osprey comprueba cada enlace que visita con una enorme base de datos de enlaces peligrosos conocidos. Si visita un sitio web peligroso, Osprey impide que se abra y le muestra una página de aviso en su lugar:"
   },
   "welcomeIconHeading": {
-    "message": "¿Dónde está Osprey?"
+    "message": "¿Cómo sé que está funcionando?"
   },
   "welcomeIconBody": {
-    "message": "Osprey trabaja en silencio en segundo plano. El icono está en la esquina superior de su navegador (haga clic en el icono de la pieza de puzle si no lo ve). Puede hacer clic en él para ver que está protegido."
+    "message": "Si está leyendo esto, Osprey ya está funcionando en silencio en segundo plano. Si necesita cambiar su configuración o añadir un sitio web a sus exclusiones, encontrará el icono de Osprey haciendo clic en el icono de la pieza de rompecabezas, en la esquina superior derecha del navegador."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Ejemplo de la página de aviso"
   },
   "welcomeDoneButton": {
-    "message": "Entendido"
+    "message": "Haga clic para cerrar esta página"
   }
 }

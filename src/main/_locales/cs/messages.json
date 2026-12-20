@@ -332,30 +332,30 @@
     "message": "Všichni poskytovatelé ochrany povoleni."
   },
   "welcomeTitle": {
-    "message": "Vítejte v Osprey"
+    "message": "Vítejte v Osprey: Ochrana prohlížeče"
   },
   "welcomeWhyHeading": {
-    "message": "Proč to potřebuji?"
+    "message": "Co Osprey dělá?"
   },
   "welcomeWhyBody": {
-    "message": "Některé webové stránky jsou falešné. Vydávají se za vaši banku, doručovací službu nebo online platformu jako Instagram, aby vám ukradly hesla, bankovní údaje nebo osobní informace. Tyto falešné stránky mohou vypadat velmi věrohodně. Osprey jich až 99 % zablokuje dříve, než se otevřou, aby bylo vaše prohlížení bezpečné."
+    "message": "Osprey blokuje nebezpečné weby, například podvody a phishingové útoky. Pokud vám někdo pošle odkaz na podvodný web, který se vydává za vaši banku nebo doručovací společnost, Osprey ho zablokuje dřív, než podvodníkům prozradíte své údaje."
   },
   "welcomeHowHeading": {
     "message": "Jak to funguje?"
   },
   "welcomeHowStep2": {
-    "message": "Pokud se pokusíte otevřít nebezpečnou stránku, Osprey ji zablokuje a místo ní zobrazí varovnou stránku."
+    "message": "Během prohlížení Osprey porovnává každý odkaz, který navštívíte, s obrovskou databází známých nebezpečných odkazů. Pokud navštívíte nebezpečný web, Osprey zabrání jeho otevření a místo něj vám zobrazí varovnou stránku:"
   },
   "welcomeIconHeading": {
-    "message": "Kde je Osprey?"
+    "message": "Jak poznám, že funguje?"
   },
   "welcomeIconBody": {
-    "message": "Osprey pracuje tiše na pozadí. Ikona je v horním rohu prohlížeče (pokud ji nevidíte, klikněte na ikonu dílku puzzle). Kliknutím na ni uvidíte, že jste chráněni."
+    "message": "Pokud čtete tento text, Osprey už tiše pracuje na pozadí. Pokud potřebujete změnit nastavení nebo přidat web mezi výjimky, ikonu Osprey najdete po kliknutí na ikonu dílku skládačky v pravém horním rohu prohlížeče."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Ukázka varovné stránky"
   },
   "welcomeDoneButton": {
-    "message": "Rozumím"
+    "message": "Kliknutím tuto stránku zavřete"
   }
 }

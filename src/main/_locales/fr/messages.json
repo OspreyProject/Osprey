@@ -332,30 +332,30 @@
     "message": "Tous les fournisseurs de protection activés."
   },
   "welcomeTitle": {
-    "message": "Bienvenue sur Osprey"
+    "message": "Bienvenue sur Osprey : Protection du navigateur"
   },
   "welcomeWhyHeading": {
-    "message": "Pourquoi en ai-je besoin ?"
+    "message": "Que fait Osprey ?"
   },
   "welcomeWhyBody": {
-    "message": "Certains sites web sont faux. Ils se font passer pour votre banque, un livreur ou une plateforme en ligne comme Instagram afin de voler vos mots de passe, vos coordonnées bancaires ou vos informations personnelles. Ces faux sites peuvent avoir l'air très vrais. Osprey en bloque jusqu'à 99 % avant qu'ils ne s'ouvrent pour que vous naviguiez en sécurité."
+    "message": "Osprey bloque les sites dangereux, comme les arnaques et les attaques d'hameçonnage. Si quelqu'un vous envoie un lien vers un site frauduleux qui se fait passer pour votre banque ou pour un service de livraison, Osprey le bloque avant que vous ne donniez vos informations."
   },
   "welcomeHowHeading": {
     "message": "Comment ça marche ?"
   },
   "welcomeHowStep2": {
-    "message": "Si vous essayez d'ouvrir un site dangereux, Osprey le bloque et affiche une page d'avertissement à la place."
+    "message": "Pendant que vous naviguez, Osprey compare chaque lien que vous ouvrez à une immense base de données de liens dangereux connus. Si vous ouvrez un site dangereux, Osprey l'empêche de s'afficher et vous montre une page d'avertissement à la place :"
   },
   "welcomeIconHeading": {
-    "message": "Où est Osprey ?"
+    "message": "Comment savoir si Osprey fonctionne ?"
   },
   "welcomeIconBody": {
-    "message": "Osprey travaille discrètement en arrière-plan. L'icône se trouve dans le coin supérieur de votre navigateur (cliquez sur l'icône en forme de pièce de puzzle si vous ne la voyez pas). Vous pouvez cliquer dessus pour voir que vous êtes protégé."
+    "message": "Si vous lisez ceci, Osprey fonctionne déjà discrètement en arrière-plan. Pour modifier vos paramètres ou ajouter un site à vos exclusions, cliquez sur l'icône en forme de pièce de puzzle en haut à droite de votre navigateur : vous y trouverez l'icône d'Osprey."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Exemple de la page d'avertissement"
   },
   "welcomeDoneButton": {
-    "message": "Compris"
+    "message": "Cliquez pour fermer cette page"
   }
 }

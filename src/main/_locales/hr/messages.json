@@ -332,30 +332,30 @@
     "message": "Svi pružatelji zaštite omogućeni."
   },
   "welcomeTitle": {
-    "message": "Dobro došli u Osprey"
+    "message": "Dobro došli u Osprey: Zaštita preglednika"
   },
   "welcomeWhyHeading": {
-    "message": "Zašto mi ovo treba?"
+    "message": "Što radi Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Neke web stranice su lažne. Pretvaraju se da su vaša banka, dostavna tvrtka ili online platforma poput Instagrama kako bi ukrale vaše lozinke, bankovne podatke ili osobne podatke. Te lažne stranice mogu izgledati vrlo stvarno. Osprey blokira do 99 % njih prije nego što se otvore kako bi vaše pregledavanje bilo sigurno."
+    "message": "Osprey blokira opasne web-stranice, poput prijevara i phishing napada. Ako vam netko pošalje poveznicu na lažnu web-stranicu koja se predstavlja kao vaša banka ili dostavna tvrtka, Osprey će je blokirati prije nego što im date svoje podatke."
   },
   "welcomeHowHeading": {
     "message": "Kako radi?"
   },
   "welcomeHowStep2": {
-    "message": "Ako pokušate otvoriti opasnu stranicu, Osprey je blokira i umjesto nje prikazuje stranicu upozorenja."
+    "message": "Dok pregledavate internet, Osprey provjerava svaku poveznicu koju posjetite u ogromnoj bazi podataka poznatih opasnih poveznica. Ako posjetite opasnu web-stranicu, Osprey sprječava njezino otvaranje i umjesto nje prikazuje stranicu upozorenja:"
   },
   "welcomeIconHeading": {
-    "message": "Gdje je Osprey?"
+    "message": "Kako znam da radi?"
   },
   "welcomeIconBody": {
-    "message": "Osprey tiho radi u pozadini. Ikona je u gornjem kutu preglednika (kliknite ikonu dijela slagalice ako je ne vidite). Možete je kliknuti da vidite da ste zaštićeni."
+    "message": "Ako ovo čitate, Osprey već tiho radi u pozadini. Ako trebate promijeniti postavke ili dodati web-stranicu u iznimke, ikonu Ospreya pronaći ćete klikom na ikonu dijela slagalice u gornjem desnom kutu preglednika."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Primjer stranice upozorenja"
   },
   "welcomeDoneButton": {
-    "message": "Razumijem"
+    "message": "Kliknite za zatvaranje ove stranice"
   }
 }

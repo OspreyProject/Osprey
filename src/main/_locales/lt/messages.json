@@ -332,30 +332,30 @@
     "message": "Visi apsaugos tiekėjai įjungti."
   },
   "welcomeTitle": {
-    "message": "Sveiki atvykę į Osprey"
+    "message": "Sveiki atvykę į Osprey: naršyklės apsauga"
   },
   "welcomeWhyHeading": {
-    "message": "Kam man to reikia?"
+    "message": "Ką daro Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Kai kurios svetainės yra netikros. Jos apsimeta jūsų banku, pristatymo įmone ar internetine platforma, pavyzdžiui, Instagram, kad pavogtų jūsų slaptažodžius, banko duomenis ar asmeninę informaciją. Šios netikros svetainės gali atrodyti labai tikros. Osprey blokuoja iki 99 % jų prieš atsidarant, kad naršytumėte saugiai."
+    "message": "Osprey blokuoja pavojingas svetaines, pavyzdžiui, sukčių svetaines ir sukčiavimo (phishing) atakas. Jei kas nors atsiųs jums nuorodą į netikrą svetainę, apsimetančią jūsų banku ar siuntų bendrove, Osprey ją užblokuos dar prieš jums pateikiant savo duomenis."
   },
   "welcomeHowHeading": {
     "message": "Kaip tai veikia?"
   },
   "welcomeHowStep2": {
-    "message": "Jei bandysite atidaryti pavojingą svetainę, Osprey ją užblokuos ir vietoj jos parodys įspėjimo puslapį."
+    "message": "Kol naršote, Osprey kiekvieną jūsų atidaromą nuorodą patikrina didžiulėje žinomų pavojingų nuorodų duomenų bazėje. Jei atidarysite pavojingą svetainę, Osprey neleis jai atsidaryti ir vietoj jos parodys įspėjimo puslapį:"
   },
   "welcomeIconHeading": {
-    "message": "Kur yra Osprey?"
+    "message": "Kaip žinoti, kad jis veikia?"
   },
   "welcomeIconBody": {
-    "message": "Osprey tyliai veikia fone. Piktograma yra viršutiniame naršyklės kampe (jei jos nematote, spustelėkite dėlionės detalės piktogramą). Spustelėję ją pamatysite, kad esate apsaugoti."
+    "message": "Jei skaitote šį tekstą, Osprey jau tyliai veikia fone. Jei norite pakeisti nustatymus arba pridėti svetainę prie išimčių, Osprey piktogramą rasite spustelėję dėlionės detalės piktogramą viršutiniame dešiniajame naršyklės kampe."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Įspėjimo puslapio pavyzdys"
   },
   "welcomeDoneButton": {
-    "message": "Supratau"
+    "message": "Spustelėkite, kad uždarytumėte šį puslapį"
   }
 }

@@ -332,30 +332,30 @@
     "message": "Kaikki suojauksen tarjoajat otettu käyttöön."
   },
   "welcomeTitle": {
-    "message": "Tervetuloa Ospreyhin"
+    "message": "Tervetuloa – Osprey: Selainsuojaus"
   },
   "welcomeWhyHeading": {
-    "message": "Miksi tarvitsen tätä?"
+    "message": "Mitä Osprey tekee?"
   },
   "welcomeWhyBody": {
-    "message": "Jotkin verkkosivut ovat väärennettyjä. Ne esittävät pankkiasi, kuljetusyhtiötä tai verkkopalvelua kuten Instagramia varastaakseen salasanasi, pankkitietosi tai henkilötietosi. Nämä väärennetyt sivut voivat näyttää erittäin aidoilta. Osprey estää jopa 99 % niistä ennen kuin ne avautuvat, jotta selaamisesi pysyy turvallisena."
+    "message": "Osprey estää vaaralliset sivustot, kuten huijaukset ja tietojenkalasteluhyökkäykset. Jos joku lähettää sinulle linkin huijaussivustolle, joka esiintyy pankkinasi tai kuljetusyhtiönä, Osprey estää sen ennen kuin annat tietojasi huijareille."
   },
   "welcomeHowHeading": {
     "message": "Miten se toimii?"
   },
   "welcomeHowStep2": {
-    "message": "Jos yrität avata vaarallisen sivun, Osprey estää sen ja näyttää sen sijaan varoitussivun."
+    "message": "Kun selaat verkkoa, Osprey vertaa jokaista avaamaasi linkkiä valtavaan tietokantaan tunnetuista vaarallisista linkeistä. Jos avaat vaarallisen sivuston, Osprey estää sen avautumisen ja näyttää sen sijaan varoitussivun:"
   },
   "welcomeIconHeading": {
-    "message": "Missä Osprey on?"
+    "message": "Mistä tiedän, että se toimii?"
   },
   "welcomeIconBody": {
-    "message": "Osprey toimii hiljaa taustalla. Kuvake on selaimen yläkulmassa (napsauta palapelin palan kuvaketta, jos et näe sitä). Napsauttamalla sitä näet, että olet suojattu."
+    "message": "Jos luet tätä, Osprey toimii jo hiljaa taustalla. Jos haluat muuttaa asetuksiasi tai lisätä sivuston poikkeuksiin, löydät Ospreyn kuvakkeen napsauttamalla palapelin palan kuvaketta selaimen oikeassa yläkulmassa."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Esimerkki varoitussivusta"
   },
   "welcomeDoneButton": {
-    "message": "Selvä"
+    "message": "Sulje tämä sivu napsauttamalla"
   }
 }

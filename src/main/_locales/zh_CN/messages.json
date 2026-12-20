@@ -332,30 +332,30 @@
     "message": "已启用所有保护提供商。"
   },
   "welcomeTitle": {
-    "message": "欢迎使用 Osprey"
+    "message": "欢迎使用 Osprey：浏览器保护"
   },
   "welcomeWhyHeading": {
-    "message": "为什么需要它？"
+    "message": "Osprey 有什么用？"
   },
   "welcomeWhyBody": {
-    "message": "有些网站是假的。它们冒充您的银行、快递公司或 Instagram 等网络平台，以窃取您的密码、银行信息或个人信息。这些假网站可能看起来非常真实。Osprey 会在它们打开之前拦截其中高达 99% 的网站，保护您的浏览安全。"
+    "message": "Osprey 会拦截危险网站，例如诈骗网站和网络钓鱼攻击。如果有人发给您一个冒充您的银行或快递公司的虚假网站链接，Osprey 会在您向对方提供个人信息之前将其拦截。"
   },
   "welcomeHowHeading": {
     "message": "它是如何工作的？"
   },
   "welcomeHowStep2": {
-    "message": "如果您试图打开一个危险的网站，Osprey 会拦截它，并显示一个警告页面。"
+    "message": "在您浏览网页时，Osprey 会将您访问的每个链接与一个包含已知危险链接的庞大数据库进行比对。如果您访问危险网站，Osprey 会阻止它打开，并改为向您显示警告页面："
   },
   "welcomeIconHeading": {
-    "message": "Osprey 在哪里？"
+    "message": "我怎么知道它正在工作？"
   },
   "welcomeIconBody": {
-    "message": "Osprey 在后台安静运行。图标位于浏览器的上角（如果没看到，请点击拼图图标）。您可以点击它查看自己是否受到保护。"
+    "message": "如果您正在阅读这段文字，说明 Osprey 已经在后台默默工作了。如果您需要更改设置，或将某个网站加入排除列表，请点击浏览器右上角的拼图图标，即可找到 Osprey 的图标。"
   },
   "welcomeWarningPreviewAlt": {
     "message": "警告页面示例"
   },
   "welcomeDoneButton": {
-    "message": "知道了"
+    "message": "点击关闭此页面"
   }
 }

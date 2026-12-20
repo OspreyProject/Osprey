@@ -332,30 +332,30 @@
     "message": "Alle beveiligingsproviders ingeschakeld."
   },
   "welcomeTitle": {
-    "message": "Welkom bij Osprey"
+    "message": "Welkom bij Osprey: Browserbeveiliging"
   },
   "welcomeWhyHeading": {
-    "message": "Waarom heb ik dit nodig?"
+    "message": "Wat doet Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Sommige websites zijn nep. Ze doen zich voor als uw bank, een bezorgdienst of een online platform zoals Instagram om uw wachtwoorden, uw bankgegevens of uw persoonlijke gegevens te stelen. Deze nepwebsites kunnen er heel echt uitzien. Osprey blokkeert tot 99% ervan voordat ze openen, zodat u veilig blijft browsen."
+    "message": "Osprey blokkeert gevaarlijke websites, zoals oplichting en phishingaanvallen. Als iemand u een link stuurt naar een nepwebsite die zich voordoet als uw bank of een bezorgdienst, blokkeert Osprey die voordat u uw gegevens invult."
   },
   "welcomeHowHeading": {
     "message": "Hoe werkt het?"
   },
   "welcomeHowStep2": {
-    "message": "Als u een gevaarlijke website probeert te openen, blokkeert Osprey die en toont in plaats daarvan een waarschuwingspagina."
+    "message": "Terwijl u surft, controleert Osprey elke link die u bezoekt aan de hand van een enorme database met bekende gevaarlijke links. Als u een gevaarlijke website bezoekt, voorkomt Osprey dat die wordt geopend en toont u in plaats daarvan een waarschuwingspagina:"
   },
   "welcomeIconHeading": {
-    "message": "Waar is Osprey?"
+    "message": "Hoe weet ik dat het werkt?"
   },
   "welcomeIconBody": {
-    "message": "Osprey werkt stil op de achtergrond. Het pictogram staat in de bovenhoek van uw browser (klik op het puzzelstukje als u het niet ziet). U kunt erop klikken om te zien dat u beschermd bent."
+    "message": "Als u dit leest, werkt Osprey al stil op de achtergrond. Wilt u uw instellingen wijzigen of een website aan uw uitzonderingen toevoegen? Klik dan op het puzzelstukje rechtsboven in uw browser om het pictogram van Osprey te vinden."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Voorbeeld van de waarschuwingspagina"
   },
   "welcomeDoneButton": {
-    "message": "Begrepen"
+    "message": "Klik om deze pagina te sluiten"
   }
 }

@@ -332,30 +332,30 @@
     "message": "Todos os fornecedores de proteção ativados."
   },
   "welcomeTitle": {
-    "message": "Bem-vindo ao Osprey"
+    "message": "Bem-vindo ao Osprey: Proteção do navegador"
   },
   "welcomeWhyHeading": {
-    "message": "Porque é que preciso disto?"
+    "message": "O que faz o Osprey?"
   },
   "welcomeWhyBody": {
-    "message": "Alguns sites são falsos. Fingem ser o seu banco, uma empresa de entregas ou uma plataforma online como o Instagram para roubar as suas palavras-passe, os seus dados bancários ou os seus dados pessoais. Estes sites falsos podem parecer extremamente reais. O Osprey bloqueia até 99% deles antes de abrirem, para manter a sua navegação segura."
+    "message": "O Osprey bloqueia sites perigosos, como burlas e ataques de phishing. Se alguém lhe enviar uma ligação para um site fraudulento que se faz passar pelo seu banco ou por uma empresa de entregas, o Osprey bloqueia-o antes de lhes dar as suas informações."
   },
   "welcomeHowHeading": {
     "message": "Como funciona?"
   },
   "welcomeHowStep2": {
-    "message": "Se tentar abrir um site perigoso, o Osprey bloqueia-o e mostra em vez disso uma página de aviso."
+    "message": "Enquanto navega, o Osprey verifica cada ligação que abre numa enorme base de dados de ligações perigosas conhecidas. Se abrir um site perigoso, o Osprey impede que este abra e mostra-lhe uma página de aviso em vez disso:"
   },
   "welcomeIconHeading": {
-    "message": "Onde está o Osprey?"
+    "message": "Como sei que está a funcionar?"
   },
   "welcomeIconBody": {
-    "message": "O Osprey trabalha silenciosamente em segundo plano. O ícone está no canto superior do navegador (clique no ícone da peça de puzzle se não o vir). Pode clicar nele para ver que está protegido."
+    "message": "Se está a ler isto, o Osprey já está a funcionar silenciosamente em segundo plano. Se precisar de alterar as suas definições ou adicionar um site às suas exclusões, encontra o ícone do Osprey ao clicar no ícone da peça de puzzle no canto superior direito do navegador."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Exemplo da página de aviso"
   },
   "welcomeDoneButton": {
-    "message": "Entendido"
+    "message": "Clique para fechar esta página"
   }
 }

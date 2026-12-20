@@ -332,30 +332,30 @@
     "message": "Tüm koruma sağlayıcıları etkinleştirildi."
   },
   "welcomeTitle": {
-    "message": "Osprey'e hoş geldiniz"
+    "message": "Osprey: Tarayıcı Koruması'na hoş geldiniz"
   },
   "welcomeWhyHeading": {
-    "message": "Buna neden ihtiyacım var?"
+    "message": "Osprey ne yapar?"
   },
   "welcomeWhyBody": {
-    "message": "Bazı web siteleri sahtedir. Şifrelerinizi, banka bilgilerinizi veya kişisel bilgilerinizi çalmak için bankanız, bir kargo şirketi ya da Instagram gibi bir çevrimiçi platform gibi davranırlar. Bu sahte siteler son derece gerçek görünebilir. Osprey, güvenli gezinmeniz için bunların %99'una kadarını açılmadan önce engeller."
+    "message": "Osprey, dolandırıcılık siteleri ve kimlik avı saldırıları gibi tehlikeli web sitelerini engeller. Biri size bankanızı veya bir kargo şirketini taklit eden sahte bir web sitesinin bağlantısını gönderirse, Osprey bilgilerinizi onlara vermeden önce siteyi engeller."
   },
   "welcomeHowHeading": {
     "message": "Nasıl çalışır?"
   },
   "welcomeHowStep2": {
-    "message": "Tehlikeli bir web sitesini açmaya çalışırsanız Osprey onu engeller ve bunun yerine bir uyarı sayfası gösterir."
+    "message": "Siz internette gezinirken Osprey, ziyaret ettiğiniz her bağlantıyı bilinen tehlikeli bağlantılardan oluşan devasa bir veritabanıyla karşılaştırır. Tehlikeli bir web sitesini ziyaret ederseniz, Osprey sitenin açılmasını engeller ve bunun yerine size bir uyarı sayfası gösterir:"
   },
   "welcomeIconHeading": {
-    "message": "Osprey nerede?"
+    "message": "Çalıştığını nasıl anlarım?"
   },
   "welcomeIconBody": {
-    "message": "Osprey arka planda sessizce çalışır. Simge tarayıcınızın üst köşesindedir (görmüyorsanız yapboz parçası simgesine tıklayın). Korunduğunuzu görmek için tıklayabilirsiniz."
+    "message": "Bunu okuyorsanız, Osprey zaten arka planda sessizce çalışıyor demektir. Ayarlarınızı değiştirmeniz veya bir web sitesini istisnalarınıza eklemeniz gerekirse, tarayıcınızın sağ üst köşesindeki yapboz parçası simgesine tıklayarak Osprey'in simgesini bulabilirsiniz."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Uyarı sayfası örneği"
   },
   "welcomeDoneButton": {
-    "message": "Anladım"
+    "message": "Bu sayfayı kapatmak için tıklayın"
   }
 }
