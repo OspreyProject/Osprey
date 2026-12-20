@@ -15,10 +15,12 @@ them apart, so any webhook or SIEM can route them.
 
 ## Timing
 
-| Message   | Sent                                                                    |
-|-----------|-------------------------------------------------------------------------|
-| Events    | Every 5 minutes, and when a browser session starts. Up to 200 per POST. |
-| Heartbeat | Every 15 minutes, and when a browser session starts.                    |
+| Message   | Sent                                                                                                          |
+|-----------|---------------------------------------------------------------------------------------------------------------|
+| Events    | Half a second after a detection or override, every 5 minutes, and when a browser session starts. Up to 200 per POST. |
+| Heartbeat | Every 15 minutes, and when a browser session starts.                                                          |
+
+Detections and overrides from the same half second share one POST.
 
 A removed or disabled extension cannot report that it is gone, so alert on **missing heartbeats**: treat an endpoint
 that has missed a few in a row as offline or tampered with.
@@ -27,8 +29,8 @@ that has missed a few in a row as offline or tampered with.
 
 - **At least once.** An event is marked sent only after a `2xx` response. If the browser stops the extension between
   the response and saving that mark, the event is sent again, so deduplicate on its `id`.
-- **Retries:** up to 3 attempts per flush, 1 then 2 seconds apart. A `4xx` other than `429` is not retried. Unsent
-  events wait for the next flush.
+- **Retries:** up to 3 attempts per send, 1 then 2 seconds apart. A `4xx` other than `429` is not retried. Unsent
+  events wait for the 5-minute flush.
 - **Local limits:** the device keeps at most the newest 1000 events, for at most 30 days. Events pushed out by either
   limit before they are sent are lost, so keep the receiver reachable.
 - The local log lives in the browser profile and is not tamper-proof. Missing heartbeats are the reliable signal.

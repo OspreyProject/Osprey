@@ -29,6 +29,9 @@ globalThis.OspreyEventLogService = (() => {
 
     const reportFlushAlarmName = 'osprey-report-flush';
     const reportFlushIntervalMinutes = 5;
+    // How long a new detection or override waits before it is sent, so the verdicts of several providers on
+    // one page go out in one POST. The flush alarm stays as the retry for sends that fail.
+    const reportDelayMs = 500;
     const heartbeatAlarmName = 'osprey-heartbeat';
     const heartbeatIntervalMinutes = 15;
     const reportBatchSize = 200;
@@ -127,6 +130,7 @@ globalThis.OspreyEventLogService = (() => {
     let flushDueAt = 0;
     let cachedVersion = null;
     let reportingPromise = null;
+    let reportTimer = null;
     let heartbeatPromise = null;
 
     const getExtensionVersion = () => {
@@ -383,6 +387,10 @@ globalThis.OspreyEventLogService = (() => {
         }
 
         scheduleFlush();
+
+        if (!event.localOnly) {
+            scheduleReport();
+        }
         return event;
     };
 
@@ -565,6 +573,30 @@ globalThis.OspreyEventLogService = (() => {
             });
         }
         return reportingPromise;
+    };
+
+    // Sends new events shortly after they are recorded. A report already in flight may have read the
+    // list before they arrived, so this one starts after it ends, unless that report could not reach the
+    // endpoint: its retries are spent, so the flush alarm sends the rest. Without an endpoint this is one
+    // policy read and no request.
+    const scheduleReport = () => {
+        if (reportTimer !== null) {
+            return;
+        }
+
+        reportTimer = setTimeout(() => {
+            reportTimer = null;
+            const inFlight = reportingPromise ?? Promise.resolve(null);
+
+            inFlight.catch(() => null).then(previous => {
+                if (previous?.reason === 'post-failed') {
+                    return previous;
+                }
+                return flushToReporting();
+            }).catch(error => {
+                console.warn('OspreyEventLogService failed to report events', error);
+            });
+        }, reportDelayMs);
     };
 
     const probeProxyReachable = async origin => {

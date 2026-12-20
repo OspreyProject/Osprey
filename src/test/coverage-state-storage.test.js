@@ -1718,7 +1718,8 @@ test('event log: a stored log is normalized, filtered by age, and capped', async
 });
 
 test('event log: events older than 30 days are pruned on read, on append, and before reporting', async () => {
-    const h = createEventLog();
+    // No endpoint, so the report each detection schedules sends nothing.
+    const h = createEventLog({reporting: {endpoint: '', authToken: ''}});
     await h.log.recordDetection({url: 'https://a.example/'});
     await h.log.recordDetection({url: 'https://b.example/'});
     h.timers.fire();
@@ -1741,18 +1742,20 @@ test('event log: events older than 30 days are pruned on read, on append, and be
 
     const reported = createEventLog();
     await reported.log.recordDetection({url: 'https://old.example/'});
-    reported.timers.fire();
+    // Only the write: the event must still be unsent when it expires.
+    reported.timers.fire(ms => ms === 250);
     await settle();
     reported.clock.now = T0 + 31 * DAY;
     assert.deepEqual(plain(await reported.log.flushToReporting()), {ok: true, sent: 0});
     assert.equal(reported.requests.length, 0);
-    assert.deepEqual(reported.timers.delays(), [250]);
+    assert.deepEqual(reported.timers.delays(), [250, 500]);
 });
 
 test('event log: a failed write is retried five times with growing delays, then waits for the next change', async () => {
-    const h = createEventLog();
+    // No endpoint, so the 500 ms report each detection schedules makes no writes of its own.
+    const h = createEventLog({reporting: {endpoint: '', authToken: ''}});
     await h.log.recordDetection({url: 'https://a.example/'});
-    assert.deepEqual(h.timers.delays(), [250]);
+    assert.deepEqual(h.timers.delays(), [250, 500]);
 
     const failures = [
         {kind: 'abort', error: new Error('quota')}, {kind: 'abort'}, {kind: 'error', error: new Error('io')},
@@ -1773,7 +1776,7 @@ test('event log: a failed write is retried five times with growing delays, then 
     assert.equal(h.records.has(logKey), false);
 
     await h.log.recordDetection({url: 'https://b.example/'});
-    assert.deepEqual(h.timers.delays(), [250]);
+    assert.deepEqual(h.timers.delays(), [250, 500]);
     h.timers.fire();
     await settle();
     assert.deepEqual(h.records.get(logKey).events.map(entry => entry.url), ['https://a.example/', 'https://b.example/']);
@@ -1929,6 +1932,86 @@ test('event log: reporting sends pending events with the token, marks them repor
     assert.equal(h.records.get(logKey).events.find(entry => entry.localOnly).reported, false);
 
     assert.deepEqual(plain(await h.log.flushToReporting()), {ok: true, sent: 0});
+    assert.equal(h.requests.length, 1);
+});
+
+test('event log: a detection or override reaches the endpoint right away, without waiting for the flush alarm', async () => {
+    const h = createEventLog();
+    const advance = clockTimers({context: h.context, clock: h.clock});
+    await h.log.getEvents();
+
+    // A page flagged by several providers at once is sent as one batch.
+    await h.log.recordDetection({url: 'https://bad.example/', providerId: 'a', verdict: 'malicious'});
+    await h.log.recordDetection({url: 'https://bad.example/', providerId: 'b', verdict: 'phishing'});
+    await advance(500);
+    assert.deepEqual(h.requests.map(request => request.body.events.map(event => event.providerId)), [['a', 'b']]);
+
+    await h.log.recordOverride({url: 'https://bad.example/', providerId: 'a', verdict: 'malicious', action: 'continue'});
+    await advance(500);
+    assert.deepEqual(h.requests.at(-1).body.events.map(event => event.type), ['bypass']);
+
+    // Local-only events are never reported, so they send nothing.
+    await h.log.recordLocal('domain_intel', {url: 'https://l.example/', kind: 'k'});
+    await advance(500);
+    assert.equal(h.requests.length, 2);
+});
+
+test('event log: a detection recorded while a report is in flight is sent once that report ends', async () => {
+    const h = createEventLog();
+    const advance = clockTimers({context: h.context, clock: h.clock});
+    await h.log.getEvents();
+    let release;
+    h.responder.next.push(() => new Promise(resolve => {
+        release = () => resolve({ok: true});
+    }));
+
+    await h.log.recordDetection({url: 'https://first.example/'});
+    await advance(500);
+    assert.equal(h.requests.length, 1);
+
+    await h.log.recordDetection({url: 'https://second.example/'});
+    await advance(500);
+    assert.equal(h.requests.length, 1, 'the second waits for the first report');
+    release();
+    await settle();
+    assert.deepEqual(h.requests.map(request => request.body.events.map(event => event.url)),
+        [['https://first.example/'], ['https://second.example/']]);
+});
+
+test('event log: an immediate report that fails is logged and left for the flush alarm', async () => {
+    const h = createEventLog();
+    const advance = clockTimers({context: h.context, clock: h.clock});
+    await h.log.getEvents();
+    let rejectInFlight;
+    h.context.OspreyPolicyService.getReportingConfig = () => new Promise((_, reject) => {
+        rejectInFlight = reject;
+    });
+
+    // The alarm's report is in flight when the detection is recorded; it then fails, and so does the follow-up.
+    const alarmReport = h.log.flushToReporting();
+    await h.log.recordDetection({url: 'https://a.example/'});
+    await advance(500);
+    h.context.OspreyPolicyService.getReportingConfig = async () => {
+        throw new Error('policy unreadable');
+    };
+    rejectInFlight(new Error('policy busy'));
+    await assert.rejects(alarmReport, /policy busy/);
+    await settle();
+    assert.equal(h.requests.length, 0);
+    assert.deepEqual(h.logs.warn.map(args => args[0]), ['OspreyEventLogService failed to report events']);
+});
+
+test('event log: after a report that could not reach the endpoint, new events wait for the flush alarm', async () => {
+    const h = createEventLog();
+    const advance = clockTimers({context: h.context, clock: h.clock});
+    await h.log.getEvents();
+    h.responder.next.push(status(400));
+    await h.log.recordDetection({url: 'https://a.example/'});
+    const alarmReport = h.log.flushToReporting();
+    await h.log.recordDetection({url: 'https://b.example/'});
+    await advance(500);
+    assert.deepEqual(plain(await alarmReport), {ok: false, reason: 'post-failed', sent: 0});
+    await settle();
     assert.equal(h.requests.length, 1);
 });
 
