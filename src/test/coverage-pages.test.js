@@ -546,7 +546,17 @@ test('popup shows protection status, organization branding, and opens settings',
     get('settingsButton').onclick();
     await settle();
     assert.equal(fixture.openedOptions(), 1);
+    // Firefox leaves the popup open over the new settings tab unless the popup closes itself.
+    assert.equal(fixture.closed(), 1);
     assert.deepEqual(fixture.logs.error, []);
+
+    // Without window.close the settings page still opens and nothing throws.
+    const noClose = loadPopup({close: null, state: {}});
+    await settle();
+    noClose.elements.get('settingsButton').onclick();
+    await settle();
+    assert.equal(noClose.openedOptions(), 1);
+    assert.deepEqual(noClose.logs.error, []);
 
     // A second initialization (for example a late fallback) does not redraw the popup.
     fixture.context.PopupSingleton.initialize({app: {brandName: 'Other'}});
@@ -574,6 +584,8 @@ test('popup warns when no providers are enabled and ignores unsafe branding valu
     get('settingsButton').onclick();
     await settle();
     assert.equal(fixture.logs.error[0][0], 'PopupSingleton failed to open the settings page');
+    // The popup stays open when no settings page opened.
+    assert.equal(fixture.closed(), 0);
 });
 
 test('popup rejects logo and support URLs that are not http(s) or do not parse', async () => {

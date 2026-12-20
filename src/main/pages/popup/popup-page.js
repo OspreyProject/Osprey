@@ -122,8 +122,16 @@ globalThis.PopupSingleton = globalThis.PopupSingleton || (() => {
         setText(providerCount, LangUtil.format('providersEnabledCount', [String(enabledCount), String(total)]));
     };
 
+    // Chrome and Edge close the popup when the settings tab takes focus, but Firefox leaves it
+    // open over the new tab, so close it once the page has opened. On failure it stays open.
     const onSettingsButtonClick = () => {
-        browserAPI.runtimeOpenOptionsPage().catch(onSettingsError);
+        browserAPI.runtimeOpenOptionsPage().then(closePopup, onSettingsError);
+    };
+
+    const closePopup = () => {
+        if (typeof globalThis.close === 'function') {
+            globalThis.close();
+        }
     };
 
     const onSettingsError = error => {
