@@ -96,6 +96,12 @@
     --reset-all-hover-bg: #502828;
     --reset-all-hover-text: #ffadad;
 
+    /* Solid gray button (welcome page close button) */
+    --neutral-btn-bg: #464646;
+    --neutral-btn-text: #ffffff;
+    --neutral-btn-hover-bg: #525252;
+    --neutral-btn-active-bg: #5e5e5e;
+
     /* Shadows and shared effects */
     --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.4);
     --shadow-tooltip: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -169,6 +175,12 @@ html[data-theme="light"] {
     --reset-all-border: #e6b5b5;
     --reset-all-hover-bg: #f0d0d0;
     --reset-all-hover-text: #8a2020;
+
+    /* Solid gray button (welcome page close button) */
+    --neutral-btn-bg: #d4d4d8;
+    --neutral-btn-text: #282828;
+    --neutral-btn-hover-bg: #c4c4c8;
+    --neutral-btn-active-bg: #b4b4b8;
 
     /* Shadows and shared effects */
     --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.18);

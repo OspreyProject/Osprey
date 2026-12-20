@@ -113,16 +113,20 @@ p {
     -webkit-user-select: none;
 }
 
+/* Closing the page is the least important action here, so it uses a solid
+   gray instead of the brand yellow the warning example above uses. */
 .done-button {
     display: block;
     margin: 40px auto 16px;
+    background-color: var(--neutral-btn-bg);
+    color: var(--neutral-btn-text);
     cursor: pointer;
 }
 
 .done-button:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--neutral-btn-hover-bg);
 }
 
 .done-button:active {
-    background-color: var(--accent-active);
+    background-color: var(--neutral-btn-active-bg);
 }
