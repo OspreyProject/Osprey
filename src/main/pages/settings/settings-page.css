@@ -1060,8 +1060,15 @@ html[dir="rtl"] .excl-row-host {
 
 /* --------------------------------------------------
    Narrow viewports: nav collapses above the content
+
+   The side nav ends 178px in (14px inset + 164px wide), and the 620px content
+   column is centered, so its leading edge sits at (body width - 620) / 2. The
+   body is zoomed 1.25, so body width is (viewport - scrollbar) / 1.25, and the
+   column clears the nav with a 12px gap only from about 1250px plus the
+   scrollbar. Below 1280px the nav moves above the content instead of
+   overlapping it.
 -------------------------------------------------- */
-@media (max-width: 980px) {
+@media (max-width: 1280px) {
     .settings-layout {
         padding: 14px;
     }
