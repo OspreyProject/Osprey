@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Welkom bij Osprey"
   },
-  "welcomeIntro": {
-    "message": "De bescherming van Osprey is ingeschakeld. U hoeft verder niets te doen."
-  },
   "welcomeWhyHeading": {
     "message": "Waarom heb ik dit nodig?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Hoe werkt het?"
   },
-  "welcomeHowStep1": {
-    "message": "Gebruik internet precies zoals u altijd doet."
-  },
   "welcomeHowStep2": {
     "message": "Als u een gevaarlijke website probeert te openen, blokkeert Osprey die en toont in plaats daarvan een waarschuwingspagina."
-  },
-  "welcomeHowStep3": {
-    "message": "Druk op de knop 'Terug naar veiligheid' om de gevaarlijke website te sluiten."
-  },
-  "welcomeSafeHeading": {
-    "message": "Veilige websites worden niet beïnvloed"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey grijpt alleen in als een website bekend staat als gevaarlijk. Al het andere werkt zoals normaal."
   },
   "welcomeIconHeading": {
     "message": "Waar is Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Begrepen"
-  },
-  "welcomeLearnMore": {
-    "message": "Meer informatie op onze website"
   }
 }

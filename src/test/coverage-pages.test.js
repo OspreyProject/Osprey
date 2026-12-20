@@ -406,13 +406,13 @@ test('welcome page translates its text and closes its own tab when done', async 
     const text = id => fixture.elements.get(id).textContent;
 
     assert.equal(fixture.document.title, 't:welcomeTitle');
-    assert.equal(text('welcomeIntro'), 't:welcomeIntro');
+    assert.equal(text('welcomeWhyBody'), 't:welcomeWhyBody');
+    assert.equal(text('welcomeHowStep2'), 't:welcomeHowStep2');
     assert.equal(text('welcomeIconBody'), 't:welcomeIconBody');
     assert.equal(text('previewTitle'), 'Warning title');
     assert.equal(text('previewText'), 'Recommendation');
     assert.equal(text('previewBack'), 'Back');
     assert.equal(text('doneButton'), 't:welcomeDoneButton');
-    assert.equal(text('learnMoreLink'), 't:welcomeLearnMore');
     assert.equal(fixture.elements.get('warningPreview').getAttribute('aria-label'), 't:welcomeWarningPreviewAlt');
     assert.equal(fixture.elements.get('logo').alt, 'logo-alt');
     assert.equal(fixture.elements.get('logoLight').alt, 'logo-alt');

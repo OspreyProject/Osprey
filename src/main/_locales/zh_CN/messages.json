@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "欢迎使用 Osprey"
   },
-  "welcomeIntro": {
-    "message": "Osprey 的保护已启用。您无需再做任何操作。"
-  },
   "welcomeWhyHeading": {
     "message": "为什么需要它？"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "它是如何工作的？"
   },
-  "welcomeHowStep1": {
-    "message": "像往常一样使用互联网。"
-  },
   "welcomeHowStep2": {
     "message": "如果您试图打开一个危险的网站，Osprey 会拦截它，并显示一个警告页面。"
-  },
-  "welcomeHowStep3": {
-    "message": "按下“返回安全页面”按钮即可关闭危险网站。"
-  },
-  "welcomeSafeHeading": {
-    "message": "安全的网站不受影响"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey 只在网站已知危险时才会介入。其他一切照常运行。"
   },
   "welcomeIconHeading": {
     "message": "Osprey 在哪里？"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "知道了"
-  },
-  "welcomeLearnMore": {
-    "message": "在我们的网站上了解更多"
   }
 }

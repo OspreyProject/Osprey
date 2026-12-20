@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "ยินดีต้อนรับสู่ Osprey"
   },
-  "welcomeIntro": {
-    "message": "การป้องกันของ Osprey เปิดใช้งานแล้ว คุณไม่ต้องทำอะไรเพิ่มเติม"
-  },
   "welcomeWhyHeading": {
     "message": "ทำไมฉันถึงต้องใช้สิ่งนี้?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "มันทำงานอย่างไร?"
   },
-  "welcomeHowStep1": {
-    "message": "ใช้อินเทอร์เน็ตเหมือนที่คุณทำอยู่เสมอ"
-  },
   "welcomeHowStep2": {
     "message": "หากคุณพยายามเปิดเว็บไซต์ที่เป็นอันตราย Osprey จะบล็อกและแสดงหน้าคำเตือนแทน"
-  },
-  "welcomeHowStep3": {
-    "message": "กดปุ่ม 'กลับสู่ความปลอดภัย' เพื่อปิดเว็บไซต์ที่เป็นอันตราย"
-  },
-  "welcomeSafeHeading": {
-    "message": "เว็บไซต์ที่ปลอดภัยไม่ได้รับผลกระทบ"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey จะเข้ามาแทรกแซงเฉพาะเมื่อเว็บไซต์เป็นที่รู้กันว่าเป็นอันตราย ทุกอย่างอื่นทำงานตามปกติ"
   },
   "welcomeIconHeading": {
     "message": "Osprey อยู่ที่ไหน?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "เข้าใจแล้ว"
-  },
-  "welcomeLearnMore": {
-    "message": "เรียนรู้เพิ่มเติมบนเว็บไซต์ของเรา"
   }
 }

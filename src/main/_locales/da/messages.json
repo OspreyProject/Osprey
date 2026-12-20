@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Velkommen til Osprey"
   },
-  "welcomeIntro": {
-    "message": "Ospreys beskyttelse er aktiveret. Du behøver ikke at gøre mere."
-  },
   "welcomeWhyHeading": {
     "message": "Hvorfor har jeg brug for dette?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Hvordan virker det?"
   },
-  "welcomeHowStep1": {
-    "message": "Brug internettet præcis som du plejer."
-  },
   "welcomeHowStep2": {
     "message": "Hvis du prøver at åbne et farligt websted, blokerer Osprey det og viser en advarselsside i stedet."
-  },
-  "welcomeHowStep3": {
-    "message": "Tryk på knappen 'Tilbage til sikkerhed' for at lukke det farlige websted."
-  },
-  "welcomeSafeHeading": {
-    "message": "Sikre websteder påvirkes ikke"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey griber kun ind, når et websted er kendt for at være farligt. Alt andet virker som normalt."
   },
   "welcomeIconHeading": {
     "message": "Hvor er Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Forstået"
-  },
-  "welcomeLearnMore": {
-    "message": "Læs mere på vores websted"
   }
 }

@@ -338,49 +338,31 @@
     "message": "All protection providers enabled."
   },
   "welcomeTitle": {
-    "message": "Welcome to Osprey"
-  },
-  "welcomeIntro": {
-    "message": "Osprey's protection is activated. You don't need to do anything else."
+    "message": "Osprey is now protecting you"
   },
   "welcomeWhyHeading": {
-    "message": "Why do I need this?"
+    "message": "What does Osprey do?"
   },
   "welcomeWhyBody": {
-    "message": "Some websites are fake. They pretend to be your bank, a delivery company, or an online platform like Instagram so they can steal your passwords, your banking details, or your personal information. These fake websites can look extremely real. Osprey blocks up to 99% of them before they open to keep your browsing safe."
+    "message": "Osprey blocks dangerous websites, like scams and phishing attacks. If someone sends you a link to a fraudulent website impersonating your bank, or a delivery company, Osprey will block it before you give them your information."
   },
   "welcomeHowHeading": {
     "message": "How does it work?"
   },
-  "welcomeHowStep1": {
-    "message": "Use the internet exactly like you always do."
-  },
   "welcomeHowStep2": {
-    "message": "If you try to open a dangerous website, Osprey blocks it and shows a warning page instead."
-  },
-  "welcomeHowStep3": {
-    "message": "Press the 'Back to safety' button to close the dangerous website."
-  },
-  "welcomeSafeHeading": {
-    "message": "Safe websites are not affected"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey only steps in when a website is known to be dangerous. Everything else works as normal."
+    "message": "Osprey checks every link you visit against a massive database of known dangerous links as you browse. If you visit a dangerous website, Osprey stops it from opening and shows you a warning page instead:"
   },
   "welcomeIconHeading": {
-    "message": "Where is Osprey?"
+    "message": "How do I know it's working?"
   },
   "welcomeIconBody": {
-    "message": "Osprey works quietly in the background. The icon is in the top corner of your browser (click the puzzle piece icon if you don't see it). You can click it to see that you are protected."
+    "message": "If you're reading this, Osprey is already silently working in the background. If you need to change your settings, or add a website to your exclusions, Osprey's icon can be found by clicking the puzzle-piece icon in the top-right corner of your browser."
   },
   "welcomeWarningPreviewAlt": {
     "message": "Example of the warning page"
   },
   "welcomeDoneButton": {
-    "message": "Got it"
-  },
-  "welcomeLearnMore": {
-    "message": "Learn more on our website"
+    "message": "Click to close this page"
   },
   "policyWarningTitle": {
     "message": "This site is blocked by your organization's policy"

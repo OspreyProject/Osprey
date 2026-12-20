@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "歡迎使用 Osprey"
   },
-  "welcomeIntro": {
-    "message": "Osprey 的保護已啟用。您不需要再做任何事。"
-  },
   "welcomeWhyHeading": {
     "message": "為什麼需要它？"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "它是如何運作的？"
   },
-  "welcomeHowStep1": {
-    "message": "像平常一樣使用網際網路。"
-  },
   "welcomeHowStep2": {
     "message": "如果您嘗試開啟危險的網站，Osprey 會攔截它，並改為顯示警告頁面。"
-  },
-  "welcomeHowStep3": {
-    "message": "按下「返回安全頁面」按鈕即可關閉危險網站。"
-  },
-  "welcomeSafeHeading": {
-    "message": "安全的網站不受影響"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey 只會在網站已知危險時介入。其他一切照常運作。"
   },
   "welcomeIconHeading": {
     "message": "Osprey 在哪裡？"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "知道了"
-  },
-  "welcomeLearnMore": {
-    "message": "在我們的網站上進一步了解"
   }
 }

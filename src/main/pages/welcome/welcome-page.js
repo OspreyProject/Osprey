@@ -56,16 +56,10 @@
         LangUtil.applyLogoAlt(document.getElementById('logoLight'));
 
         const translatedIds = [
-            'welcomeTitle',
-            'welcomeIntro',
             'welcomeWhyHeading',
             'welcomeWhyBody',
             'welcomeHowHeading',
-            'welcomeHowStep1',
             'welcomeHowStep2',
-            'welcomeHowStep3',
-            'welcomeSafeHeading',
-            'welcomeSafeBody',
             'welcomeIconHeading',
             'welcomeIconBody',
         ];
@@ -78,7 +72,6 @@
         setText('previewText', LangUtil.RECOMMENDATION);
         setText('previewBack', LangUtil.BACK_BUTTON);
         setText('doneButton', LangUtil.translate('welcomeDoneButton'));
-        setText('learnMoreLink', LangUtil.translate('welcomeLearnMore'));
 
         const preview = document.getElementById('warningPreview');
 

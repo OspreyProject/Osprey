@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Dobro došli u Osprey"
   },
-  "welcomeIntro": {
-    "message": "Zaštita Ospreya je aktivirana. Ne trebate ništa više učiniti."
-  },
   "welcomeWhyHeading": {
     "message": "Zašto mi ovo treba?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Kako radi?"
   },
-  "welcomeHowStep1": {
-    "message": "Koristite internet točno kao i uvijek."
-  },
   "welcomeHowStep2": {
     "message": "Ako pokušate otvoriti opasnu stranicu, Osprey je blokira i umjesto nje prikazuje stranicu upozorenja."
-  },
-  "welcomeHowStep3": {
-    "message": "Pritisnite gumb 'Natrag na sigurno' da biste zatvorili opasnu stranicu."
-  },
-  "welcomeSafeHeading": {
-    "message": "Sigurne stranice nisu pogođene"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey se uključuje samo kada je stranica poznata kao opasna. Sve ostalo radi normalno."
   },
   "welcomeIconHeading": {
     "message": "Gdje je Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Razumijem"
-  },
-  "welcomeLearnMore": {
-    "message": "Saznajte više na našoj web stranici"
   }
 }

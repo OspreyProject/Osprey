@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Osprey'e hoş geldiniz"
   },
-  "welcomeIntro": {
-    "message": "Osprey koruması etkinleştirildi. Başka bir şey yapmanıza gerek yok."
-  },
   "welcomeWhyHeading": {
     "message": "Buna neden ihtiyacım var?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Nasıl çalışır?"
   },
-  "welcomeHowStep1": {
-    "message": "İnterneti her zamanki gibi kullanın."
-  },
   "welcomeHowStep2": {
     "message": "Tehlikeli bir web sitesini açmaya çalışırsanız Osprey onu engeller ve bunun yerine bir uyarı sayfası gösterir."
-  },
-  "welcomeHowStep3": {
-    "message": "Tehlikeli web sitesini kapatmak için 'Güvenli yere dön' düğmesine basın."
-  },
-  "welcomeSafeHeading": {
-    "message": "Güvenli web siteleri etkilenmez"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey yalnızca bir sitenin tehlikeli olduğu bilindiğinde devreye girer. Diğer her şey normal şekilde çalışır."
   },
   "welcomeIconHeading": {
     "message": "Osprey nerede?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Anladım"
-  },
-  "welcomeLearnMore": {
-    "message": "Web sitemizden daha fazla bilgi edinin"
   }
 }

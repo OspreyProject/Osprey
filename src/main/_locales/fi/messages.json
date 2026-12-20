@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Tervetuloa Ospreyhin"
   },
-  "welcomeIntro": {
-    "message": "Ospreyn suojaus on käytössä. Sinun ei tarvitse tehdä mitään muuta."
-  },
   "welcomeWhyHeading": {
     "message": "Miksi tarvitsen tätä?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Miten se toimii?"
   },
-  "welcomeHowStep1": {
-    "message": "Käytä internetiä täsmälleen kuten aina."
-  },
   "welcomeHowStep2": {
     "message": "Jos yrität avata vaarallisen sivun, Osprey estää sen ja näyttää sen sijaan varoitussivun."
-  },
-  "welcomeHowStep3": {
-    "message": "Paina 'Takaisin turvaan' -painiketta sulkeaksesi vaarallisen sivun."
-  },
-  "welcomeSafeHeading": {
-    "message": "Turvalliset sivut eivät muutu"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey puuttuu asiaan vain, kun sivu tiedetään vaaralliseksi. Kaikki muu toimii normaalisti."
   },
   "welcomeIconHeading": {
     "message": "Missä Osprey on?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Selvä"
-  },
-  "welcomeLearnMore": {
-    "message": "Lue lisää verkkosivustoltamme"
   }
 }

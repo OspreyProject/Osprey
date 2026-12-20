@@ -57,13 +57,6 @@ html[data-theme="light"] .logo-light {
     display: block;
 }
 
-h1 {
-    font-size: 36px;
-    font-weight: 600;
-    text-align: center;
-    margin: 0 0 8px;
-}
-
 h2 {
     font-size: 24px;
     font-weight: 600;
@@ -74,19 +67,8 @@ p {
     margin: 0 0 12px;
 }
 
-.intro {
-    text-align: center;
-    color: var(--text-muted);
-    margin-bottom: 16px;
-}
-
-.steps {
-    margin: 0 0 20px;
-    padding-left: 28px;
-}
-
-.steps li {
-    margin-bottom: 8px;
+.how-body {
+    margin-bottom: 20px;
 }
 
 .preview {
@@ -143,17 +125,4 @@ p {
 
 .done-button:active {
     background-color: var(--accent-active);
-}
-
-.learn-more {
-    text-align: center;
-    font-size: 16px;
-}
-
-.learn-more a {
-    color: var(--accent-ink);
-}
-
-.learn-more a:hover {
-    color: var(--accent-ink-hover);
 }

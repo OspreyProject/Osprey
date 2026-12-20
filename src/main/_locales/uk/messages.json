@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Ласкаво просимо до Osprey"
   },
-  "welcomeIntro": {
-    "message": "Захист Osprey увімкнено. Більше нічого робити не потрібно."
-  },
   "welcomeWhyHeading": {
     "message": "Навіщо мені це?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Як це працює?"
   },
-  "welcomeHowStep1": {
-    "message": "Користуйтеся інтернетом так само, як завжди."
-  },
   "welcomeHowStep2": {
     "message": "Якщо ви спробуєте відкрити небезпечний сайт, Osprey заблокує його і натомість покаже сторінку з попередженням."
-  },
-  "welcomeHowStep3": {
-    "message": "Натисніть кнопку «Повернутися в безпечне місце», щоб закрити небезпечний сайт."
-  },
-  "welcomeSafeHeading": {
-    "message": "Безпечні сайти не зачіпаються"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey втручається лише тоді, коли сайт відомий як небезпечний. Усе інше працює як звичайно."
   },
   "welcomeIconHeading": {
     "message": "Де знаходиться Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Зрозуміло"
-  },
-  "welcomeLearnMore": {
-    "message": "Дізнайтеся більше на нашому сайті"
   }
 }

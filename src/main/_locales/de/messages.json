@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Willkommen bei Osprey"
   },
-  "welcomeIntro": {
-    "message": "Der Schutz von Osprey ist aktiviert. Sie müssen nichts weiter tun."
-  },
   "welcomeWhyHeading": {
     "message": "Warum brauche ich das?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Wie funktioniert es?"
   },
-  "welcomeHowStep1": {
-    "message": "Nutzen Sie das Internet genau wie immer."
-  },
   "welcomeHowStep2": {
     "message": "Wenn Sie eine gefährliche Webseite öffnen möchten, blockiert Osprey sie und zeigt stattdessen eine Warnseite an."
-  },
-  "welcomeHowStep3": {
-    "message": "Drücken Sie die Schaltfläche 'Zurück in Sicherheit', um die gefährliche Webseite zu schließen."
-  },
-  "welcomeSafeHeading": {
-    "message": "Sichere Webseiten sind nicht betroffen"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey greift nur ein, wenn eine Webseite als gefährlich bekannt ist. Alles andere funktioniert wie gewohnt."
   },
   "welcomeIconHeading": {
     "message": "Wo ist Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Verstanden"
-  },
-  "welcomeLearnMore": {
-    "message": "Mehr erfahren auf unserer Website"
   }
 }

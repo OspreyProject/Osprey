@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Välkommen till Osprey"
   },
-  "welcomeIntro": {
-    "message": "Ospreys skydd är aktiverat. Du behöver inte göra något mer."
-  },
   "welcomeWhyHeading": {
     "message": "Varför behöver jag detta?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Hur fungerar det?"
   },
-  "welcomeHowStep1": {
-    "message": "Använd internet precis som du alltid gör."
-  },
   "welcomeHowStep2": {
     "message": "Om du försöker öppna en farlig webbplats blockerar Osprey den och visar en varningssida i stället."
-  },
-  "welcomeHowStep3": {
-    "message": "Tryck på knappen 'Tillbaka till säkerhet' för att stänga den farliga webbplatsen."
-  },
-  "welcomeSafeHeading": {
-    "message": "Säkra webbplatser påverkas inte"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey ingriper bara när en webbplats är känd för att vara farlig. Allt annat fungerar som vanligt."
   },
   "welcomeIconHeading": {
     "message": "Var finns Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Jag förstår"
-  },
-  "welcomeLearnMore": {
-    "message": "Läs mer på vår webbplats"
   }
 }

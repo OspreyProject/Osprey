@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Üdvözli az Osprey"
   },
-  "welcomeIntro": {
-    "message": "Az Osprey védelme aktív. Nincs más teendője."
-  },
   "welcomeWhyHeading": {
     "message": "Miért van erre szükségem?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Hogyan működik?"
   },
-  "welcomeHowStep1": {
-    "message": "Használja az internetet pontosan úgy, ahogy eddig."
-  },
   "welcomeHowStep2": {
     "message": "Ha veszélyes weboldalt próbál megnyitni, az Osprey blokkolja, és helyette egy figyelmeztető oldalt mutat."
-  },
-  "welcomeHowStep3": {
-    "message": "Nyomja meg a 'Vissza a biztonságba' gombot a veszélyes weboldal bezárásához."
-  },
-  "welcomeSafeHeading": {
-    "message": "A biztonságos oldalakat nem érinti"
-  },
-  "welcomeSafeBody": {
-    "message": "Az Osprey csak akkor lép közbe, ha egy oldal ismerten veszélyes. Minden más a megszokott módon működik."
   },
   "welcomeIconHeading": {
     "message": "Hol van az Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Értem"
-  },
-  "welcomeLearnMore": {
-    "message": "További információ a weboldalunkon"
   }
 }

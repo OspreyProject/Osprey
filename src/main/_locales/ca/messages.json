@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Benvingut a Osprey"
   },
-  "welcomeIntro": {
-    "message": "La protecció d'Osprey està activada. No cal que feu res més."
-  },
   "welcomeWhyHeading": {
     "message": "Per què ho necessito?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Com funciona?"
   },
-  "welcomeHowStep1": {
-    "message": "Utilitzeu Internet exactament com sempre."
-  },
   "welcomeHowStep2": {
     "message": "Si intenteu obrir un lloc web perillós, Osprey el bloqueja i mostra una pàgina d'avís en el seu lloc."
-  },
-  "welcomeHowStep3": {
-    "message": "Premeu el botó 'Tornar a un lloc segur' per tancar el lloc web perillós."
-  },
-  "welcomeSafeHeading": {
-    "message": "Els llocs web segurs no es veuen afectats"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey només intervé quan se sap que un lloc web és perillós. Tota la resta funciona amb normalitat."
   },
   "welcomeIconHeading": {
     "message": "On és Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Entesos"
-  },
-  "welcomeLearnMore": {
-    "message": "Més informació al nostre lloc web"
   }
 }

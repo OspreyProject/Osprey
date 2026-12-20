@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Vítejte v Osprey"
   },
-  "welcomeIntro": {
-    "message": "Ochrana Osprey je aktivována. Nemusíte dělat nic dalšího."
-  },
   "welcomeWhyHeading": {
     "message": "Proč to potřebuji?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "Jak to funguje?"
   },
-  "welcomeHowStep1": {
-    "message": "Používejte internet přesně tak, jak jste zvyklí."
-  },
   "welcomeHowStep2": {
     "message": "Pokud se pokusíte otevřít nebezpečnou stránku, Osprey ji zablokuje a místo ní zobrazí varovnou stránku."
-  },
-  "welcomeHowStep3": {
-    "message": "Stiskněte tlačítko 'Zpět do bezpečí' a nebezpečná stránka se zavře."
-  },
-  "welcomeSafeHeading": {
-    "message": "Bezpečné stránky nejsou ovlivněny"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey zasáhne pouze tehdy, když je stránka známá jako nebezpečná. Vše ostatní funguje jako obvykle."
   },
   "welcomeIconHeading": {
     "message": "Kde je Osprey?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "Rozumím"
-  },
-  "welcomeLearnMore": {
-    "message": "Více informací na našem webu"
   }
 }

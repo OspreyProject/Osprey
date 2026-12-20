@@ -334,9 +334,6 @@
   "welcomeTitle": {
     "message": "Osprey에 오신 것을 환영합니다"
   },
-  "welcomeIntro": {
-    "message": "Osprey 보호가 활성화되었습니다. 더 이상 아무것도 할 필요가 없습니다."
-  },
   "welcomeWhyHeading": {
     "message": "왜 필요한가요?"
   },
@@ -346,20 +343,8 @@
   "welcomeHowHeading": {
     "message": "어떻게 작동하나요?"
   },
-  "welcomeHowStep1": {
-    "message": "평소처럼 인터넷을 사용하세요."
-  },
   "welcomeHowStep2": {
     "message": "위험한 웹사이트를 열려고 하면 Osprey가 이를 차단하고 대신 경고 페이지를 보여줍니다."
-  },
-  "welcomeHowStep3": {
-    "message": "'안전한 곳으로 돌아가기' 버튼을 누르면 위험한 웹사이트가 닫힙니다."
-  },
-  "welcomeSafeHeading": {
-    "message": "안전한 웹사이트에는 영향이 없습니다"
-  },
-  "welcomeSafeBody": {
-    "message": "Osprey는 위험하다고 알려진 웹사이트에만 개입합니다. 다른 모든 것은 평소처럼 작동합니다."
   },
   "welcomeIconHeading": {
     "message": "Osprey는 어디에 있나요?"
@@ -372,8 +357,5 @@
   },
   "welcomeDoneButton": {
     "message": "알겠습니다"
-  },
-  "welcomeLearnMore": {
-    "message": "웹사이트에서 자세히 알아보기"
   }
 }
