@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "zh-TW"
+  },
   "extensionName": {
     "message": "Osprey：瀏覽器保護"
   },

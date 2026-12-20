@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "ko"
+  },
   "extensionName": {
     "message": "Osprey: 브라우저 보호"
   },

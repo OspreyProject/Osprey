@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "sv"
+  },
   "extensionName": {
     "message": "Osprey: Webbläsarskydd"
   },

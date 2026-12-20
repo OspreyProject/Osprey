@@ -99,7 +99,8 @@ html, body {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-label);
-    padding: 14px 0 0 16px;
+    padding-block: 14px 0;
+    padding-inline: 16px 0;
     max-width: 860px;
     margin: 0 auto;
 }
@@ -212,6 +213,16 @@ html, body {
 .url-value,
 #url {
     word-break: break-all;
+    /* Web addresses always read left to right. Without this, a right-to-left page moves
+       neutral characters such as a trailing "/" to the wrong end ("/https://example.com"). */
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* Still line the address up with the other right-aligned values on a right-to-left page. */
+html[dir="rtl"] .url-value,
+html[dir="rtl"] #url {
+    text-align: right;
 }
 
 .provider-detail {

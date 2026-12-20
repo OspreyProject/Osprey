@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "tr"
+  },
   "extensionName": {
     "message": "Osprey: Tarayıcı Koruması"
   },

@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "da"
+  },
   "extensionName": {
     "message": "Osprey: Browserbeskyttelse"
   },

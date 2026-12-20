@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "ja"
+  },
   "extensionName": {
     "message": "Osprey: ブラウザ保護"
   },

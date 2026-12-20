@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "hr"
+  },
   "extensionName": {
     "message": "Osprey: Zaštita preglednika"
   },

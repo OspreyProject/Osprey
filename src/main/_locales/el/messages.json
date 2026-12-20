@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "el"
+  },
   "extensionName": {
     "message": "Osprey: Προστασία προγράμματος περιήγησης"
   },

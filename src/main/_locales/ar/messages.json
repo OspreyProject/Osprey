@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "ar"
+  },
   "extensionName": {
     "message": "Osprey: حماية المتصفح"
   },

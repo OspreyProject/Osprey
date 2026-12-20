@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "ro"
+  },
   "extensionName": {
     "message": "Osprey: Protecția browserului"
   },

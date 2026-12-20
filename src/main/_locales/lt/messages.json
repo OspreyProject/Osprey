@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "lt"
+  },
   "extensionName": {
     "message": "Osprey: naršyklės apsauga"
   },

@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "uk"
+  },
   "extensionName": {
     "message": "Osprey: Захист браузера"
   },

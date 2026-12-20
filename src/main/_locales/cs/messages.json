@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "cs"
+  },
   "extensionName": {
     "message": "Osprey: Ochrana prohlížeče"
   },

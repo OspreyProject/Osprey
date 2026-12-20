@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "nl"
+  },
   "extensionName": {
     "message": "Osprey: Browserbeveiliging"
   },

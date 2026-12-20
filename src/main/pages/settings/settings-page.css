@@ -103,15 +103,16 @@ html, body {
     align-self: center;
     width: 1.8rem;
     height: 1.8rem;
-    margin-right: 8px;
+    margin-inline-end: 8px;
     position: relative;
     z-index: 1;
 }
 
-/* The first button pushes both to the right edge, with the theme toggle last. */
+/* The first button pushes both to the right edge, with the theme toggle last. The
+   header stays left to right in every language (see theme.css). */
 .banner .welcome-button {
-    margin-left: auto;
-    margin-right: 2px;
+    margin-inline-start: auto;
+    margin-inline-end: 2px;
 }
 
 /* 16px so it renders at 20px (matching the website) under the 1.25 body zoom */
@@ -131,7 +132,7 @@ html, body {
 
 .settings-nav {
     position: absolute;
-    left: 14px;
+    inset-inline-start: 14px;
     top: 18px;
     width: 164px;
     display: flex;
@@ -141,7 +142,7 @@ html, body {
 
 .nav-item {
     font-family: 'Segoe UI', system-ui, sans-serif;
-    text-align: left;
+    text-align: start;
     font-size: 13px;
     font-weight: 500;
     color: var(--text-muted);
@@ -187,7 +188,8 @@ html, body {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-label);
-    margin: 0 0 10px 2px;
+    margin-block: 0 10px;
+    margin-inline: 2px 0;
 }
 
 /* --------------------------------------------------
@@ -602,7 +604,7 @@ html, body {
 .toast-container {
     position: fixed;
     top: 16px;
-    right: 16px;
+    inset-inline-end: 16px;
     z-index: 9999;
     display: flex;
     flex-direction: column;
@@ -629,6 +631,11 @@ html, body {
 .toast-notification.toast-visible {
     opacity: 1;
     transform: translateX(0);
+}
+
+/* Toasts sit at the left edge in right-to-left languages, so they slide in from that side. */
+html[dir="rtl"] .toast-notification:not(.toast-visible) {
+    transform: translateX(-24px);
 }
 
 .toast-notification.toast-success {
@@ -669,12 +676,12 @@ html, body {
 }
 
 .password-field-wrap .field-input {
-    padding-right: 34px;
+    padding-inline-end: 34px;
 }
 
 .password-reveal-btn {
     position: absolute;
-    right: 6px;
+    inset-inline-end: 6px;
     top: 50%;
     transform: translateY(-50%);
     background: none;
@@ -725,7 +732,8 @@ html, body {
 
 .provider-section,
 .providers-label {
-    margin: 0 0 10px 2px;
+    margin-block: 0 10px;
+    margin-inline: 2px 0;
 }
 
 .provider-list-inner {
@@ -868,7 +876,8 @@ html, body {
     gap: 10px;
     background-color: var(--surface);
     border-radius: 6px;
-    padding: 8px 10px 8px 12px;
+    padding-block: 8px;
+    padding-inline: 12px 10px;
 }
 
 .excl-row-host {
@@ -876,6 +885,14 @@ html, body {
     font-size: 13px;
     color: var(--text-bright);
     word-break: break-all;
+    /* Hostnames always read left to right, so "*.example.com" keeps its "*." in front
+       on a right-to-left page. */
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .excl-row-host {
+    text-align: right;
 }
 
 .excl-row-remove {
@@ -966,7 +983,7 @@ html, body {
 
 .excl-temp-badge {
     flex-shrink: 0;
-    margin-left: auto;
+    margin-inline-start: auto;
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -1046,7 +1063,7 @@ html, body {
 
     .settings-nav {
         position: static;
-        left: auto;
+        inset-inline-start: auto;
         top: auto;
         width: auto;
         flex-direction: row;

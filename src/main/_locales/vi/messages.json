@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "vi"
+  },
   "extensionName": {
     "message": "Osprey: Bảo vệ trình duyệt"
   },

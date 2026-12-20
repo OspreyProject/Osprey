@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "pl"
+  },
   "extensionName": {
     "message": "Osprey: Ochrona przeglądarki"
   },

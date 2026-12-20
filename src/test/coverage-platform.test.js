@@ -402,6 +402,23 @@ test('lang-util returns keys unchanged when no i18n API is available', () => {
     assert.equal(langUtil.translate('anything', ['sub']), 'anything');
 });
 
+test('lang-util leaves the page language alone when the translation names no valid language', () => {
+    for (const getMessage of [() => '', key => (key === 'languageCode' ? 'not a tag' : `T:${key}`)]) {
+        const documentElement = {lang: 'en', dir: ''};
+        const context = vm.createContext({
+            console, document: {documentElement},
+            OspreyBrowserAPI: {api: {i18n: {getMessage}}},
+        });
+        load(context, 'shared/lang-util.js');
+        assert.deepEqual({...documentElement}, {lang: 'en', dir: ''});
+    }
+});
+
+test('lang-util loads without a document, as in the background service worker', () => {
+    const {langUtil} = loadLangUtil(key => (key === 'languageCode' ? 'ar' : `T:${key}`));
+    assert.equal(langUtil.TITLE, 'T:extensionName');
+});
+
 test('lang-util applies the logo alt text and manages the warning-message override', () => {
     const {langUtil} = loadLangUtil(key => `T:${key}`);
     const element = {alt: ''};

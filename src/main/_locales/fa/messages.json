@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "fa"
+  },
   "extensionName": {
     "message": "Osprey: محافظت مرورگر"
   },

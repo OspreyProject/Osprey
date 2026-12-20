@@ -191,6 +191,20 @@ html[data-theme="light"] {
 }
 
 /* --------------------------------------------------
+   Page header in right-to-left languages
+
+   The header keeps its left-to-right layout (logo on the left, buttons on the
+   right) in every language; only the centered title reads right to left.
+-------------------------------------------------- */
+html[dir="rtl"] .banner {
+    direction: ltr;
+}
+
+html[dir="rtl"] .banner-text-group {
+    direction: rtl;
+}
+
+/* --------------------------------------------------
    Theme toggle
 
    One button holding both icons. Which one shows is decided in CSS off

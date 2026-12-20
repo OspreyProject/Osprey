@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "th"
+  },
   "extensionName": {
     "message": "Osprey: การป้องกันเบราว์เซอร์"
   },

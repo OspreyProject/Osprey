@@ -1,4 +1,7 @@
 {
+  "languageCode": {
+    "message": "no"
+  },
   "extensionName": {
     "message": "Osprey: Nettleserbeskyttelse"
   },

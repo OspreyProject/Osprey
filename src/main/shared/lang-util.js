@@ -37,6 +37,20 @@
         }
     };
 
+    // Pages ship with <html lang="en">. Label them with the language of the translation
+    // actually shown (not the browser's own language, which may have no translation) so
+    // screen readers pronounce it correctly and right-to-left languages lay out that way.
+    // Leaves the page alone when there is no document (the background service worker) or
+    // the translation names no valid tag.
+    const RTL_LANGUAGES = new Set(['ar', 'fa', 'he', 'ur']);
+    const root = globalThis.document?.documentElement;
+    const languageCode = msg('languageCode');
+
+    if (root && /^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(languageCode)) {
+        root.lang = languageCode;
+        root.dir = RTL_LANGUAGES.has(languageCode.split('-')[0]) ? 'rtl' : 'ltr';
+    }
+
     const staticKeys = {
         TITLE: 'extensionName',
         LOGO_ALT: 'logoAlt',
