@@ -76,6 +76,8 @@ html, body {
     right: 0;
     top: 0;
     bottom: 0;
+    /* Keeps the centered title clear of the 50px logo on both sides, so it stays centered. */
+    padding-inline: 56px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -88,6 +90,10 @@ html, body {
     font-weight: 700;
     text-shadow: var(--banner-text-shadow);
     padding: 8px 0;
+    /* One line only: warning-page.js hides the title when it does not fit. */
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 /* --------------------------------------------------

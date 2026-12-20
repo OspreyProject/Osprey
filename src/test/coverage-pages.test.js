@@ -713,6 +713,16 @@ const loadWarning = (options = {}) => {
         return elements.get(id);
     };
 
+    // Models header layout: a hidden title has no width, and its text needs 10px per character.
+    if (options.bannerAvailableWidth !== undefined) {
+        const title = makeElement();
+        title.availableWidth = options.bannerAvailableWidth;
+        const textWidth = () => title.hidden ? 0 : String(title.textContent).length * 10;
+        Object.defineProperty(title, 'clientWidth', {get: () => Math.min(title.availableWidth, textWidth())});
+        Object.defineProperty(title, 'scrollWidth', {get: textWidth});
+        elements.set('.bannerText', title);
+    }
+
     const document = {
         URL: options.url ?? warningUrl(options),
         title: options.title ?? '',
@@ -1461,6 +1471,32 @@ test('warning page tolerates counter ports that fail or are unavailable', async 
         assert.equal(noPort.get('reportedBySuffix').textContent, '');
         assert.equal(noPort.isShown('continueButton'), true);
     }
+});
+
+test('warning page hides the header title while it does not fit on one line', async () => {
+    // A narrow phone: the default title fits, but the organization's longer name does not.
+    const fixture = loadWarning({bannerAvailableWidth: 120, app: {brandName: 'Acme Security Operations'}});
+    const title = fixture.get('.bannerText');
+    await settle();
+    assert.equal(title.textContent, 'Acme Security Operations');
+    assert.equal(title.hidden, true);
+
+    // The window widens enough for the title.
+    title.availableWidth = 300;
+    fixture.fireWindow('resize');
+    assert.equal(title.hidden, false);
+
+    // And narrows again.
+    title.availableWidth = 200;
+    fixture.fireWindow('resize');
+    assert.equal(title.hidden, true);
+    assert.equal(fixture.windowListeners.filter(entry => entry.name === 'resize').length, 1);
+
+    // The default title is short enough to show at the same width.
+    const unbranded = loadWarning({bannerAvailableWidth: 120});
+    await settle();
+    assert.equal(unbranded.get('.bannerText').textContent, 'TITLE');
+    assert.equal(unbranded.get('.bannerText').hidden, false);
 });
 
 test('warning page works when optional elements are missing', async () => {

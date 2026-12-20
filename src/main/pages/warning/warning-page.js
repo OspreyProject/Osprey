@@ -48,6 +48,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
     let actionInFlight = false;
     let isInitialized = false;
     let revealed = false;
+    let boundBannerTitle = null;
 
     const revealPage = () => {
         if (revealed) {
@@ -498,12 +499,36 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         }
     }
 
+    // The header title is one line centered beside the logo. When it does not fit (a narrow
+    // phone, a long translation or organization name), hide it rather than let it run under
+    // the logo. Show it first so it can be measured, since a hidden title has no width.
+    function fitBannerTitle(title) {
+        title.hidden = false;
+        title.hidden = title.scrollWidth > title.clientWidth;
+    }
+
+    function setBannerTitle(text) {
+        const title = document.querySelector('.bannerText');
+
+        if (!title) {
+            return;
+        }
+
+        setTextContent(title, text);
+        fitBannerTitle(title);
+
+        if (title !== boundBannerTitle) {
+            boundBannerTitle = title;
+            globalThis.addEventListener('resize', () => fitBannerTitle(title), {passive: true});
+        }
+    }
+
     function localizePage() {
         if (document.title !== LangUtil.WARNING_PROSE) {
             document.title = LangUtil.WARNING_PROSE;
         }
 
-        setTextContent(document.querySelector('.bannerText'), LangUtil.TITLE);
+        setBannerTitle(LangUtil.TITLE);
 
         for (let i = 0, len = domElementIDs.length; i < len; i++) {
             const id = domElementIDs[i];
@@ -849,7 +874,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         const productName = typeof app.brandName === 'string' ? app.brandName.trim() : '';
 
         if (productName) {
-            setTextContent(document.querySelector('.bannerText'), productName);
+            setBannerTitle(productName);
 
             if (domElements.logo) {
                 domElements.logo.alt = productName;
