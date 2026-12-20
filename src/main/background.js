@@ -649,15 +649,16 @@ if (typeof importScripts === 'function') {
 
     const popupPath = 'pages/popup/popup-page.html';
 
-    // While policy hides the provider controls, the popup closes itself, but only after it has loaded
-    // its state, so the browser draws it for a frame first. Taking the popup off the toolbar button
-    // keeps the click from opening anything. Updates run one at a time, so an older policy read cannot
-    // undo a newer one. A read that fails keeps the current popup; the update never rejects.
+    // The manifest sets no popup: at browser startup the managed policy read can take a while, and a
+    // popup opened meanwhile would sit unfilled. The popup is set here once policy says it is shown.
+    // While policy hides the provider controls it stays off, so the click opens nothing. Updates run
+    // one at a time, so an older policy read cannot undo a newer one. A read that fails sets the popup,
+    // which closes itself when policy hides it; the update never rejects and resolves to the popup set.
     let popupUpdateQueue = Promise.resolve();
 
     const applyActionPopup = async api => {
         if (typeof api.action?.setPopup !== 'function') {
-            return;
+            return null;
         }
 
         let hidden;
@@ -667,19 +668,41 @@ if (typeof importScripts === 'function') {
             hidden = Boolean(result?.effectiveState?.app?.hideProviderControls);
         } catch (error) {
             console.error('Failed to resolve whether the popup is hidden', error);
-            return;
+            hidden = false;
         }
 
+        const popup = hidden ? '' : popupPath;
+
         try {
-            await api.action.setPopup({popup: hidden ? '' : popupPath});
+            await api.action.setPopup({popup});
+            return popup;
         } catch (error) {
             console.error('Failed to update the toolbar popup', error);
+            return null;
         }
     };
 
     const syncActionPopup = api => {
         popupUpdateQueue = popupUpdateQueue.then(() => applyActionPopup(api));
         return popupUpdateQueue;
+    };
+
+    // A click only reaches here while no popup is set: before the first policy read finishes, or while
+    // policy hides the popup. Once the read says it is shown, open it for this click (Chrome 127+).
+    const registerActionClickListener = api => {
+        api.action?.onClicked?.addListener(() => {
+            syncActionPopup(api).then(async popup => {
+                if (popup !== popupPath || typeof api.action.openPopup !== 'function') {
+                    return;
+                }
+
+                try {
+                    await api.action.openPopup();
+                } catch (error) {
+                    console.error('Failed to open the toolbar popup', error);
+                }
+            });
+        });
     };
 
     // HideProviderControls comes from managed policy or the signed remote config.
@@ -722,6 +745,7 @@ if (typeof importScripts === 'function') {
         registerReportingPolicyListener(api);
         registerRemoteConfigPolicyListener(api);
         registerPopupPolicyListener(api);
+        registerActionClickListener(api);
         navigationService.register();
 
         syncActionPopup(api).then(() => {

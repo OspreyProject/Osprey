@@ -13,8 +13,7 @@
       "16": "assets/osprey/icon16.png",
       "24": "assets/osprey/icon24.png",
       "32": "assets/osprey/icon32.png"
-    },
-    "default_popup": "pages/popup/popup-page.html"
+    }
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"

@@ -1715,6 +1715,8 @@ const backgroundHarness = (options = {}) => {
             setPopup: async details => {
                 popups.push(plain(details));
             },
+            openPopup: resolving('openPopup'),
+            onClicked: event('actionClicked'),
         },
         runtime: {
             id: 'osprey',
@@ -1882,7 +1884,8 @@ test('background bootstrap stops after three failed script imports', () => {
 test('a fresh browser session schedules alarms, refreshes config and reports right away', async () => {
     const h = await started();
     assert.deepEqual(h.logs.debug, ['Environment lacks importScripts; relying on HTML document script loading']);
-    assert.deepEqual(Object.keys(h.listeners).sort(), ['alarm', 'connect', 'installed', 'message', 'removed', 'storageChanged']);
+    assert.deepEqual(Object.keys(h.listeners).sort(),
+        ['actionClicked', 'alarm', 'connect', 'installed', 'message', 'removed', 'storageChanged']);
     assert.equal(h.listeners.alarm.length, 2);
     assert.equal(h.named('navigation.register').length, 1);
     assert.deepEqual(h.named('storageSet'), [
@@ -2453,9 +2456,9 @@ test('the toolbar button opens no popup while policy hides the provider controls
     assert.deepEqual(h.popups, []);
 });
 
-test('the toolbar popup stays when its policy cannot be read or set', async () => {
+test('the toolbar popup is still set when its policy cannot be read, and a failed set is logged', async () => {
     const unreadable = await started({services: {policy: {applyToState: rejecting('storage busy')}}});
-    assert.deepEqual(unreadable.popups, []);
+    assert.deepEqual(unreadable.popups, [{popup: 'pages/popup/popup-page.html'}]);
     assert.deepEqual(unreadable.logs.error, ['Failed to resolve whether the popup is hidden']);
 
     const unsettable = await started({services: {policy: {applyToState: async () => ({effectiveState: null})}}});
@@ -2465,10 +2468,59 @@ test('the toolbar popup stays when its policy cannot be read or set', async () =
     await settle();
     assert.deepEqual(unsettable.logs.error, ['Failed to update the toolbar popup']);
 
-    // A browser without the action API keeps its manifest popup.
+    // A browser without the action API skips the update.
     const noAction = await started({services: {policy: {applyToState: rejecting('never read')}}});
     delete noAction.api.action;
     noAction.fire('storageChanged', {}, 'managed');
     await settle();
     assert.deepEqual(noAction.logs.error, ['Failed to resolve whether the popup is hidden']);
+});
+
+test('the toolbar button opens nothing until policy says whether the popup is hidden', async () => {
+    // At browser startup the managed policy read can wait; a manifest popup would open unfilled meanwhile.
+    const manifest = JSON.parse(readFileSync(path.join(main, 'manifest.json'), 'utf8'));
+    assert.equal(manifest.action.default_popup, undefined);
+
+    const policyRead = deferred();
+    const h = backgroundHarness({services: {policy: {applyToState: () => policyRead.promise}}});
+    h.start();
+    await settle();
+    assert.deepEqual(h.popups, []);
+
+    // A click before the read finishes waits for it, then opens the popup only if policy shows it.
+    h.fire('actionClicked', {id: 1});
+    await settle();
+    assert.deepEqual(h.named('openPopup'), []);
+    policyRead.resolve({effectiveState: {app: {hideProviderControls: false}}});
+    await settle();
+    assert.deepEqual(h.popups.at(-1), {popup: 'pages/popup/popup-page.html'});
+    assert.equal(h.named('openPopup').length, 1);
+});
+
+test('a toolbar click opens nothing while policy hides the provider controls', async () => {
+    const h = await started({
+        services: {policy: {applyToState: async () => ({effectiveState: {app: {hideProviderControls: true}}})}},
+    });
+    h.fire('actionClicked', {id: 1});
+    await settle();
+    assert.deepEqual(h.popups, [{popup: ''}, {popup: ''}]);
+    assert.deepEqual(h.named('openPopup'), []);
+});
+
+test('the toolbar popup falls back to the popup page when policy cannot be read, and logs a refused open', async () => {
+    const h = await started({services: {policy: {applyToState: rejecting('storage busy')}}});
+    // The popup page closes itself if policy hides it, so a failed read must not leave the button dead.
+    assert.deepEqual(h.popups, [{popup: 'pages/popup/popup-page.html'}]);
+
+    h.api.action.openPopup = rejecting('no user gesture');
+    h.fire('actionClicked', {id: 1});
+    await settle();
+    assert.ok(h.logs.error.includes('Failed to open the toolbar popup'));
+
+    // A browser without openPopup leaves the click to the popup set for the next one.
+    delete h.api.action.openPopup;
+    h.logs.error.length = 0;
+    h.fire('actionClicked', {id: 1});
+    await settle();
+    assert.deepEqual(h.logs.error, ['Failed to resolve whether the popup is hidden']);
 });
