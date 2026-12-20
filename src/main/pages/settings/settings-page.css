@@ -225,6 +225,11 @@ html, body {
     cursor: pointer;
 }
 
+/* Shown but unusable while the card cannot expand (disable-all, commercial disable). */
+.expand-arrow:disabled {
+    cursor: not-allowed;
+}
+
 .provider-item.expanded .expand-arrow {
     transform: rotate(180deg);
 }

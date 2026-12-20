@@ -950,7 +950,9 @@ test('disable-all gates expansion on the card being enabled', () => {
     const {header, toggle, expand} = parts(item);
 
     assert.equal(item.dataset.expandGate, 'enabled');
-    assert.equal(expand.hidden, true);
+    // The arrow stays in place (so the row does not shift) but cannot be used.
+    assert.equal(expand.hidden, false);
+    assert.equal(expand.disabled, true);
     assert.equal(expand.getAttribute('aria-expanded'), 'false');
     assert.ok(toggle.classList.contains('disabled'));
 
@@ -958,11 +960,12 @@ test('disable-all gates expansion on the card being enabled', () => {
     header.fire('click');
     assert.ok(item.classList.contains('expanded'));
 
-    // Once the toggle shows off, a header click collapses and hides the arrow instead.
+    // Once the toggle shows off, a header click collapses the card and leaves the arrow disabled.
     toggle.classList.remove('on');
     header.fire('click');
     assert.ok(!item.classList.contains('expanded'));
-    assert.equal(expand.hidden, true);
+    assert.equal(expand.hidden, false);
+    assert.equal(expand.disabled, true);
 
     // A gated card whose header lost its toggle counts as enabled.
     toggle.remove();
@@ -993,7 +996,8 @@ test('commercially disabled card turns off, explains why, and cannot expand', ()
     assert.equal(item.dataset.expandGate, 'enabled');
     assert.ok(toggle.classList.contains('off'));
     assert.equal(toggle.getAttribute('aria-checked'), 'false');
-    assert.equal(expand.hidden, true);
+    assert.equal(expand.hidden, false);
+    assert.equal(expand.disabled, true);
 });
 
 test('direct card renders the API key field, links, and a disabled apply button', () => {
@@ -1202,7 +1206,8 @@ test('direct card under disable-all or commercial disable locks fields and gates
     const master = card.buildProviderCard(direct(), {enabled: true, apiKey: 'k'},
         {effectiveState: {app: {disableAllProviders: true}}});
     assert.equal(master.dataset.expandGate, 'enabled');
-    assert.equal(master.querySelector('.expand-arrow').hidden, true);
+    assert.equal(master.querySelector('.expand-arrow').hidden, false);
+    assert.equal(master.querySelector('.expand-arrow').disabled, true);
     assert.equal(master.querySelector('.field-input').disabled, true);
 
     const commercial = card.buildProviderCard(direct(), {enabled: true, apiKey: 'k'},

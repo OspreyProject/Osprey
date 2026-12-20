@@ -248,7 +248,7 @@ globalThis.OspreyProviderList = (() => {
         if (document.activeElement !== target && focus.id !== null) {
             const expandButton = scope.querySelector('.expand-arrow');
 
-            if (expandButton && !expandButton.hidden) {
+            if (expandButton && !expandButton.disabled) {
                 expandButton.focus();
             }
         }
@@ -259,7 +259,7 @@ globalThis.OspreyProviderList = (() => {
             const expandButton = item.querySelector('.expand-arrow');
 
             // A card the new state no longer lets expand (disable-all, commercial disable) stays closed.
-            if (expandedIds.has(item.dataset.id) && expandButton && !expandButton.hidden) {
+            if (expandedIds.has(item.dataset.id) && expandButton && !expandButton.disabled) {
                 item.classList.add('expanded');
                 expandButton.setAttribute('aria-expanded', 'true');
             }

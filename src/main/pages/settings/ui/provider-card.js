@@ -127,8 +127,9 @@ globalThis.OspreyProviderCard = (() => {
             item.classList.remove('expanded');
         }
 
+        // The arrow stays in place when the card cannot expand, so the row does not shift.
         if (expandButton) {
-            expandButton.hidden = !expandable;
+            expandButton.disabled = !expandable;
 
             if (!expandable) {
                 expandButton.setAttribute('aria-expanded', 'false');
