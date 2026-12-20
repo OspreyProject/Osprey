@@ -28,7 +28,6 @@ html, body {
     font-weight: 400;
     background-color: var(--bg);
     color: var(--text);
-    min-width: 480px;
 }
 
 @supports (zoom: 1.25) {
@@ -72,6 +71,8 @@ html, body {
     right: 0;
     top: 0;
     bottom: 0;
+    /* Keeps the centered title clear of the logo (50px) and the two header buttons (about 68px). */
+    padding-inline: 70px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -84,6 +85,10 @@ html, body {
     font-size: 16px;
     font-weight: 700;
     padding: 8px 0;
+    /* One line only: settings-controller.js hides the title when it does not fit. */
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .bannerText {
@@ -787,6 +792,7 @@ html[dir="rtl"] .toast-notification:not(.toast-visible) {
 
 .reset-footer-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
 }

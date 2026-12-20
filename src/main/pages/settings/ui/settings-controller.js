@@ -30,6 +30,7 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
 
     let cachedExtensionVersion = null;
     let boundWelcomeButton = null;
+    let boundBannerHeading = null;
     let isInitialized = false;
     let activePage = defaultPage;
     let currentRuntime = null;
@@ -52,6 +53,30 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
         }
     }
 
+    // The header title is one line centered between the logo and the header buttons. When it
+    // does not fit (a narrow phone, a long translation), hide it rather than let it run under
+    // them. Show it first so it can be measured, since a hidden heading has no width.
+    function fitBannerTitle(heading) {
+        heading.hidden = false;
+        heading.hidden = heading.scrollWidth > heading.clientWidth;
+    }
+
+    function bindBannerTitleFit() {
+        const heading = document.querySelector('.banner-heading');
+
+        if (heading === null) {
+            return;
+        }
+
+        fitBannerTitle(heading);
+
+        // initFooter runs again after a dispose and re-initialize; keep one resize listener.
+        if (heading !== boundBannerHeading) {
+            boundBannerHeading = heading;
+            globalThis.addEventListener('resize', () => fitBannerTitle(heading), {passive: true});
+        }
+    }
+
     function initFooter() {
         if (cachedExtensionVersion === null) {
             cachedExtensionVersion = browserAPI.api?.runtime.getManifest().version || '';
@@ -60,6 +85,7 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
         document.title = LangUtil.SETTINGS_TITLE;
         setTextById('version', cachedExtensionVersion);
         setTextBySelector('.bannerText', LangUtil.TITLE);
+        bindBannerTitleFit();
 
         const themeToggle = document.getElementById('themeToggle');
 

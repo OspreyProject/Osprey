@@ -1240,8 +1240,18 @@ const createController = ({
         pages[page].dataset.page = page;
     }
 
+    const windowListeners = [];
+
     if (withFooter) {
         addElement(document, 'span', 'version');
+        // Models layout: a hidden heading has no width, and its text needs textWidth pixels.
+        const heading = addElement(document, 'h1', null, 'banner-heading');
+        heading.availableWidth = 400;
+        heading.textWidth = 200;
+        Object.defineProperty(heading, 'clientWidth', {
+            get: () => heading.hidden ? 0 : Math.min(heading.availableWidth, heading.textWidth),
+        });
+        Object.defineProperty(heading, 'scrollWidth', {get: () => heading.hidden ? 0 : heading.textWidth});
         addElement(document, 'span', null, 'bannerText');
         addElement(document, 'button', 'welcomeButton');
         addElement(document, 'button', 'themeToggle');
@@ -1256,6 +1266,7 @@ const createController = ({
         return runtime;
     });
     const extra = {
+        addEventListener: (type, listener) => windowListeners.push({type, listener}),
         OspreyBrowserAPI: {api: api === undefined ? {runtime: {getManifest: () => ({version: '1.2.3'})}} : api, ...browser},
         OspreyProviderList: {render: (state, runtime) => calls.providers.push([state, runtime])},
         OspreyProviderRuntimeFactory: {createRuntime: options => fixture.createRuntime(options)},
@@ -1282,7 +1293,7 @@ const createController = ({
     }
     const {context, logs} = createBaseContext(document, extra);
     load(context, 'pages/settings/ui/settings-controller.js');
-    Object.assign(fixture, {context, logs, controller: context.SettingsSingleton});
+    Object.assign(fixture, {context, logs, windowListeners, controller: context.SettingsSingleton});
     fixture.navButton = page => nav.querySelectorAll('.nav-item').find(button => button.dataset.page === page);
     fixture.visiblePages = () => Object.keys(pages).filter(page => !pages[page].hidden);
     return fixture;
@@ -1322,6 +1333,35 @@ test('initializing builds the navigation, shows the providers page, and fills th
     await settle();
     assert.equal(fixture.nav.querySelectorAll('.nav-item').length, 3);
     assert.equal(fixture.runtimes.length, 1);
+});
+
+test('the header title is hidden while it does not fit on one line, and comes back when it does', async () => {
+    const fixture = createController();
+    const heading = fixture.document.querySelector('.banner-heading');
+    const resize = () => fixture.windowListeners.filter(entry => entry.type === 'resize')
+        .forEach(entry => entry.listener());
+
+    // A narrow phone: the title needs more room than the header leaves between the logo and buttons.
+    heading.availableWidth = 120;
+    fixture.controller.initialize();
+    await settle();
+    assert.equal(heading.hidden, true);
+
+    // The window widens enough for the title.
+    heading.availableWidth = 400;
+    resize();
+    assert.equal(heading.hidden, false);
+
+    // And narrows again.
+    heading.availableWidth = 150;
+    resize();
+    assert.equal(heading.hidden, true);
+
+    // Initializing again after a dispose does not add a second resize listener.
+    fixture.controller.dispose();
+    fixture.controller.initialize();
+    await settle();
+    assert.equal(fixture.windowListeners.filter(entry => entry.type === 'resize').length, 1);
 });
 
 test('the help button reopens the welcome page in a new tab', async () => {
