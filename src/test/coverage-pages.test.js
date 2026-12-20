@@ -723,6 +723,17 @@ const loadWarning = (options = {}) => {
         elements.set('.bannerText', title);
     }
 
+    // Models a wrapped heading under the page's 1.25 zoom: its box is 300 CSS px wide, and each
+    // line's [left, right] extent is in viewport px.
+    if (options.warningTitleLines !== undefined) {
+        const heading = makeElement('h1');
+        heading.style = {width: ''};
+        heading.lines = options.warningTitleLines;
+        heading.clientWidth = 300;
+        heading.getBoundingClientRect = () => ({width: heading.clientWidth * 1.25});
+        elements.set('warningTitle', heading);
+    }
+
     const document = {
         URL: options.url ?? warningUrl(options),
         title: options.title ?? '',
@@ -735,6 +746,18 @@ const loadWarning = (options = {}) => {
         createTextNode: text => ({textContent: text}),
         addEventListener: (name, fn, opts) => documentListeners.push({name, fn, opts}),
     };
+
+    if (options.warningTitleLines !== undefined) {
+        document.createRange = () => {
+            let node = null;
+            return {
+                selectNodeContents: target => {
+                    node = target;
+                },
+                getClientRects: () => node.lines.map(([left, right]) => ({left, right})),
+            };
+        };
+    }
 
     const createPort = () => {
         const port = {
@@ -1490,13 +1513,39 @@ test('warning page hides the header title while it does not fit on one line', as
     title.availableWidth = 200;
     fixture.fireWindow('resize');
     assert.equal(title.hidden, true);
-    assert.equal(fixture.windowListeners.filter(entry => entry.name === 'resize').length, 1);
+    // One resize listener for the header title (set twice) and one for the warning heading.
+    assert.equal(fixture.windowListeners.filter(entry => entry.name === 'resize').length, 2);
 
     // The default title is short enough to show at the same width.
     const unbranded = loadWarning({bannerAvailableWidth: 120});
     await settle();
     assert.equal(unbranded.get('.bannerText').textContent, 'TITLE');
     assert.equal(unbranded.get('.bannerText').hidden, false);
+});
+
+test('warning page narrows a wrapped heading to its longest line so the icon beside it stays centered', async () => {
+    // Two lines: the longest runs 150 viewport px, which is 120 CSS px under the zoom, plus 1px
+    // so rounding cannot wrap it again.
+    const fixture = loadWarning({warningTitleLines: [[10, 160], [10, 100]]});
+    const heading = fixture.get('warningTitle');
+    await settle();
+    assert.equal(heading.textContent, 'WARNING_TITLE');
+    assert.equal(heading.style.width, '121px');
+
+    // The window widens and the heading fits on one line: its box keeps its natural width.
+    heading.lines = [[10, 200]];
+    fixture.fireWindow('resize');
+    assert.equal(heading.style.width, '');
+
+    // And narrows again.
+    heading.lines = [[10, 135], [10, 60]];
+    fixture.fireWindow('resize');
+    assert.equal(heading.style.width, '101px');
+
+    // A heading that is not laid out (no width) is left alone.
+    heading.clientWidth = 0;
+    fixture.fireWindow('resize');
+    assert.equal(heading.style.width, '');
 });
 
 test('warning page works when optional elements are missing', async () => {

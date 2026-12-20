@@ -49,6 +49,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
     let isInitialized = false;
     let revealed = false;
     let boundBannerTitle = null;
+    let warningTitleFitBound = false;
 
     const revealPage = () => {
         if (revealed) {
@@ -523,6 +524,49 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         }
     }
 
+    // On narrow screens the heading wraps beside a small icon, and the pair is centered. A
+    // wrapped heading's box stays as wide as the space it was given, which leaves empty room
+    // after its lines and pushes the pair off center, so narrow the box to its longest line.
+    // The lines are measured in viewport px, and the ratio of the box's viewport width to its
+    // own width turns them back into CSS px under the page's zoom. One extra px keeps rounding
+    // under the zoom from wrapping the longest line again.
+    function fitWarningTitle() {
+        const title = domElements.warningTitle;
+
+        if (!title?.style || typeof document.createRange !== 'function') {
+            return;
+        }
+
+        title.style.width = '';
+
+        if (!title.clientWidth) {
+            return;
+        }
+
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        const lines = Array.from(range.getClientRects());
+
+        if (lines.length < 2) {
+            return;
+        }
+
+        const left = Math.min(...lines.map(line => line.left));
+        const right = Math.max(...lines.map(line => line.right));
+        const scale = title.getBoundingClientRect().width / title.clientWidth;
+        title.style.width = `${Math.ceil((right - left) / scale) + 1}px`;
+    }
+
+    function setWarningTitle(text) {
+        setTextContent(domElements.warningTitle, text);
+        fitWarningTitle();
+
+        if (!warningTitleFitBound) {
+            warningTitleFitBound = true;
+            globalThis.addEventListener('resize', fitWarningTitle, {passive: true});
+        }
+    }
+
     function localizePage() {
         if (document.title !== LangUtil.WARNING_PROSE) {
             document.title = LangUtil.WARNING_PROSE;
@@ -661,7 +705,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         }
 
         const managedBlock = isManagedBlock();
-        setTextContent(domElements.warningTitle, managedBlock ? LangUtil.POLICY_WARNING_TITLE : LangUtil.WARNING_TITLE);
+        setWarningTitle(managedBlock ? LangUtil.POLICY_WARNING_TITLE : LangUtil.WARNING_TITLE);
 
         if (!currentState) {
             return;

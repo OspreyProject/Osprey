@@ -384,14 +384,55 @@ html[dir="rtl"] #url {
         padding: 18px 16px 16px;
     }
 
+    /* Too narrow for the large icon beside the heading and its text: a smaller icon sits
+       beside the heading alone, the pair is centered, and the text under it, the report
+       links, and the buttons are centered too. The hero copy's box is dropped so the
+       heading and its text are items of the hero's row: the heading is capped at the room
+       left beside the icon, so it wraps there instead of moving to its own line, and the
+       text takes a full line under the pair. warning-page.js narrows a wrapped heading to
+       its longest line, so the pair stays centered. */
     .warning-hero {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0 12px;
+    }
+
+    .warning-icon-wrap {
+        flex: none;
+        width: 44px;
+        height: 44px;
+    }
+
+    .warning-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .warning-hero-copy {
+        display: contents;
     }
 
     .warning-title {
+        min-width: 0;
+        max-width: calc(100% - 56px);
+        margin: 0;
         font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .warning-lead {
+        flex-basis: 100%;
+        margin-top: 14px;
+        text-align: center;
+    }
+
+    .warning-links {
+        text-align: center;
+    }
+
+    .button-row {
+        justify-content: center;
     }
 }
 
