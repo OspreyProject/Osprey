@@ -457,7 +457,16 @@
     "message": "Kun selaat verkkoa, Osprey tarkistaa jokaisen avaamasi linkin käyttöön ottamiesi suojauspalveluiden avulla. Jos avaat vaarallisen sivuston, Osprey estää sen avautumisen ja näyttää sen sijaan varoitussivun:"
   },
   "welcomePrivacyBody": {
-    "message": "Tarkistaakseen sivuston Osprey lähettää sen osoitteen Ospreyn palvelimelle, joka kysyy käyttöön ottamiltasi palveluntarjoajilta. Palveluntarjoajat näkevät palvelimen IP-osoitteen, eivät sinun."
+    "message": "Osprey kerää vain sen verran tietoa kuin se tarvitsee suojatakseen sinua. Emme myy tietojasi emmekä pysty yhdistämään mitään sivustoa sinuun. Jokainen pyyntö lähtee välityspalvelimemme IP-osoitteesta eikä sinun osoitteestasi."
+  },
+  "welcomePrivacyMore": {
+    "message": "Lisätietoja: $LINK$.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Tietosuojakäytäntö"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Mistä tiedän, että se toimii?"

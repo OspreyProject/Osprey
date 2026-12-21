@@ -457,7 +457,16 @@
     "message": "Trong khi bạn duyệt web, Osprey kiểm tra mọi đường link bạn truy cập với các nhà cung cấp bảo vệ mà bạn đã bật. Nếu bạn truy cập một trang web nguy hiểm, Osprey sẽ ngăn trang đó mở ra và hiển thị một trang cảnh báo thay thế:"
   },
   "welcomePrivacyBody": {
-    "message": "Để kiểm tra một trang web, Osprey gửi địa chỉ của trang đó đến máy chủ của Osprey, máy chủ sẽ hỏi các nhà cung cấp bạn đã bật. Nhà cung cấp chỉ thấy địa chỉ IP của máy chủ, không phải của bạn."
+    "message": "Osprey chỉ thu thập lượng dữ liệu tối thiểu cần thiết để bảo vệ bạn. Chúng tôi không bán dữ liệu của bạn và không thể liên kết bất kỳ trang web nào với bạn. Mọi yêu cầu đều được gửi từ địa chỉ IP của máy chủ proxy của chúng tôi thay vì địa chỉ của bạn."
+  },
+  "welcomePrivacyMore": {
+    "message": "Xem $LINK$ của chúng tôi để biết thêm thông tin.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Chính sách quyền riêng tư"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Làm sao tôi biết nó đang hoạt động?"

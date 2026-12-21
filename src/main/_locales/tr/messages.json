@@ -457,7 +457,16 @@
     "message": "Siz internette gezinirken Osprey, ziyaret ettiğiniz her bağlantıyı etkinleştirdiğiniz koruma sağlayıcılarıyla kontrol eder. Tehlikeli bir web sitesini ziyaret ederseniz, Osprey sitenin açılmasını engeller ve bunun yerine size bir uyarı sayfası gösterir:"
   },
   "welcomePrivacyBody": {
-    "message": "Osprey bir web sitesini kontrol etmek için adresini Osprey sunucusuna gönderir; sunucu da açtığınız sağlayıcılara sorar. Sağlayıcılar sizin değil, sunucunun IP adresini görür."
+    "message": "Osprey yalnızca sizi korumak için ihtiyaç duyduğu en az veriyi toplar. Verilerinizi satmayız ve hiçbir web sitesini sizinle ilişkilendiremeyiz. Her istek sizin IP adresiniz yerine proxy sunucumuzun IP adresinden gelir."
+  },
+  "welcomePrivacyMore": {
+    "message": "Daha fazla bilgi için $LINK$ sayfamıza bakın.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Gizlilik Politikası"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Çalıştığını nasıl anlarım?"

@@ -457,7 +457,16 @@
     "message": "Během prohlížení Osprey ověřuje každý odkaz, který navštívíte, u poskytovatelů ochrany, které máte zapnuté. Pokud navštívíte nebezpečný web, Osprey zabrání jeho otevření a místo něj vám zobrazí varovnou stránku:"
   },
   "welcomePrivacyBody": {
-    "message": "Při kontrole webu Osprey pošle jeho adresu na server Osprey, který se zeptá zapnutých poskytovatelů. Poskytovatelé vidí IP adresu serveru, ne vaši."
+    "message": "Osprey shromažďuje jen tolik dat, kolik potřebuje k vaší ochraně. Vaše data neprodáváme a žádný web nedokážeme spojit s vámi. Každý požadavek přichází z IP adresy našeho proxy serveru, nikoli z vaší."
+  },
+  "welcomePrivacyMore": {
+    "message": "Další informace obsahují naše $LINK$.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Zásady ochrany osobních údajů"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Jak poznám, že funguje?"

@@ -457,7 +457,16 @@
     "message": "Böngészés közben az Osprey minden megnyitott linket ellenőriz az Ön által bekapcsolt védelmi szolgáltatóknál. Ha veszélyes weboldalt nyit meg, az Osprey megakadályozza a betöltését, és helyette egy figyelmeztető oldalt mutat:"
   },
   "welcomePrivacyBody": {
-    "message": "Egy webhely ellenőrzéséhez az Osprey elküldi a címét az Osprey szerverének, amely megkérdezi a bekapcsolt szolgáltatókat. A szolgáltatók a szerver IP-címét látják, nem az önét."
+    "message": "Az Osprey csak annyi adatot gyűjt, amennyi az Ön védelméhez szükséges. Nem adjuk el az adatait, és egyetlen weboldalt sem tudunk Önhöz kapcsolni. Minden kérés a proxyszerverünk IP-címéről érkezik, nem az Önéről."
+  },
+  "welcomePrivacyMore": {
+    "message": "További információért tekintse meg $LINK$ dokumentumunkat.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Adatvédelmi szabályzat"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Honnan tudom, hogy működik?"

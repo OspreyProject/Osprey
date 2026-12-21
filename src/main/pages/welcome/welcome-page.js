@@ -28,6 +28,23 @@
         }
     };
 
+    // "See our $LINK$ for more information." in the page's language, with the Privacy Policy link
+    // where $LINK$ falls, since word order around it differs by language. A translation that lost
+    // the placeholder still ends with the link.
+    const placePrivacyLink = () => {
+        const sentence = document.getElementById('welcomePrivacyMore');
+        const link = document.getElementById('welcomePrivacyLink');
+
+        if (sentence === null || link === null) {
+            return;
+        }
+
+        const marker = '\u0001';
+        const [before, ...rest] = LangUtil.format('welcomePrivacyMore', [marker]).split(marker);
+        const after = rest.join('');
+        sentence.replaceChildren(document.createTextNode(before), link, ...(after ? [document.createTextNode(after)] : []));
+    };
+
     const closeTab = () => {
         const tabs = browserAPI?.api?.tabs;
 
@@ -75,6 +92,7 @@
         setText('previewBack', LangUtil.BACK_BUTTON);
         setText('doneButton', LangUtil.translate('welcomeDoneButton'));
         setText('welcomePrivacyLink', LangUtil.translate('aboutPrivacy'));
+        placePrivacyLink();
 
         const preview = document.getElementById('warningPreview');
 

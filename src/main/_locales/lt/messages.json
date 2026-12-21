@@ -457,7 +457,16 @@
     "message": "Kol naršote, Osprey kiekvieną jūsų atidaromą nuorodą patikrina per jūsų įjungtus apsaugos teikėjus. Jei atidarysite pavojingą svetainę, Osprey neleis jai atsidaryti ir vietoj jos parodys įspėjimo puslapį:"
   },
   "welcomePrivacyBody": {
-    "message": "Norėdamas patikrinti svetainę, Osprey siunčia jos adresą į Osprey serverį, kuris klausia jūsų įjungtų tiekėjų. Tiekėjai mato serverio IP adresą, o ne jūsų."
+    "message": "Osprey renka tik tiek duomenų, kiek reikia jums apsaugoti. Neparduodame jūsų duomenų ir negalime susieti jokios svetainės su jumis. Kiekviena užklausa siunčiama iš mūsų tarpinio serverio IP adreso, o ne iš jūsų."
+  },
+  "welcomePrivacyMore": {
+    "message": "Daugiau informacijos pateikia mūsų $LINK$.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Privatumo politika"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Kaip žinoti, kad jis veikia?"

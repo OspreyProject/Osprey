@@ -457,7 +457,16 @@
     "message": "As you browse, Osprey checks every link you visit with the protection providers you have enabled. If you visit a dangerous website, Osprey stops it from opening and shows you a warning page instead:"
   },
   "welcomePrivacyBody": {
-    "message": "To check a website, Osprey sends its address to Osprey's server, which asks the providers you've turned on. Providers see the server's IP address, not yours."
+    "message": "Osprey collects the least amount of data it needs to protect you. We don't sell your data, and can't link any website back to you. Every request comes from our proxy server's IP address instead of yours."
+  },
+  "welcomePrivacyMore": {
+    "message": "See our $LINK$ for more information.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Privacy Policy"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "How do I know it's working?"

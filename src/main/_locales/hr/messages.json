@@ -457,7 +457,16 @@
     "message": "Dok pregledavate internet, Osprey provjerava svaku poveznicu koju posjetite kod pružatelja zaštite koje ste uključili. Ako posjetite opasnu web-stranicu, Osprey sprječava njezino otvaranje i umjesto nje prikazuje stranicu upozorenja:"
   },
   "welcomePrivacyBody": {
-    "message": "Za provjeru web-stranice Osprey šalje njezinu adresu Ospreyjevu poslužitelju, koji pita pružatelje koje ste uključili. Pružatelji vide IP adresu poslužitelja, a ne vašu."
+    "message": "Osprey prikuplja najmanju količinu podataka potrebnu za vašu zaštitu. Ne prodajemo vaše podatke i ne možemo povezati nijednu web-stranicu s vama. Svaki zahtjev dolazi s IP adrese našeg proxy poslužitelja umjesto s vaše."
+  },
+  "welcomePrivacyMore": {
+    "message": "Više informacija sadrže naša $LINK$.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Pravila o privatnosti"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Kako znam da radi?"

@@ -457,7 +457,16 @@
     "message": "Podczas przeglądania Osprey sprawdza każdy odwiedzany link u włączonych przez Ciebie dostawców ochrony. Jeśli odwiedzisz niebezpieczną stronę, Osprey nie pozwoli jej się otworzyć i zamiast niej pokaże stronę z ostrzeżeniem:"
   },
   "welcomePrivacyBody": {
-    "message": "Aby sprawdzić stronę, Osprey wysyła jej adres na serwer Osprey, który pyta włączonych przez Ciebie dostawców. Dostawcy widzą adres IP serwera, a nie Twój."
+    "message": "Osprey zbiera tylko tyle danych, ile potrzebuje, by Cię chronić. Nie sprzedajemy Twoich danych i nie możemy powiązać żadnej strony z Tobą. Każde zapytanie pochodzi z adresu IP naszego serwera proxy, a nie z Twojego."
+  },
+  "welcomePrivacyMore": {
+    "message": "Więcej informacji zawiera nasza $LINK$.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Polityka prywatności"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Skąd mam wiedzieć, że działa?"

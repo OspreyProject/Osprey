@@ -457,7 +457,16 @@
     "message": "Pendant que vous naviguez, Osprey vérifie chaque lien que vous ouvrez auprès des fournisseurs de protection que vous avez activés. Si vous ouvrez un site dangereux, Osprey l'empêche de s'afficher et vous montre une page d'avertissement à la place :"
   },
   "welcomePrivacyBody": {
-    "message": "Pour vérifier un site web, Osprey envoie son adresse au serveur d'Osprey, qui interroge les fournisseurs que vous avez activés. Les fournisseurs voient l'adresse IP du serveur, pas la vôtre."
+    "message": "Osprey collecte le minimum de données nécessaire pour vous protéger. Nous ne vendons pas vos données et ne pouvons relier aucun site web à votre identité. Chaque requête provient de l'adresse IP de notre serveur proxy, et non de la vôtre."
+  },
+  "welcomePrivacyMore": {
+    "message": "Consultez notre $LINK$ pour en savoir plus.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Politique de confidentialité"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Comment savoir si Osprey fonctionne ?"

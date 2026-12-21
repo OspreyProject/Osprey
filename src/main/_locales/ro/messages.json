@@ -457,7 +457,16 @@
     "message": "În timp ce navigați, Osprey verifică fiecare link pe care îl accesați la furnizorii de protecție pe care i-ați activat. Dacă accesați un site periculos, Osprey îl împiedică să se deschidă și vă afișează în schimb o pagină de avertizare:"
   },
   "welcomePrivacyBody": {
-    "message": "Pentru a verifica un site web, Osprey trimite adresa acestuia la serverul Osprey, care întreabă furnizorii pe care i-ai activat. Furnizorii văd adresa IP a serverului, nu pe a ta."
+    "message": "Osprey colectează doar datele minime de care are nevoie pentru a vă proteja. Nu vă vindem datele și nu putem asocia niciun site cu dumneavoastră. Fiecare solicitare pleacă de la adresa IP a serverului nostru proxy, nu de la a dumneavoastră."
+  },
+  "welcomePrivacyMore": {
+    "message": "Pentru mai multe informații, consultați $LINK$.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Politica de confidențialitate"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Cum știu că funcționează?"

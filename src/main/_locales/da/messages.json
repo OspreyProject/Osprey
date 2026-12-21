@@ -457,7 +457,16 @@
     "message": "Mens du browser, tjekker Osprey hvert link, du besøger, hos de beskyttelsesudbydere, du har slået til. Hvis du besøger et farligt websted, forhindrer Osprey det i at åbne og viser dig i stedet en advarselsside:"
   },
   "welcomePrivacyBody": {
-    "message": "For at tjekke et websted sender Osprey dets adresse til Ospreys server, som spørger de udbydere, du har slået til. Udbyderne ser serverens IP-adresse, ikke din."
+    "message": "Osprey indsamler kun de data, den har brug for for at beskytte dig. Vi sælger ikke dine data og kan ikke forbinde noget websted med dig. Alle forespørgsler kommer fra vores proxyservers IP-adresse i stedet for din."
+  },
+  "welcomePrivacyMore": {
+    "message": "Se vores $LINK$ for at få flere oplysninger.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Privatlivspolitik"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Hvordan ved jeg, at det virker?"

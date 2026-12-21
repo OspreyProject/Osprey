@@ -500,10 +500,14 @@ const loadWelcome = (options = {}) => {
             return elements.get(id);
         },
         addEventListener: (name, fn, opts) => documentListeners.push({name, fn, opts}),
+        createTextNode: text => ({textContent: text}),
     };
     const globals = {
         document,
-        LangUtil: makeLang({WARNING_TITLE: 'Warning title', RECOMMENDATION: 'Recommendation', BACK_BUTTON: 'Back'}),
+        LangUtil: makeLang({
+            WARNING_TITLE: 'Warning title', RECOMMENDATION: 'Recommendation', BACK_BUTTON: 'Back',
+            ...(options.format ? {format: options.format} : {}),
+        }),
         console: {error: (...args) => errors.push(args)},
         close: () => {
             closed++;
@@ -540,8 +544,8 @@ test('welcome page has one h1, the logo, named by the page title', () => {
     // Right after the sample, the page says where addresses go and links the privacy policy.
     const afterPreview = html.slice(html.indexOf('id="warningPreview"'), html.indexOf('id="welcomeIconHeading"'));
     assert.match(afterPreview, /<p class="privacy-note">\s*<span id="welcomePrivacyBody">/);
-    assert.match(afterPreview,
-        /<a id="welcomePrivacyLink" href="https:\/\/osprey\.ac\/privacy" target="_blank" rel="noopener noreferrer"/);
+    // The link sits inside the closing sentence ("See our Privacy Policy for more information.").
+    assert.match(afterPreview, /<span id="welcomePrivacyMore">\s*<a id="welcomePrivacyLink" href="https:\/\/osprey\.ac\/privacy" target="_blank" rel="noopener noreferrer"/);
 });
 
 test('welcome page translates its text and closes its own tab when done', async () => {
@@ -568,6 +572,10 @@ test('welcome page translates its text and closes its own tab when done', async 
     assert.equal(fixture.elements.has('previewCaption'), false);
     assert.equal(text('welcomePrivacyBody'), 't:welcomePrivacyBody');
     assert.equal(text('welcomePrivacyLink'), 't:aboutPrivacy');
+    // The closing sentence holds the link where its translation places it.
+    const more = fixture.elements.get('welcomePrivacyMore');
+    assert.equal(more.textContent, 'welcomePrivacyMore(t:aboutPrivacy)');
+    assert.equal(more.children[1], fixture.elements.get('welcomePrivacyLink'));
     // The h1 around the logo reads the page title, and the script no longer names the logo images.
     assert.equal(text('welcomeTitleText'), 't:welcomeTitle');
     assert.equal(fixture.elements.has('logo'), false);
@@ -576,6 +584,13 @@ test('welcome page translates its text and closes its own tab when done', async 
     await settle();
     assert.deepEqual(removed, [7]);
     assert.equal(fixture.closed(), 0);
+});
+
+test('a privacy sentence translated without the link placeholder still ends with the link', () => {
+    const fixture = loadWelcome({format: () => 'See the policy.'});
+    const more = fixture.elements.get('welcomePrivacyMore');
+    assert.equal(more.textContent, 'See the policy.t:aboutPrivacy');
+    assert.equal(more.children.at(-1), fixture.elements.get('welcomePrivacyLink'));
 });
 
 test('welcome page falls back to window.close when it has no tab to remove', async () => {

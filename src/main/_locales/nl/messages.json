@@ -457,7 +457,16 @@
     "message": "Terwijl u surft, controleert Osprey elke link die u bezoekt bij de beschermingsproviders die u hebt ingeschakeld. Als u een gevaarlijke website bezoekt, voorkomt Osprey dat die wordt geopend en toont u in plaats daarvan een waarschuwingspagina:"
   },
   "welcomePrivacyBody": {
-    "message": "Om een website te controleren, stuurt Osprey het adres naar de server van Osprey, die het navraagt bij de providers die je hebt ingeschakeld. Providers zien het IP-adres van de server, niet dat van jou."
+    "message": "Osprey verzamelt zo weinig mogelijk gegevens: alleen wat nodig is om u te beschermen. We verkopen uw gegevens niet en kunnen geen enkele website aan u koppelen. Elk verzoek komt van het IP-adres van onze proxyserver in plaats van het uwe."
+  },
+  "welcomePrivacyMore": {
+    "message": "Zie ons $LINK$ voor meer informatie.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "Privacybeleid"
+      }
+    }
   },
   "welcomeIconHeading": {
     "message": "Hoe weet ik dat het werkt?"
