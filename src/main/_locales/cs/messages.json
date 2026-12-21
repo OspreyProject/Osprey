@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Poskytovatelé ochrany"
   },
+  "providersThresholdNote": {
+    "message": "Web se zablokuje, když ho označí dva z vašich poskytovatelů, nebo jen jeden, pokud tuto hrozbu kontrolují méně než čtyři z nich."
+  },
   "resetDefaultProviders": {
     "message": "Obnovit poskytovatele ochrany"
   },
@@ -146,7 +149,7 @@
     "message": "Ignorovat práh blokování"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Když je zapnuto, každá doména označená tímto poskytovatelem bude okamžitě zablokována, čímž se obejde práh dvou poskytovatelů. To může zvýšit počet falešně pozitivních výsledků."
+    "message": "Blokuje každý web, který tento poskytovatel označí, i když ho žádný jiný poskytovatel neoznačí. Může to vést k více falešně pozitivním výsledkům."
   },
   "blockNewlyRegistered": {
     "message": "Blokovat nedávno zaregistrované domény"

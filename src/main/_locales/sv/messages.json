@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Skyddsleverantörer"
   },
+  "providersThresholdNote": {
+    "message": "En webbplats blockeras när två av dina leverantörer flaggar den, eller bara en om färre än fyra av dem kontrollerar det hotet."
+  },
   "resetDefaultProviders": {
     "message": "Återställ skyddsleverantörer"
   },
@@ -146,7 +149,7 @@
     "message": "Ignorera blockeringströskel"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "När detta är aktiverat blockeras alla domäner som denna leverantör flaggar omedelbart, vilket kringgår tröskeln på två leverantörer. Detta kan öka antalet falska positiva."
+    "message": "Blockerar alla webbplatser som den här leverantören flaggar, även om ingen annan leverantör flaggar dem. Det kan ge fler falsklarm."
   },
   "blockNewlyRegistered": {
     "message": "Blockera nyligen registrerade domäner"

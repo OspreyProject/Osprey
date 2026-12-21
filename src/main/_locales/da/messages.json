@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Beskyttelsesudbydere"
   },
+  "providersThresholdNote": {
+    "message": "Et websted blokeres, når to af dine udbydere markerer det, eller kun én, hvis færre end fire af dem tjekker for den trussel."
+  },
   "resetDefaultProviders": {
     "message": "Nulstil beskyttelsesudbydere"
   },
@@ -146,7 +149,7 @@
     "message": "Ignorér blokeringstærskel"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Når dette er aktiveret, blokeres ethvert domæne, som denne udbyder markerer, med det samme, hvorved tærsklen på to udbydere omgås. Dette kan øge antallet af falske positiver."
+    "message": "Blokerer ethvert websted, som denne udbyder markerer, selv hvis ingen anden udbyder markerer det. Dette kan give flere falske positiver."
   },
   "blockNewlyRegistered": {
     "message": "Bloker nyligt registrerede domæner"

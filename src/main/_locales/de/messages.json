@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Schutzanbieter"
   },
+  "providersThresholdNote": {
+    "message": "Eine Website wird blockiert, wenn zwei deiner Anbieter sie melden, oder schon einer, wenn weniger als vier von ihnen auf diese Bedrohung prüfen."
+  },
   "resetDefaultProviders": {
     "message": "Schutzanbieter zurücksetzen"
   },
@@ -146,7 +149,7 @@
     "message": "Blockierschwelle ignorieren"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Wenn aktiviert, wird jede von diesem Anbieter markierte Domain sofort blockiert und die Schwelle von zwei Anbietern umgangen. Dies kann die Anzahl falsch positiver Ergebnisse erhöhen."
+    "message": "Blockiert jede Website, die dieser Anbieter meldet, auch wenn kein anderer Anbieter sie meldet. Dies kann zu mehr Fehlalarmen führen."
   },
   "blockNewlyRegistered": {
     "message": "Kürzlich registrierte Domains blockieren"

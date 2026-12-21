@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "保护提供商"
   },
+  "providersThresholdNote": {
+    "message": "当你的两个提供商标记某个网站时，该网站会被拦截；如果检查该威胁的提供商少于四个，则一个即可。"
+  },
   "resetDefaultProviders": {
     "message": "重置保护提供商"
   },
@@ -146,7 +149,7 @@
     "message": "忽略拦截阈值"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "启用后，此提供商标记的任何域名都将立即被拦截，从而绕过两家提供商的阈值。这可能会增加误报。"
+    "message": "拦截此提供商标记的任何网站，即使没有其他提供商标记。这可能会增加误报。"
   },
   "blockNewlyRegistered": {
     "message": "拦截新近注册的域名"

@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Apsaugos tiekėjai"
   },
+  "providersThresholdNote": {
+    "message": "Svetainė užblokuojama, kai ją pažymi du jūsų tiekėjai, arba tik vienas, jei šią grėsmę tikrina mažiau nei keturi iš jų."
+  },
   "resetDefaultProviders": {
     "message": "Atkurti apsaugos tiekėjus"
   },
@@ -146,7 +149,7 @@
     "message": "Nepaisyti blokavimo slenksčio"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Kai įjungta, bet kuris šio tiekėjo pažymėtas domenas bus nedelsiant užblokuotas, apeinant dviejų tiekėjų slenkstį. Tai gali padidinti klaidingų teigiamų rezultatų skaičių."
+    "message": "Blokuoja bet kurią svetainę, kurią pažymi šis tiekėjas, net jei jos nepažymi joks kitas tiekėjas. Dėl to gali padaugėti klaidingų aptikimų."
   },
   "blockNewlyRegistered": {
     "message": "Blokuoti neseniai registruotus domenus"

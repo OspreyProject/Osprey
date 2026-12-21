@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Proveedores de protección"
   },
+  "providersThresholdNote": {
+    "message": "Un sitio web se bloquea cuando dos de tus proveedores lo marcan, o solo uno si menos de cuatro comprueban esa amenaza."
+  },
   "resetDefaultProviders": {
     "message": "Restablecer proveedores de protección"
   },
@@ -146,7 +149,7 @@
     "message": "Ignorar el umbral de bloqueo"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Cuando está activado, cualquier dominio marcado por este proveedor se bloqueará de inmediato, omitiendo el umbral de dos proveedores. Esto puede aumentar los falsos positivos."
+    "message": "Bloquea cualquier sitio web que marque este proveedor, aunque ningún otro proveedor lo marque. Esto puede causar más falsos positivos."
   },
   "blockNewlyRegistered": {
     "message": "Bloquear dominios registrados recientemente"

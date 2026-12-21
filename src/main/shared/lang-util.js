@@ -103,6 +103,7 @@
         DYNAMIC_DNS_RECOMMENDATION: 'dynamicDnsRecommendation',
         SETTINGS_TITLE: 'settingsTitle',
         PROVIDERS_SECTION: 'providersSection',
+        PROVIDERS_THRESHOLD_NOTE: 'providersThresholdNote',
         MASTER_DISABLE_ALL: 'masterDisableAll',
         TOAST_ALL_PROVIDERS_DISABLED: 'toastAllProvidersDisabled',
         TOAST_ALL_PROVIDERS_ENABLED: 'toastAllProvidersEnabled',

@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "保護提供者"
   },
+  "providersThresholdNote": {
+    "message": "當你的兩個提供者標記某個網站時，該網站會被封鎖；如果檢查該威脅的提供者少於四個，則一個即可。"
+  },
   "resetDefaultProviders": {
     "message": "重設保護提供者"
   },
@@ -146,7 +149,7 @@
     "message": "忽略封鎖門檻"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "啟用後，此提供者標記的任何網域都會立即被封鎖，並略過兩家提供者的門檻。這可能會增加誤判。"
+    "message": "封鎖此提供者標記的任何網站，即使沒有其他提供者標記。這可能會增加誤判。"
   },
   "blockNewlyRegistered": {
     "message": "封鎖近期註冊的網域"

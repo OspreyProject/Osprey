@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Fournisseurs de protection"
   },
+  "providersThresholdNote": {
+    "message": "Un site web est bloqué lorsque deux de vos fournisseurs le signalent, ou un seul si moins de quatre d'entre eux vérifient cette menace."
+  },
   "resetDefaultProviders": {
     "message": "Réinitialiser les fournisseurs de protection"
   },
@@ -146,7 +149,7 @@
     "message": "Ignorer le seuil de blocage"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Lorsque cette option est activée, tout domaine signalé par ce fournisseur sera immédiatement bloqué, en contournant le seuil de deux fournisseurs. Cela peut augmenter les faux positifs."
+    "message": "Bloque tout site web signalé par ce fournisseur, même si aucun autre fournisseur ne le signale. Cela peut augmenter les faux positifs."
   },
   "blockNewlyRegistered": {
     "message": "Bloquer les domaines récemment enregistrés"

@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Furnizori de protecție"
   },
+  "providersThresholdNote": {
+    "message": "Un site web este blocat când doi dintre furnizorii tăi îl marchează, sau doar unul dacă mai puțin de patru dintre ei verifică acea amenințare."
+  },
   "resetDefaultProviders": {
     "message": "Resetează furnizorii de protecție"
   },
@@ -146,7 +149,7 @@
     "message": "Ignoră pragul de blocare"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Când este activată, orice domeniu semnalat de acest furnizor va fi blocat imediat, ocolind pragul de doi furnizori. Acest lucru poate crește numărul de rezultate fals pozitive."
+    "message": "Blochează orice site web marcat de acest furnizor, chiar dacă niciun alt furnizor nu îl marchează. Acest lucru poate crește numărul de rezultate fals pozitive."
   },
   "blockNewlyRegistered": {
     "message": "Blochează domeniile înregistrate recent"

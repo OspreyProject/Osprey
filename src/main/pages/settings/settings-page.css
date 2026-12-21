@@ -197,6 +197,15 @@ html, body {
     margin-inline: 2px 0;
 }
 
+/* A one-line explanation under a section label. */
+.section-description {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+    margin-block: -4px 12px;
+    margin-inline: 2px 0;
+}
+
 /* --------------------------------------------------
    Provider list
 -------------------------------------------------- */
@@ -461,12 +470,25 @@ html, body {
 
 .provider-bypass-label-text {
     font-family: 'Segoe UI', system-ui, sans-serif;
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 400;
-    color: var(--text-muted);
+    /* Brighter than its muted hint below, so the option name reads first. */
+    color: var(--text);
     line-height: 1.3;
     margin: 0 0 2px 0;
-    cursor: help;
+}
+
+/* Lines up with the label text: the 13px checkbox plus the row's 6px gap. */
+.provider-option-hint {
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+    margin-block: 2px 0;
+    margin-inline: 19px 0;
+}
+
+.provider-option.disabled .provider-option-hint {
+    opacity: 0.5;
 }
 
 .provider-bypass-row.disabled .provider-bypass-label-text {

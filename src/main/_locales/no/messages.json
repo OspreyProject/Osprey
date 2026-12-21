@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Beskyttelsesleverandører"
   },
+  "providersThresholdNote": {
+    "message": "Et nettsted blokkeres når to av leverandørene dine merker det, eller bare én hvis færre enn fire av dem sjekker for den trusselen."
+  },
   "resetDefaultProviders": {
     "message": "Tilbakestill beskyttelsesleverandører"
   },
@@ -146,7 +149,7 @@
     "message": "Ignorer blokkeringsterskel"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Når dette er aktivert, blokkeres ethvert domene som denne leverandøren flagger umiddelbart, og terskelen på to leverandører omgås. Dette kan øke antallet falske positiver."
+    "message": "Blokkerer alle nettsteder denne leverandøren merker, selv om ingen andre leverandører merker dem. Dette kan gi flere falske positiver."
   },
   "blockNewlyRegistered": {
     "message": "Blokker nylig registrerte domener"

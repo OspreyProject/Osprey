@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "보호 공급자"
   },
+  "providersThresholdNote": {
+    "message": "공급자 두 곳이 표시하면 웹사이트가 차단되며, 해당 위협을 확인하는 공급자가 네 곳 미만이면 한 곳만으로도 차단됩니다."
+  },
   "resetDefaultProviders": {
     "message": "보호 공급자 재설정"
   },
@@ -146,7 +149,7 @@
     "message": "차단 임계값 무시"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "활성화하면 이 공급자가 표시한 모든 도메인이 두 공급자 임계값을 우회하여 즉시 차단됩니다. 이로 인해 오탐이 늘어날 수 있습니다."
+    "message": "이 공급자가 표시한 웹사이트는 다른 공급자가 표시하지 않아도 차단됩니다. 오탐이 늘어날 수 있습니다."
   },
   "blockNewlyRegistered": {
     "message": "최근 등록된 도메인 차단"

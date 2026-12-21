@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Proveïdors de protecció"
   },
+  "providersThresholdNote": {
+    "message": "Un lloc web es bloqueja quan dos dels vostres proveïdors el marquen, o només un si menys de quatre comproven aquesta amenaça."
+  },
   "resetDefaultProviders": {
     "message": "Restableix els proveïdors de protecció"
   },
@@ -146,7 +149,7 @@
     "message": "Ignora el llindar de bloqueig"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Quan s'activa, qualsevol domini marcat per aquest proveïdor es bloquejarà immediatament, ometent el llindar de dos proveïdors. Això pot augmentar els falsos positius."
+    "message": "Bloqueja qualsevol lloc web que marqui aquest proveïdor, encara que cap altre proveïdor el marqui. Això pot provocar més falsos positius."
   },
   "blockNewlyRegistered": {
     "message": "Bloqueja els dominis registrats recentment"

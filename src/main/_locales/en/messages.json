@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Protection Providers"
   },
+  "providersThresholdNote": {
+    "message": "A website is blocked when two of your providers flag it, or one if fewer than four of them check for that threat."
+  },
   "resetDefaultProviders": {
     "message": "Reset Protection Providers"
   },
@@ -146,7 +149,7 @@
     "message": "Ignore blocking threshold"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "When enabled, any domain flagged by this provider will be immediately blocked, bypassing the two-provider threshold. This may increase false positives."
+    "message": "Blocks any website this provider flags, even if no other provider flags it. This may cause more false positives."
   },
   "blockNewlyRegistered": {
     "message": "Block newly registered domains"

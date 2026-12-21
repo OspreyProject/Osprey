@@ -392,6 +392,31 @@ globalThis.OspreyProviderCard = (() => {
         }, captureListenerOptions);
     }
 
+    // Each option's explanation stays visible under it, since a title tooltip never shows on touch or
+    // keyboard focus, and the checkbox names it as its description.
+    function createOptionRow(checkbox, labelText, hintText, disabled) {
+        const hint = formHelpers.createElement('p', {
+            id: `${checkbox.id}-hint`,
+            className: 'provider-option-hint',
+            textContent: hintText,
+        });
+
+        checkbox.setAttribute('aria-describedby', hint.id);
+
+        const row = formHelpers.createElement('label', {
+            className: 'provider-bypass-row',
+            attributes: {for: checkbox.id},
+        }, checkbox, labelText);
+
+        const option = formHelpers.createElement('div', {className: 'provider-option'}, row, hint);
+
+        if (disabled) {
+            row.classList.add('disabled');
+            option.classList.add('disabled');
+        }
+        return option;
+    }
+
     function createBypassThresholdControl(definition, providerState, disabled) {
         const defaultValue = Boolean(definition.bypassBlockingThreshold);
 
@@ -415,16 +440,9 @@ globalThis.OspreyProviderCard = (() => {
             textContent: LangUtil.BYPASS_BLOCKING_THRESHOLD,
         });
 
-        const row = formHelpers.createElement('label', {
-            className: 'provider-bypass-row',
-            attributes: {
-                for: checkboxId,
-                title: LangUtil.BYPASS_BLOCKING_THRESHOLD_TOOLTIP,
-            },
-        }, checkbox, labelText);
+        const row = createOptionRow(checkbox, labelText, LangUtil.BYPASS_BLOCKING_THRESHOLD_TOOLTIP, disabled);
 
         if (disabled) {
-            row.classList.add('disabled');
             return row;
         }
 
@@ -464,16 +482,9 @@ globalThis.OspreyProviderCard = (() => {
             textContent: LangUtil.translate(category.label),
         });
 
-        const row = formHelpers.createElement('label', {
-            className: 'provider-bypass-row',
-            attributes: {
-                for: checkboxId,
-                title: LangUtil.translate(category.tooltip),
-            },
-        }, checkbox, labelText);
+        const row = createOptionRow(checkbox, labelText, LangUtil.translate(category.tooltip), disabled);
 
         if (disabled) {
-            row.classList.add('disabled');
             return row;
         }
 

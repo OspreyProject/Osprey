@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Koruma sağlayıcıları"
   },
+  "providersThresholdNote": {
+    "message": "Bir web sitesi, sağlayıcılarınızdan ikisi onu işaretlediğinde engellenir; bu tehdidi denetleyen sağlayıcı sayısı dörtten azsa biri yeterlidir."
+  },
   "resetDefaultProviders": {
     "message": "Koruma sağlayıcılarını sıfırla"
   },
@@ -146,7 +149,7 @@
     "message": "Engelleme eşiğini yoksay"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Etkinleştirildiğinde, bu sağlayıcının işaretlediği herhangi bir alan adı, iki sağlayıcı eşiği atlanarak hemen engellenir. Bu, yanlış pozitifleri artırabilir."
+    "message": "Bu sağlayıcının işaretlediği her web sitesini, başka hiçbir sağlayıcı işaretlemese bile engeller. Bu, yanlış pozitifleri artırabilir."
   },
   "blockNewlyRegistered": {
     "message": "Yakın zamanda kaydedilmiş alan adlarını engelle"

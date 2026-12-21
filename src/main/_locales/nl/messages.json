@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Beveiligingsproviders"
   },
+  "providersThresholdNote": {
+    "message": "Een website wordt geblokkeerd als twee van je providers hem markeren, of al één als minder dan vier van hen op die dreiging controleren."
+  },
   "resetDefaultProviders": {
     "message": "Beveiligingsproviders herstellen"
   },
@@ -146,7 +149,7 @@
     "message": "Blokkeerdrempel negeren"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Indien ingeschakeld wordt elk domein dat door deze provider wordt gemarkeerd onmiddellijk geblokkeerd, waarbij de drempel van twee providers wordt omzeild. Dit kan het aantal valse positieven verhogen."
+    "message": "Blokkeert elke website die deze provider markeert, ook als geen andere provider hem markeert. Dit kan meer fout-positieven geven."
   },
   "blockNewlyRegistered": {
     "message": "Recent geregistreerde domeinen blokkeren"

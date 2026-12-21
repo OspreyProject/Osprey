@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Pružatelji zaštite"
   },
+  "providersThresholdNote": {
+    "message": "Web-stranica se blokira kada je označe dva vaša pružatelja, ili samo jedan ako manje od četiri njih provjerava tu prijetnju."
+  },
   "resetDefaultProviders": {
     "message": "Vrati pružatelje zaštite na zadano"
   },
@@ -146,7 +149,7 @@
     "message": "Zanemari prag blokiranja"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Kada je omogućeno, svaka domena koju ovaj pružatelj označi bit će odmah blokirana, zaobilazeći prag od dva pružatelja. To može povećati broj lažno pozitivnih rezultata."
+    "message": "Blokira svaku web-stranicu koju ovaj pružatelj označi, čak i ako je nijedan drugi pružatelj ne označi. To može povećati broj lažno pozitivnih rezultata."
   },
   "blockNewlyRegistered": {
     "message": "Blokiraj nedavno registrirane domene"

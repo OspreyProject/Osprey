@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Dostawcy ochrony"
   },
+  "providersThresholdNote": {
+    "message": "Strona jest blokowana, gdy oznaczą ją dwaj Twoi dostawcy, lub tylko jeden, jeśli mniej niż czterech z nich sprawdza to zagrożenie."
+  },
   "resetDefaultProviders": {
     "message": "Przywróć dostawców ochrony"
   },
@@ -146,7 +149,7 @@
     "message": "Ignoruj próg blokowania"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Po włączeniu każda domena oznaczona przez tego dostawcę zostanie natychmiast zablokowana, z pominięciem progu dwóch dostawców. Może to zwiększyć liczbę fałszywych alarmów."
+    "message": "Blokuje każdą stronę oznaczoną przez tego dostawcę, nawet jeśli żaden inny dostawca jej nie oznaczy. Może to zwiększyć liczbę fałszywych alarmów."
   },
   "blockNewlyRegistered": {
     "message": "Blokuj niedawno zarejestrowane domeny"

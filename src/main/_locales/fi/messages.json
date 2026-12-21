@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Suojauksen tarjoajat"
   },
+  "providersThresholdNote": {
+    "message": "Sivusto estetään, kun kaksi tarjoajistasi merkitsee sen, tai vain yksi, jos alle neljä niistä tarkistaa kyseisen uhan."
+  },
   "resetDefaultProviders": {
     "message": "Palauta suojauksen tarjoajat"
   },
@@ -146,7 +149,7 @@
     "message": "Ohita estokynnys"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Kun tämä on käytössä, mikä tahansa tämän tarjoajan merkitsemä verkkotunnus estetään välittömästi ohittaen kahden tarjoajan kynnyksen. Tämä voi lisätä vääriä positiivisia tuloksia."
+    "message": "Estää kaikki sivustot, jotka tämä tarjoaja merkitsee, vaikka mikään muu tarjoaja ei merkitsisi niitä. Tämä voi lisätä vääriä hälytyksiä."
   },
   "blockNewlyRegistered": {
     "message": "Estä äskettäin rekisteröidyt verkkotunnukset"

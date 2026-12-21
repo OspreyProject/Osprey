@@ -120,7 +120,7 @@ globalThis.OspreyProviderList = (() => {
         return row;
     }
 
-    function createSection(title, items, extraHeaderControl = null) {
+    function createSection(title, description, items, extraHeaderControl = null) {
         const section = formHelpers.createElement('div', {
             className: 'provider-section',
         });
@@ -128,6 +128,11 @@ globalThis.OspreyProviderList = (() => {
         section.appendChild(extraHeaderControl || formHelpers.createElement('p', {
             className: 'section-label providers-label',
             textContent: title,
+        }));
+
+        section.appendChild(formHelpers.createElement('p', {
+            className: 'section-description',
+            textContent: description,
         }));
 
         const inner = formHelpers.createElement('div', {
@@ -320,6 +325,8 @@ globalThis.OspreyProviderList = (() => {
 
         const builtInSection = createSection(
             LangUtil.PROVIDERS_SECTION,
+            // blocking-service.js getBlockingThreshold: two flags, or one when fewer than four enabled providers check that threat.
+            LangUtil.PROVIDERS_THRESHOLD_NOTE,
             builtInItems,
         );
 

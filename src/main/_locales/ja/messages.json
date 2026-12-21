@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "保護プロバイダー"
   },
+  "providersThresholdNote": {
+    "message": "2 つのプロバイダーが検出するとウェブサイトはブロックされます。その脅威を確認するプロバイダーが 4 つ未満の場合は 1 つで十分です。"
+  },
   "resetDefaultProviders": {
     "message": "保護プロバイダーをリセット"
   },
@@ -146,7 +149,7 @@
     "message": "ブロックしきい値を無視"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "有効にすると、このプロバイダーがフラグを付けたドメインは、2 つのプロバイダーのしきい値を回避して直ちにブロックされます。これにより誤検知が増える可能性があります。"
+    "message": "このプロバイダーが検出したウェブサイトは、他のプロバイダーが検出しなくてもブロックされます。誤検出が増える可能性があります。"
   },
   "blockNewlyRegistered": {
     "message": "最近登録されたドメインをブロック"

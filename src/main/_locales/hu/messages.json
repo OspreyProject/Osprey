@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Védelmi szolgáltatók"
   },
+  "providersThresholdNote": {
+    "message": "Egy webhely akkor lesz letiltva, ha két szolgáltatód megjelöli, vagy már egy is, ha négynél kevesebb ellenőrzi az adott fenyegetést."
+  },
   "resetDefaultProviders": {
     "message": "Védelmi szolgáltatók visszaállítása"
   },
@@ -146,7 +149,7 @@
     "message": "Blokkolási küszöb figyelmen kívül hagyása"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Ha engedélyezve van, a szolgáltató által megjelölt bármely domain azonnal letiltásra kerül, megkerülve a kétszolgáltatós küszöböt. Ez növelheti a téves riasztások számát."
+    "message": "Letilt minden webhelyet, amelyet ez a szolgáltató megjelöl, akkor is, ha más szolgáltató nem jelöli meg. Ez több téves riasztást okozhat."
   },
   "blockNewlyRegistered": {
     "message": "Nemrég regisztrált domainek blokkolása"

@@ -133,6 +133,9 @@
   "providersSection": {
     "message": "Fornecedores de proteção"
   },
+  "providersThresholdNote": {
+    "message": "Um site é bloqueado quando dois dos seus fornecedores o assinalam, ou apenas um se menos de quatro deles verificarem essa ameaça."
+  },
   "resetDefaultProviders": {
     "message": "Repor fornecedores de proteção"
   },
@@ -146,7 +149,7 @@
     "message": "Ignorar limite de bloqueio"
   },
   "bypassBlockingThresholdTooltip": {
-    "message": "Quando ativado, qualquer domínio sinalizado por este fornecedor será bloqueado de imediato, ignorando o limite de dois fornecedores. Isto pode aumentar os falsos positivos."
+    "message": "Bloqueia qualquer site que este fornecedor assinale, mesmo que nenhum outro fornecedor o assinale. Isto pode aumentar os falsos positivos."
   },
   "blockNewlyRegistered": {
     "message": "Bloquear domínios registados recentemente"

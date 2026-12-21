@@ -824,13 +824,32 @@ test('block categories render user-visible entries with stored or default values
     ]);
     // A non-boolean stored value falls back to the category default.
     assert.deepEqual(boxes.map(box => box.checked), [true, false, true]);
-    assert.equal(rows[0].getAttribute('title'), 't:adsTip');
+    assert.equal(rows[0].querySelector('.provider-option-hint').textContent, 't:adsTip');
     assert.equal(rows[0].querySelector('.provider-bypass-label-text').textContent, 't:adsLabel');
 
     boxes[1].checked = true;
     boxes[1].fire('change');
     await settle();
     assert.deepEqual(store.calls, [['setBlockCategory', 'alpha', 'adult', true]]);
+});
+
+test('each provider option shows what it does as visible text tied to its checkbox, not a tooltip', () => {
+    const optionHints = item => item.querySelectorAll('.provider-option').map(option => {
+        const box = option.querySelector('INPUT');
+        const hint = option.querySelector('.provider-option-hint');
+        assert.equal(option.querySelector('.provider-bypass-row').getAttribute('title'), null);
+        assert.equal(box.getAttribute('aria-describedby'), hint.id);
+        return [box.id, hint.textContent];
+    });
+    const definition = builtIn({blockCategories: [{key: 'ads', label: 'adsLabel', tooltip: 'adsTip'}]});
+
+    for (const runtime of [null, {effectiveState: {app: {lockProviderSettings: true}}}]) {
+        const {card} = createCardFixture();
+        assert.deepEqual(optionHints(card.buildProviderCard(definition, {}, runtime)), [
+            ['bypass-threshold-alpha', 'BYPASS_BLOCKING_THRESHOLD_TOOLTIP'],
+            ['block-category-alpha-ads', 't:adsTip'],
+        ]);
+    }
 });
 
 test('block category change reverts and reports when saving fails', async () => {
@@ -1286,6 +1305,16 @@ test('the disable-all switch sits in the footer after the provider list, not abo
     assert.ok(footer.classList.contains('reset-footer'));
     assert.ok(footer.children[0].classList.contains('master-disable-row'));
     assert.ok(footer.children[1].classList.contains('reset-footer-row'));
+});
+
+test('the provider list explains the blocking threshold under its label', () => {
+    const {list, container} = createListFixture();
+    list.render({providers: {}, app: {}}, {effectiveState: {app: {}}});
+
+    const section = container.children[0];
+    assert.deepEqual(section.children.slice(0, 2).map(child => [child.classList.contains('section-label'), child.textContent]),
+        [[true, 'PROVIDERS_SECTION'], [false, 'PROVIDERS_THRESHOLD_NOTE']]);
+    assert.ok(section.children[1].classList.contains('section-description'));
 });
 
 test('render marks providers locked under disable-all and without provider state', () => {
