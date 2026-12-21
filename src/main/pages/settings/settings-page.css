@@ -1031,7 +1031,9 @@ html[dir="rtl"] .toast-notification:not(.toast-visible) {
     flex: 1;
     font-size: 0.8125rem;
     color: var(--text-bright);
-    word-break: break-all;
+    /* Wraps after a dot (the <wbr> hostnameNodes adds); only a label too long for the row breaks inside. */
+    min-width: 0;
+    overflow-wrap: anywhere;
     /* Hostnames always read left to right, so "*.example.com" keeps its "*." in front
        on a right-to-left page. */
     direction: ltr;
@@ -1053,9 +1055,7 @@ html[dir="rtl"] .excl-row-host {
 }
 
 /* Site cards (collapsible, matching the provider cards) */
-.excl-item-host {
-    word-break: break-all;
-}
+/* .provider-name already wraps with overflow-wrap: anywhere, which the <wbr> after each dot comes before. */
 
 .excl-item-body {
     display: none;

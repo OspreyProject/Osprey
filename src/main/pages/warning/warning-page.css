@@ -231,9 +231,13 @@ html[dir="rtl"] #url {
     text-align: right;
 }
 
-/* The hostname is bolded so a look-alike domain stands out from the path. */
+/* The hostname is bolded so a look-alike domain stands out from the path. It wraps after a dot
+   (the <wbr> warning-page.js adds), not mid-label like the path; only a label too long for the
+   line breaks inside. */
 #url strong {
     font-weight: 700;
+    word-break: normal;
+    overflow-wrap: anywhere;
 }
 
 .provider-detail {

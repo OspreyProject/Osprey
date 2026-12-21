@@ -102,6 +102,21 @@ globalThis.OspreyFormHelpers = (() => {
         return element;
     }
 
+    // A hostname split after each dot with <wbr>, so a narrow row wraps it between labels
+    // ("my-bank-portal." / "co.uk") rather than inside one, where people read it to judge it.
+    function hostnameNodes(hostname) {
+        const parts = String(hostname).split(/(?<=\.)/);
+        const nodes = [];
+
+        for (let i = 0, len = parts.length; i < len; i++) {
+            if (i > 0) {
+                nodes.push(document.createElement('wbr'));
+            }
+            nodes.push(parts[i]);
+        }
+        return nodes;
+    }
+
     function createClassElement(tagName, className, ...children) {
         return createElement(tagName, {className}, ...children);
     }
@@ -311,6 +326,7 @@ globalThis.OspreyFormHelpers = (() => {
     return Object.freeze({
         maxAPIKeyLength,
         createElement,
+        hostnameNodes,
         createConfirmPanel,
         sanitizeMultiline,
         normalizeProviderName,

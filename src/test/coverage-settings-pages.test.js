@@ -816,6 +816,26 @@ test('exclusions page lists trusted sites sorted by host and groups bypasses by 
     assert.deepEqual(texts(cards[0], '.excl-entry-name'), ['gamma']);
 });
 
+test('a hostname on the exclusions page wraps only after a dot, never inside a label', async () => {
+    const fixture = createExclusions({
+        data: {
+            globalAllowPatterns: ['my-bank-portal.co.uk', 'localhost'],
+            providers: {alpha: [{lookupKey: 'https://login.my-bank-portal.co.uk/'}]},
+        },
+    });
+    await fixture.page.render(runtimeWith());
+    const parts = element => element.children.map(node => node.tagName ?? node.textContent);
+
+    const [local, bank] = fixture.container.querySelectorAll('.excl-row-host');
+    assert.equal(bank.textContent, 'my-bank-portal.co.uk');
+    assert.deepEqual(parts(bank), ['my-bank-portal.', 'WBR', 'co.', 'WBR', 'uk']);
+    assert.deepEqual(parts(local), ['localhost']);
+
+    const card = fixture.container.querySelector('.excl-item-host');
+    assert.equal(card.textContent, 'login.my-bank-portal.co.uk');
+    assert.deepEqual(parts(card), ['login.', 'WBR', 'my-bank-portal.', 'WBR', 'co.', 'WBR', 'uk']);
+});
+
 test('each exclusions section says what its entries do, with the real expiry of ignored warnings', async () => {
     const descriptions = async (app, lang = 'en') => {
         const fixture = createExclusions();

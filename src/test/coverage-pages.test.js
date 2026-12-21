@@ -1325,6 +1325,10 @@ test('warning page sets the blocked hostname apart from the rest of the address'
         ['strong', 'secure-login.paypa1-account-verify.com'],
         ['#text', '/signin'],
     ]);
+    // A narrow screen wraps the hostname only after a dot, never inside a label people read to judge it.
+    assert.deepEqual(parts(url.children[1]), [
+        ['#text', 'secure-login.'], ['wbr', ''], ['#text', 'paypa1-account-verify.'], ['wbr', ''], ['#text', 'com'],
+    ]);
 
     // A look-alike in the user name part is not the host; the port stays plain.
     fixture.pong({known: true, blockedUrl: 'https://bank.example@evil.example:8443/x?y=1'});
@@ -1336,6 +1340,7 @@ test('warning page sets the blocked hostname apart from the rest of the address'
 
     fixture.pong({known: true, blockedUrl: 'http://[2001:db8::1]/'});
     assert.deepEqual(parts(url), [['#text', 'http://'], ['strong', '[2001:db8::1]'], ['#text', '/']]);
+    assert.deepEqual(parts(url.children[1]), [['#text', '[2001:db8::1]']]);
 
     const unavailable = loadWarning({blockedUrl: null});
     await settle();

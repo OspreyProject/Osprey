@@ -226,8 +226,7 @@ globalThis.OspreyExclusionsPage = (() => {
 
         const nameElement = formHelpers.createElement('span', {
             className: 'provider-name excl-item-host',
-            textContent: title,
-        });
+        }, formHelpers.hostnameNodes(title));
 
         const arrow = formHelpers.createElement('span', {
             className: 'expand-arrow'
@@ -340,8 +339,7 @@ globalThis.OspreyExclusionsPage = (() => {
 
             formHelpers.createElement('span', {
                 className: 'excl-row-host',
-                textContent: host
-            }),
+            }, formHelpers.hostnameNodes(host)),
         );
 
         if (!readOnly) {

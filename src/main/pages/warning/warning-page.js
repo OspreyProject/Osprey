@@ -747,8 +747,12 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
             return;
         }
 
+        // A <wbr> after each dot lets a narrow screen wrap the hostname between labels, not inside one.
         const host = document.createElement('strong');
-        host.textContent = hostname;
+        const labels = hostname.split(/(?<=\.)/);
+        host.replaceChildren(...labels.flatMap((label, index) => (index === 0
+            ? [document.createTextNode(label)]
+            : [document.createElement('wbr'), document.createTextNode(label)])));
         element.replaceChildren(
             document.createTextNode(blockedUrl.slice(0, hostStart)),
             host,
