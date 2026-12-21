@@ -238,7 +238,8 @@ if (typeof importScripts === 'function') {
         if (managedDecision.allowed) {
             return 'admin-allowed';
         }
-        return await cacheService.matchesGlobalPattern(parsed) ? 'excluded' : 'checked';
+        const excluded = await cacheService.matchesGlobalPattern(parsed);
+        return excluded ? 'excluded' : 'checked';
     };
 
     const messageHandlers = {
