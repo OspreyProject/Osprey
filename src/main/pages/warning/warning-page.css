@@ -464,9 +464,24 @@ html[dir="rtl"] #url {
     margin: 0;
     font: inherit;
     color: var(--text-muted);
+    /* Always underlined: a pointer cursor is the only other cue, and touch screens have none. */
+    text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
+}
+
+/* Report is the path for a block that looks wrong, so it takes the page's link color (as the
+   support link does); Always allow stays the quieter grey. */
+#reportWebsite {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent-border);
+}
+
+#reportWebsite:hover:not(:disabled) {
+    color: var(--accent-ink-hover);
+    text-decoration-color: currentColor;
 }
 
 /* Keeps Allow apart from Report above it, so a tap meant for one does not land on the other. */
