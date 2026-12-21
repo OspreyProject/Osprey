@@ -63,6 +63,7 @@
             'welcomeHowStep2',
             'welcomeIconHeading',
             'welcomeIconBody',
+            'welcomePrivacyBody',
         ];
 
         for (const id of translatedIds) {
@@ -73,6 +74,7 @@
         setText('previewText', LangUtil.RECOMMENDATION);
         setText('previewBack', LangUtil.BACK_BUTTON);
         setText('doneButton', LangUtil.translate('welcomeDoneButton'));
+        setText('welcomePrivacyLink', LangUtil.translate('aboutPrivacy'));
 
         // The sample's button looks like the real warning page's, so it is labeled as an example
         // on screen too. The caption sits inside role="img", so screen readers hear it once, as

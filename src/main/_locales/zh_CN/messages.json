@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "在您浏览网页时，Osprey 会将您访问的每个链接与一个包含已知危险链接的庞大数据库进行比对。如果您访问危险网站，Osprey 会阻止它打开，并改为向您显示警告页面："
   },
+  "welcomePrivacyBody": {
+    "message": "为检查网站，Osprey 会将其地址发送到 Osprey 的服务器，由服务器询问你已开启的提供商。提供商看到的是服务器的 IP 地址，而不是你的。"
+  },
   "welcomeIconHeading": {
     "message": "我怎么知道它正在工作？"
   },

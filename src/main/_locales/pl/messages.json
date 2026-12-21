@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Podczas przeglądania Osprey sprawdza każdy odwiedzany link w ogromnej bazie znanych niebezpiecznych linków. Jeśli odwiedzisz niebezpieczną stronę, Osprey nie pozwoli jej się otworzyć i zamiast niej pokaże stronę z ostrzeżeniem:"
   },
+  "welcomePrivacyBody": {
+    "message": "Aby sprawdzić stronę, Osprey wysyła jej adres na serwer Osprey, który pyta włączonych przez Ciebie dostawców. Dostawcy widzą adres IP serwera, a nie Twój."
+  },
   "welcomeIconHeading": {
     "message": "Skąd mam wiedzieć, że działa?"
   },

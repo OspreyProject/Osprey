@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Medan du surfar kontrollerar Osprey varje länk du besöker mot en enorm databas med kända farliga länkar. Om du besöker en farlig webbplats hindrar Osprey den från att öppnas och visar en varningssida i stället:"
   },
+  "welcomePrivacyBody": {
+    "message": "För att kontrollera en webbplats skickar Osprey adressen till Ospreys server, som frågar de leverantörer du har aktiverat. Leverantörerna ser serverns IP-adress, inte din."
+  },
   "welcomeIconHeading": {
     "message": "Hur vet jag att det fungerar?"
   },

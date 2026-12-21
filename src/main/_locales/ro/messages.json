@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "În timp ce navigați, Osprey verifică fiecare link pe care îl accesați într-o bază de date uriașă cu linkuri periculoase cunoscute. Dacă accesați un site periculos, Osprey îl împiedică să se deschidă și vă afișează în schimb o pagină de avertizare:"
   },
+  "welcomePrivacyBody": {
+    "message": "Pentru a verifica un site web, Osprey trimite adresa acestuia la serverul Osprey, care întreabă furnizorii pe care i-ai activat. Furnizorii văd adresa IP a serverului, nu pe a ta."
+  },
   "welcomeIconHeading": {
     "message": "Cum știu că funcționează?"
   },

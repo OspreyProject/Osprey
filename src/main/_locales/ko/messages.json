@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Osprey는 웹을 탐색하는 동안 방문하는 모든 링크를 알려진 위험한 링크가 담긴 방대한 데이터베이스와 대조합니다. 위험한 웹사이트를 방문하면 Osprey가 사이트가 열리지 않도록 막고 대신 경고 페이지를 보여줍니다:"
   },
+  "welcomePrivacyBody": {
+    "message": "Osprey는 웹사이트를 확인할 때 주소를 Osprey 서버로 보내고, 서버가 켜 둔 제공업체에 확인을 요청합니다. 제공업체에는 사용자의 IP 주소가 아닌 서버의 IP 주소가 보입니다."
+  },
   "welcomeIconHeading": {
     "message": "제대로 작동하는지 어떻게 알 수 있나요?"
   },

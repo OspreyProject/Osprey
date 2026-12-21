@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Mens du browser, tjekker Osprey hvert link, du besøger, mod en enorm database over kendte farlige links. Hvis du besøger et farligt websted, forhindrer Osprey det i at åbne og viser dig i stedet en advarselsside:"
   },
+  "welcomePrivacyBody": {
+    "message": "For at tjekke et websted sender Osprey dets adresse til Ospreys server, som spørger de udbydere, du har slået til. Udbyderne ser serverens IP-adresse, ikke din."
+  },
   "welcomeIconHeading": {
     "message": "Hvordan ved jeg, at det virker?"
   },

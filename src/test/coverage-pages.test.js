@@ -537,6 +537,12 @@ test('welcome page has one h1, the logo, named by the page title', () => {
     const preview = html.match(/<div class="preview"[^>]*id="warningPreview">([\s\S]*?)<\/div>/)[1];
     assert.match(preview, /^\s*<p id="previewCaption" class="preview-caption">/);
     assert.ok(preview.indexOf('previewCaption') < preview.indexOf('previewBack'));
+
+    // Right after the sample, the page says where addresses go and links the privacy policy.
+    const afterPreview = html.slice(html.indexOf('id="warningPreview"'), html.indexOf('id="welcomeIconHeading"'));
+    assert.match(afterPreview, /<p class="privacy-note">\s*<span id="welcomePrivacyBody">/);
+    assert.match(afterPreview,
+        /<a id="welcomePrivacyLink" href="https:\/\/osprey\.ac\/privacy" target="_blank" rel="noopener noreferrer"/);
 });
 
 test('welcome page translates its text and closes its own tab when done', async () => {
@@ -561,6 +567,8 @@ test('welcome page translates its text and closes its own tab when done', async 
     assert.equal(text('doneButton'), 't:welcomeDoneButton');
     assert.equal(fixture.elements.get('warningPreview').getAttribute('aria-label'), 't:welcomeWarningPreviewAlt');
     assert.equal(text('previewCaption'), 't:welcomeWarningPreviewAlt');
+    assert.equal(text('welcomePrivacyBody'), 't:welcomePrivacyBody');
+    assert.equal(text('welcomePrivacyLink'), 't:aboutPrivacy');
     // The h1 around the logo reads the page title, and the script no longer names the logo images.
     assert.equal(text('welcomeTitleText'), 't:welcomeTitle');
     assert.equal(fixture.elements.has('logo'), false);

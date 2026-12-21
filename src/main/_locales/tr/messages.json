@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Siz internette gezinirken Osprey, ziyaret ettiğiniz her bağlantıyı bilinen tehlikeli bağlantılardan oluşan devasa bir veritabanıyla karşılaştırır. Tehlikeli bir web sitesini ziyaret ederseniz, Osprey sitenin açılmasını engeller ve bunun yerine size bir uyarı sayfası gösterir:"
   },
+  "welcomePrivacyBody": {
+    "message": "Osprey bir web sitesini kontrol etmek için adresini Osprey sunucusuna gönderir; sunucu da açtığınız sağlayıcılara sorar. Sağlayıcılar sizin değil, sunucunun IP adresini görür."
+  },
   "welcomeIconHeading": {
     "message": "Çalıştığını nasıl anlarım?"
   },

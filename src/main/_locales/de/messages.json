@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Während Sie surfen, prüft Osprey jeden Link, den Sie besuchen, anhand einer riesigen Datenbank bekannter gefährlicher Links. Wenn Sie eine gefährliche Website besuchen, verhindert Osprey, dass sie sich öffnet, und zeigt Ihnen stattdessen eine Warnseite an:"
   },
+  "welcomePrivacyBody": {
+    "message": "Um eine Website zu prüfen, sendet Osprey ihre Adresse an den Osprey-Server, der die von Ihnen aktivierten Anbieter abfragt. Die Anbieter sehen die IP-Adresse des Servers, nicht Ihre."
+  },
   "welcomeIconHeading": {
     "message": "Woran erkenne ich, dass es funktioniert?"
   },

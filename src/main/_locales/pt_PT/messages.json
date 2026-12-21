@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Enquanto navega, o Osprey verifica cada ligação que abre numa enorme base de dados de ligações perigosas conhecidas. Se abrir um site perigoso, o Osprey impede que este abra e mostra-lhe uma página de aviso em vez disso:"
   },
+  "welcomePrivacyBody": {
+    "message": "Para verificar um site, o Osprey envia o respetivo endereço ao servidor do Osprey, que consulta os fornecedores que ativou. Os fornecedores veem o endereço IP do servidor, não o seu."
+  },
   "welcomeIconHeading": {
     "message": "Como sei que está a funcionar?"
   },

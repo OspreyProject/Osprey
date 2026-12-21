@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Dok pregledavate internet, Osprey provjerava svaku poveznicu koju posjetite u ogromnoj bazi podataka poznatih opasnih poveznica. Ako posjetite opasnu web-stranicu, Osprey sprječava njezino otvaranje i umjesto nje prikazuje stranicu upozorenja:"
   },
+  "welcomePrivacyBody": {
+    "message": "Za provjeru web-stranice Osprey šalje njezinu adresu Ospreyjevu poslužitelju, koji pita pružatelje koje ste uključili. Pružatelji vide IP adresu poslužitelja, a ne vašu."
+  },
   "welcomeIconHeading": {
     "message": "Kako znam da radi?"
   },

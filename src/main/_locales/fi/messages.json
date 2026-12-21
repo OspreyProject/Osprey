@@ -453,6 +453,9 @@
   "welcomeHowStep2": {
     "message": "Kun selaat verkkoa, Osprey vertaa jokaista avaamaasi linkkiä valtavaan tietokantaan tunnetuista vaarallisista linkeistä. Jos avaat vaarallisen sivuston, Osprey estää sen avautumisen ja näyttää sen sijaan varoitussivun:"
   },
+  "welcomePrivacyBody": {
+    "message": "Tarkistaakseen sivuston Osprey lähettää sen osoitteen Ospreyn palvelimelle, joka kysyy käyttöön ottamiltasi palveluntarjoajilta. Palveluntarjoajat näkevät palvelimen IP-osoitteen, eivät sinun."
+  },
   "welcomeIconHeading": {
     "message": "Mistä tiedän, että se toimii?"
   },
