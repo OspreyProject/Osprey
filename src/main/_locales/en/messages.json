@@ -95,7 +95,7 @@
     "message": "This protection provider is disabled for commercial users."
   },
   "knownSafe": {
-    "message": "Known Safe"
+    "message": "Known safe"
   },
   "failed": {
     "message": "Failed"
@@ -116,10 +116,10 @@
     "message": "Suspicious"
   },
   "newlyRegistered": {
-    "message": "Newly Registered Domain"
+    "message": "Newly registered domain"
   },
   "dynamicDns": {
-    "message": "Dynamic DNS Domain"
+    "message": "Dynamic DNS domain"
   },
   "clearAllowedWebsites": {
     "message": "Clear all excluded websites"
@@ -418,6 +418,6 @@
     "message": "Your organization"
   },
   "lookalike": {
-    "message": "Lookalike Domain"
+    "message": "Lookalike domain"
   }
 }

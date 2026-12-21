@@ -100,6 +100,17 @@ test('every locale names its own language tag', () => {
     }
 });
 
+test('English warning reasons use sentence case', () => {
+    const english = readMessages('en');
+    // The reasons the warning page shows (lang-util.js result keys), keeping the DNS acronym.
+    const reasons = ['phishing', 'malicious', 'suspicious', 'newlyRegistered', 'dynamicDns', 'lookalike', 'knownSafe', 'allowed', 'failed', 'waiting'];
+
+    for (const key of reasons) {
+        const words = english[key].message.replace('DNS', 'dns').split(' ');
+        assert.ok(words.slice(1).every(word => word === word.toLowerCase()), `${key}: ${english[key].message}`);
+    }
+});
+
 test('every locale fills both provider-count numbers exactly once', async () => {
     for (const locale of locales) {
         const text = await renderPopupCount(locale, 3, 20);
