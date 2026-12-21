@@ -532,6 +532,11 @@ test('welcome page has one h1, the logo, named by the page title', () => {
     assert.match(h1, /id="logo"/);
     assert.match(h1, /id="logoLight"/);
     assert.match(h1, /id="welcomeTitleText"/);
+
+    // The sample warning is labeled as an example on screen, ahead of its look-alike button.
+    const preview = html.match(/<div class="preview"[^>]*id="warningPreview">([\s\S]*?)<\/div>/)[1];
+    assert.match(preview, /^\s*<p id="previewCaption" class="preview-caption">/);
+    assert.ok(preview.indexOf('previewCaption') < preview.indexOf('previewBack'));
 });
 
 test('welcome page translates its text and closes its own tab when done', async () => {
@@ -555,6 +560,7 @@ test('welcome page translates its text and closes its own tab when done', async 
     assert.equal(text('previewBack'), 'Back');
     assert.equal(text('doneButton'), 't:welcomeDoneButton');
     assert.equal(fixture.elements.get('warningPreview').getAttribute('aria-label'), 't:welcomeWarningPreviewAlt');
+    assert.equal(text('previewCaption'), 't:welcomeWarningPreviewAlt');
     // The h1 around the logo reads the page title, and the script no longer names the logo images.
     assert.equal(text('welcomeTitleText'), 't:welcomeTitle');
     assert.equal(fixture.elements.has('logo'), false);

@@ -74,10 +74,15 @@
         setText('previewBack', LangUtil.BACK_BUTTON);
         setText('doneButton', LangUtil.translate('welcomeDoneButton'));
 
+        // The sample's button looks like the real warning page's, so it is labeled as an example
+        // on screen too. The caption sits inside role="img", so screen readers hear it once, as
+        // the image's name.
+        const previewLabel = LangUtil.translate('welcomeWarningPreviewAlt');
+        setText('previewCaption', previewLabel);
         const preview = document.getElementById('warningPreview');
 
         if (preview !== null) {
-            preview.setAttribute('aria-label', LangUtil.translate('welcomeWarningPreviewAlt'));
+            preview.setAttribute('aria-label', previewLabel);
         }
 
         const doneButton = document.getElementById('doneButton');
