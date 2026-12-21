@@ -71,8 +71,8 @@ html, body {
     right: 0;
     top: 0;
     bottom: 0;
-    /* Keeps the centered title clear of the logo (50px) and the two header buttons (about 68px). */
-    padding-inline: 70px;
+    /* Keeps the centered title clear of the logo (50px) and the two header buttons with their gaps (about 74px). */
+    padding-inline: 76px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -114,10 +114,11 @@ html, body {
 }
 
 /* The first button pushes both to the right edge, with the theme toggle last. The
-   header stays left to right in every language (see theme.css). */
+   header stays left to right in every language (see theme.css). The 8px gap keeps a
+   slightly missed tap from landing on the other button. */
 .banner .welcome-button {
     margin-inline-start: auto;
-    margin-inline-end: 2px;
+    margin-inline-end: 8px;
 }
 
 /* 16px so it renders at 20px (matching the website) under the 1.25 body zoom */
