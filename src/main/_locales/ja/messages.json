@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "保護済み"
   },
+  "siteStatusChecked": {
+    "message": "Osprey はこのウェブサイトをチェックしています。"
+  },
+  "siteStatusExcluded": {
+    "message": "このウェブサイトは除外しているため、Osprey はチェックしません。"
+  },
+  "siteStatusAdminAllowed": {
+    "message": "組織がこのウェブサイトを許可しているため、Osprey はチェックしません。"
+  },
+  "siteStatusInternal": {
+    "message": "これはローカル ネットワークのアドレスのため、Osprey はプロバイダーに送信しません。"
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey がチェックするのはウェブサイトのみで、このページは対象外です。"
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey はこのウェブサイトをブロックしました。"
+  },
   "providersEnabledCount": {
     "message": "$enabled$ / $total$ 個のプロバイダーが有効",
     "placeholders": {

@@ -1804,6 +1804,7 @@ const backgroundHarness = (options = {}) => {
         ...browser,
     };
     const sandbox = {
+        URL,
         console,
         OspreyBrowserAPI: browserAPI,
         OspreyBadgeService: merged.badge,
@@ -1825,6 +1826,7 @@ const backgroundHarness = (options = {}) => {
 
     const context = vm.createContext(sandbox);
     load(context, 'platform/message-bus.js');
+    load(context, 'platform/url-service.js');
     return {
         context, listeners, calls, logs, popups, services: merged, api,
         start: () => load(context, 'background.js'),
@@ -2404,6 +2406,29 @@ test('reporting a website opens a given link or builds one from the provider def
     assert.deepEqual(h.logs.warn, ['No provider definition found for origin unknown-provider when building report URL']);
     assert.deepEqual((await send(h, {messageType, origin: 'known-provider'})).responses, [{ok: false}]);
     assert.equal(h.named('reportWebsite').length, 2);
+});
+
+test('site status reports how Osprey treats the popup tab\'s address, in the order a scan applies', async () => {
+    const h = await started({services: {cache: {getManagedListDecision: async () => ({allowed: false, blocked: false})}}});
+    const status = async url => (await send(h, {messageType: 'getSiteStatus', url}, {id: 'osprey'})).responses;
+    h.services.cache.matchesGlobalPattern = async url => url.hostname === 'trusted.example';
+
+    assert.deepEqual(await status('https://news.example/a'), [{ok: true, status: 'checked'}]);
+    assert.deepEqual(await status('https://trusted.example/'), [{ok: true, status: 'excluded'}]);
+    assert.deepEqual(await status('http://192.168.1.1/'), [{ok: true, status: 'internal'}]);
+    assert.deepEqual(await status('chrome://settings/'), [{ok: true, status: 'unsupported'}]);
+    assert.deepEqual(await status(safeRuntimeURL('pages/warning/warning-page.html?url=x')), [{ok: true, status: 'blocked'}]);
+    assert.deepEqual(await status(42), [{ok: false}]);
+
+    // An administrator's lists win, as they do in a scan: a blocked entry before any exclusion,
+    // even for a local address, and an allowed one counts as excluded.
+    h.services.cache.getManagedListDecision = async url => ({allowed: url.hostname.startsWith('ok'), blocked: url.hostname.startsWith('bad')});
+    assert.deepEqual(await status('http://bad.local/'), [{ok: true, status: 'blocked'}]);
+    assert.deepEqual(await status('https://ok.example/'), [{ok: true, status: 'admin-allowed'}]);
+
+    h.services.cache.getManagedListDecision = rejecting('lists unavailable');
+    assert.deepEqual(await status('https://news.example/'), [{ok: false}]);
+    assert.deepEqual(h.logs.error, ['Failed GET_SITE_STATUS']);
 });
 
 test('exclusion messages validate their payload and pass it to the cache', async () => {

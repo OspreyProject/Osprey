@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Защищено"
   },
+  "siteStatusChecked": {
+    "message": "Osprey проверяет этот сайт."
+  },
+  "siteStatusExcluded": {
+    "message": "Вы исключили этот сайт, поэтому Osprey его не проверяет."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Ваша организация разрешает этот сайт, поэтому Osprey его не проверяет."
+  },
+  "siteStatusInternal": {
+    "message": "Это адрес локальной сети, поэтому Osprey не отправляет его поставщикам."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey проверяет только сайты, а не эту страницу."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey заблокировал этот сайт."
+  },
   "providersEnabledCount": {
     "message": "Включено поставщиков: $enabled$ из $total$",
     "placeholders": {

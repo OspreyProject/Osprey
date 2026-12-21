@@ -606,6 +606,8 @@ const loadPopup = (options = {}) => {
     const documentListeners = [];
     const logs = {warn: [], error: []};
     const counted = [];
+    const queries = [];
+    const sentMessages = [];
     let openedOptions = 0;
     let closed = 0;
     const element = id => {
@@ -635,6 +637,14 @@ const loadPopup = (options = {}) => {
                 openedOptions++;
                 return options.openOptions ? options.openOptions() : Promise.resolve();
             },
+            tabsQuery: query => {
+                queries.push({...query});
+                return options.tabsQuery ? options.tabsQuery(query) : Promise.resolve([{url: 'https://news.example/'}]);
+            },
+            runtimeSendMessage: message => {
+                sentMessages.push({...message});
+                return options.sendMessage ? options.sendMessage(message) : Promise.resolve({ok: true, status: 'checked'});
+            },
         },
         OspreyProviderStateStore: {
             getState: options.getState ?? (async () => options.state),
@@ -654,12 +664,74 @@ const loadPopup = (options = {}) => {
     }
 
     const context = vm.createContext(globals);
+    load(context, 'platform/message-bus.js');
     load(context, 'pages/popup/popup-page.js');
     return {
-        context, document, elements, documentListeners, logs, counted,
+        context, document, elements, documentListeners, logs, counted, queries, sentMessages,
         openedOptions: () => openedOptions, closed: () => closed,
     };
 };
+
+test('popup says how Osprey treats the site in the current tab', async () => {
+    const fixture = loadPopup();
+    await settle();
+    const line = fixture.elements.get('siteStatus');
+    assert.deepEqual(fixture.queries, [{active: true, currentWindow: true}]);
+    assert.deepEqual(fixture.sentMessages, [{messageType: 'getSiteStatus', url: 'https://news.example/'}]);
+    assert.equal(line.textContent, 'SITE_STATUS_CHECKED');
+    assert.equal(line.hidden, false);
+
+    for (const [status, text] of [
+        ['excluded', 'SITE_STATUS_EXCLUDED'],
+        ['admin-allowed', 'SITE_STATUS_ADMIN_ALLOWED'],
+        ['internal', 'SITE_STATUS_INTERNAL'],
+        ['unsupported', 'SITE_STATUS_UNSUPPORTED'],
+        ['blocked', 'SITE_STATUS_BLOCKED'],
+    ]) {
+        const other = loadPopup({sendMessage: async () => ({ok: true, status})});
+        await settle();
+        assert.equal(other.elements.get('siteStatus').textContent, text, status);
+        assert.equal(other.elements.get('siteStatus').hidden, false, status);
+    }
+});
+
+test('popup leaves the site line hidden when it cannot tell', async () => {
+    const cases = [
+        {sendMessage: async () => ({ok: false})},
+        {sendMessage: async () => ({ok: true, status: 'unknown'})},
+        {sendMessage: async () => undefined},
+        {sendMessage: async () => {
+            throw new Error('no receiver');
+        }},
+        {tabsQuery: async () => []},
+        {tabsQuery: async () => [{}]},
+        {tabsQuery: async () => {
+            throw new Error('no tabs');
+        }},
+    ];
+
+    for (const [index, options] of cases.entries()) {
+        const fixture = loadPopup(options);
+        await settle();
+        const line = fixture.elements.get('siteStatus');
+        assert.equal(line.hidden, true, String(index));
+        assert.equal(line.textContent, '', String(index));
+    }
+
+    const noTabUrl = loadPopup({tabsQuery: async () => [{}]});
+    await settle();
+    assert.deepEqual(noTabUrl.sentMessages, []);
+    const disabled = loadPopup({enabled: 0});
+    await settle();
+    // With no provider on, the heading already says nothing is checked, so the line is never shown.
+    assert.deepEqual(disabled.queries, []);
+    assert.equal(disabled.elements.has('siteStatus'), false);
+
+    // A popup without the line asks nothing.
+    const noLine = loadPopup({noElements: true});
+    await settle();
+    assert.deepEqual(noLine.queries, []);
+});
 
 test('popup shows protection status, organization branding, and opens settings', async () => {
     const fixture = loadPopup({

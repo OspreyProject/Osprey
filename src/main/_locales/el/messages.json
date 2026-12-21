@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Προστατευμένος"
   },
+  "siteStatusChecked": {
+    "message": "Το Osprey ελέγχει αυτόν τον ιστότοπο."
+  },
+  "siteStatusExcluded": {
+    "message": "Εξαιρέσατε αυτόν τον ιστότοπο, οπότε το Osprey δεν τον ελέγχει."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Ο οργανισμός σας επιτρέπει αυτόν τον ιστότοπο, οπότε το Osprey δεν τον ελέγχει."
+  },
+  "siteStatusInternal": {
+    "message": "Αυτή είναι διεύθυνση τοπικού δικτύου, οπότε το Osprey δεν τη στέλνει σε παρόχους."
+  },
+  "siteStatusUnsupported": {
+    "message": "Το Osprey ελέγχει μόνο ιστότοπους, όχι αυτή τη σελίδα."
+  },
+  "siteStatusBlocked": {
+    "message": "Το Osprey απέκλεισε αυτόν τον ιστότοπο."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ από $total$ πάροχοι ενεργοποιημένοι",
     "placeholders": {

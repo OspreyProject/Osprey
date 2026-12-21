@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "受保護"
   },
+  "siteStatusChecked": {
+    "message": "Osprey 會檢查此網站。"
+  },
+  "siteStatusExcluded": {
+    "message": "你已排除此網站，因此 Osprey 不會檢查它。"
+  },
+  "siteStatusAdminAllowed": {
+    "message": "你的組織允許此網站，因此 Osprey 不會檢查它。"
+  },
+  "siteStatusInternal": {
+    "message": "這是本機網路位址，因此 Osprey 不會將其傳送給提供者。"
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey 只檢查網站，不檢查此頁面。"
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey 已封鎖此網站。"
+  },
   "providersEnabledCount": {
     "message": "已啟用 $enabled$ 家提供者（共 $total$ 家）",
     "placeholders": {

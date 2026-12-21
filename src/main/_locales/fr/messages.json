@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Protégé"
   },
+  "siteStatusChecked": {
+    "message": "Osprey vérifie ce site web."
+  },
+  "siteStatusExcluded": {
+    "message": "Vous avez exclu ce site web, donc Osprey ne le vérifie pas."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Votre organisation autorise ce site web, donc Osprey ne le vérifie pas."
+  },
+  "siteStatusInternal": {
+    "message": "Il s'agit d'une adresse du réseau local, donc Osprey ne l'envoie pas aux fournisseurs."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey vérifie uniquement les sites web, pas cette page."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey a bloqué ce site web."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ fournisseurs activés sur $total$",
     "placeholders": {

@@ -84,6 +84,7 @@ if (typeof importScripts === 'function') {
     const providerStateStore = globalThis.OspreyProviderStateStore;
     const reportLinkBuilder = globalThis.OspreyReportLinkBuilder;
     const resultAggregationService = globalThis.OspreyResultAggregationService;
+    const urlService = globalThis.OspreyUrlService;
 
     // Each warning tab watching for an administrator's approval asks every minute, so the tabs share
     // one refresh: a recheck joins one in flight, and one within the floor of the last successful
@@ -208,6 +209,36 @@ if (typeof importScripts === 'function') {
         } catch (error) {
             console.error('Failed to apply emergency settings migrations', error);
         }
+    };
+
+    // How a scan would treat an address, for the popup's status line. The checks run in the order
+    // OspreyProviderEngine.scanUrl applies them: an administrator's blocklist first, then internal
+    // hosts (never sent to a provider), then the administrator's allowlist and the user's trusted sites.
+    const siteStatus = async url => {
+        if (urlService.isWarningPageUrl(url)) {
+            return 'blocked';
+        }
+
+        const parsed = urlService.parseHttpUrl(url);
+
+        if (!parsed || !urlService.isNavigableHost(parsed.hostname)) {
+            return 'unsupported';
+        }
+
+        const managedDecision = await cacheService.getManagedListDecision(parsed);
+
+        if (managedDecision.blocked) {
+            return 'blocked';
+        }
+
+        if (urlService.isInternalHostname(parsed.hostname)) {
+            return 'internal';
+        }
+
+        if (managedDecision.allowed) {
+            return 'admin-allowed';
+        }
+        return await cacheService.matchesGlobalPattern(parsed) ? 'excluded' : 'checked';
     };
 
     const messageHandlers = {
@@ -345,6 +376,19 @@ if (typeof importScripts === 'function') {
                 sendResponse,
                 cacheService.removeProviderAllowed(message.providerId, message.lookupKey),
                 'Failed REMOVE_PROVIDER_EXCLUSION',
+            );
+        },
+
+        [messages.GET_SITE_STATUS]: (message, _tabId, sendResponse) => {
+            if (typeof message.url !== 'string') {
+                console.warn('OspreyBackground rejected GET_SITE_STATUS because the message payload was incomplete');
+                return respond(sendResponse, {ok: false});
+            }
+
+            return respondAsync(
+                sendResponse,
+                siteStatus(message.url).then(status => ({ok: true, status})),
+                'Failed GET_SITE_STATUS',
             );
         },
 

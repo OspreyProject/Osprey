@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "ได้รับการป้องกัน"
   },
+  "siteStatusChecked": {
+    "message": "Osprey ตรวจสอบเว็บไซต์นี้"
+  },
+  "siteStatusExcluded": {
+    "message": "คุณยกเว้นเว็บไซต์นี้ไว้ Osprey จึงไม่ตรวจสอบ"
+  },
+  "siteStatusAdminAllowed": {
+    "message": "องค์กรของคุณอนุญาตเว็บไซต์นี้ Osprey จึงไม่ตรวจสอบ"
+  },
+  "siteStatusInternal": {
+    "message": "นี่คือที่อยู่ในเครือข่ายภายใน Osprey จึงไม่ส่งไปยังผู้ให้บริการ"
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey ตรวจสอบเฉพาะเว็บไซต์ ไม่ใช่หน้านี้"
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey บล็อกเว็บไซต์นี้แล้ว"
+  },
   "providersEnabledCount": {
     "message": "เปิดใช้งานผู้ให้บริการ $enabled$ จาก $total$ ราย",
     "placeholders": {

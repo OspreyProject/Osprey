@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Beskyttet"
   },
+  "siteStatusChecked": {
+    "message": "Osprey sjekker dette nettstedet."
+  },
+  "siteStatusExcluded": {
+    "message": "Du har ekskludert dette nettstedet, så Osprey sjekker det ikke."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Organisasjonen din tillater dette nettstedet, så Osprey sjekker det ikke."
+  },
+  "siteStatusInternal": {
+    "message": "Dette er en adresse på det lokale nettverket, så Osprey sender den ikke til leverandører."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey sjekker bare nettsteder, ikke denne siden."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey blokkerte dette nettstedet."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ av $total$ leverandører aktivert",
     "placeholders": {

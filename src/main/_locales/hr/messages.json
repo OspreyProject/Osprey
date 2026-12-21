@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Zaštićeno"
   },
+  "siteStatusChecked": {
+    "message": "Osprey provjerava ovu web-stranicu."
+  },
+  "siteStatusExcluded": {
+    "message": "Isključili ste ovu web-stranicu, pa je Osprey ne provjerava."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Vaša organizacija dopušta ovu web-stranicu, pa je Osprey ne provjerava."
+  },
+  "siteStatusInternal": {
+    "message": "Ovo je adresa lokalne mreže, pa je Osprey ne šalje pružateljima."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey provjerava samo web-stranice, ne ovu stranicu."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey je blokirao ovu web-stranicu."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ od $total$ pružatelja omogućeno",
     "placeholders": {

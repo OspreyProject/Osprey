@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Skyddad"
   },
+  "siteStatusChecked": {
+    "message": "Osprey kontrollerar den här webbplatsen."
+  },
+  "siteStatusExcluded": {
+    "message": "Du har undantagit den här webbplatsen, så Osprey kontrollerar den inte."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Din organisation tillåter den här webbplatsen, så Osprey kontrollerar den inte."
+  },
+  "siteStatusInternal": {
+    "message": "Det här är en adress i det lokala nätverket, så Osprey skickar den inte till leverantörer."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey kontrollerar bara webbplatser, inte den här sidan."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey blockerade den här webbplatsen."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ av $total$ leverantörer aktiverade",
     "placeholders": {

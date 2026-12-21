@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Beschermd"
   },
+  "siteStatusChecked": {
+    "message": "Osprey controleert deze website."
+  },
+  "siteStatusExcluded": {
+    "message": "Je hebt deze website uitgesloten, dus Osprey controleert hem niet."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Je organisatie staat deze website toe, dus Osprey controleert hem niet."
+  },
+  "siteStatusInternal": {
+    "message": "Dit is een adres in het lokale netwerk, dus Osprey stuurt het niet naar providers."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey controleert alleen websites, niet deze pagina."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey heeft deze website geblokkeerd."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ van $total$ providers ingeschakeld",
     "placeholders": {

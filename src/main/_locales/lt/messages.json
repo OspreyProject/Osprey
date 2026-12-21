@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Apsaugota"
   },
+  "siteStatusChecked": {
+    "message": "Osprey tikrina šią svetainę."
+  },
+  "siteStatusExcluded": {
+    "message": "Šią svetainę išskyrėte, todėl Osprey jos netikrina."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Jūsų organizacija leidžia šią svetainę, todėl Osprey jos netikrina."
+  },
+  "siteStatusInternal": {
+    "message": "Tai vietinio tinklo adresas, todėl Osprey jo nesiunčia tiekėjams."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey tikrina tik svetaines, ne šį puslapį."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey užblokavo šią svetainę."
+  },
   "providersEnabledCount": {
     "message": "Įjungta $enabled$ iš $total$ tiekėjų",
     "placeholders": {

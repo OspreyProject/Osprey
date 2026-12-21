@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Chráněno"
   },
+  "siteStatusChecked": {
+    "message": "Osprey tento web kontroluje."
+  },
+  "siteStatusExcluded": {
+    "message": "Tento web jste vyloučili, takže ho Osprey nekontroluje."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Vaše organizace tento web povoluje, takže ho Osprey nekontroluje."
+  },
+  "siteStatusInternal": {
+    "message": "Toto je adresa místní sítě, takže ji Osprey neposílá poskytovatelům."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey kontroluje jen weby, ne tuto stránku."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey tento web zablokoval."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ z $total$ poskytovatelů zapnuto",
     "placeholders": {

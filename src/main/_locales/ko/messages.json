@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "보호됨"
   },
+  "siteStatusChecked": {
+    "message": "Osprey가 이 웹사이트를 확인합니다."
+  },
+  "siteStatusExcluded": {
+    "message": "이 웹사이트를 제외했으므로 Osprey가 확인하지 않습니다."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "조직에서 이 웹사이트를 허용하므로 Osprey가 확인하지 않습니다."
+  },
+  "siteStatusInternal": {
+    "message": "로컬 네트워크 주소이므로 Osprey가 제공업체에 보내지 않습니다."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey는 웹사이트만 확인하며 이 페이지는 확인하지 않습니다."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey가 이 웹사이트를 차단했습니다."
+  },
   "providersEnabledCount": {
     "message": "$total$개 중 $enabled$개 공급자 활성화됨",
     "placeholders": {

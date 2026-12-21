@@ -126,7 +126,7 @@ test('browser-api passes the right number of arguments to tabs, action, and runt
         return Promise.resolve(name);
     };
     const chrome = {
-        tabs: {update: record('update'), create: record('create')},
+        tabs: {update: record('update'), create: record('create'), query: record('query')},
         action: {
             setBadgeText: record('setBadgeText'),
             setBadgeBackgroundColor: record('setBadgeBackgroundColor'),
@@ -142,6 +142,10 @@ test('browser-api passes the right number of arguments to tabs, action, and runt
 
     assert.equal(await api.tabsCreate({url: 'x'}), 'create');
     assert.deepEqual(seen.create.args, [{url: 'x'}]);
+
+    assert.equal(await api.tabsQuery({active: true, currentWindow: true}), 'query');
+    assert.deepEqual(seen.query.args, [{active: true, currentWindow: true}]);
+    assert.equal(seen.query.self, chrome.tabs);
 
     assert.equal(await api.actionSetBadgeText({text: '1'}), 'setBadgeText');
     assert.equal(await api.actionSetBadgeBackgroundColor({color: '#000'}), 'setBadgeBackgroundColor');

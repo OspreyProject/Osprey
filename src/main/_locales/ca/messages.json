@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Protegit"
   },
+  "siteStatusChecked": {
+    "message": "Osprey comprova aquest lloc web."
+  },
+  "siteStatusExcluded": {
+    "message": "Has exclòs aquest lloc web, així que Osprey no el comprova."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "La teva organització permet aquest lloc web, així que Osprey no el comprova."
+  },
+  "siteStatusInternal": {
+    "message": "Aquesta és una adreça de xarxa local, així que Osprey no l'envia als proveïdors."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey només comprova llocs web, no aquesta pàgina."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey ha bloquejat aquest lloc web."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ de $total$ proveïdors activats",
     "placeholders": {

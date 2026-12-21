@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Protejat"
   },
+  "siteStatusChecked": {
+    "message": "Osprey verifică acest site web."
+  },
+  "siteStatusExcluded": {
+    "message": "Ai exclus acest site web, așa că Osprey nu îl verifică."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Organizația ta permite acest site web, așa că Osprey nu îl verifică."
+  },
+  "siteStatusInternal": {
+    "message": "Aceasta este o adresă din rețeaua locală, așa că Osprey nu o trimite furnizorilor."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey verifică doar site-uri web, nu această pagină."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey a blocat acest site web."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ din $total$ furnizori activați",
     "placeholders": {

@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Được bảo vệ"
   },
+  "siteStatusChecked": {
+    "message": "Osprey kiểm tra trang web này."
+  },
+  "siteStatusExcluded": {
+    "message": "Bạn đã loại trừ trang web này nên Osprey không kiểm tra."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Tổ chức của bạn cho phép trang web này nên Osprey không kiểm tra."
+  },
+  "siteStatusInternal": {
+    "message": "Đây là địa chỉ mạng cục bộ nên Osprey không gửi đến nhà cung cấp."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey chỉ kiểm tra trang web, không kiểm tra trang này."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey đã chặn trang web này."
+  },
   "providersEnabledCount": {
     "message": "Đã bật $enabled$ trong $total$ nhà cung cấp",
     "placeholders": {

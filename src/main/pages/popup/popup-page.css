@@ -137,6 +137,18 @@ html, body {
     text-align: center;
 }
 
+/* How Osprey treats the site in the current tab; shown only once the background has answered. */
+.site-status {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--surface-raised);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 0 0 24px;
+    text-align: center;
+}
+
 .settings-button {
     background-color: var(--accent);
     color: var(--on-accent);

@@ -120,6 +120,53 @@ globalThis.PopupSingleton = globalThis.PopupSingleton || (() => {
 
         // Named placeholders let each locale put the enabled and total counts in its own order.
         setText(providerCount, LangUtil.format('providersEnabledCount', [String(enabledCount), String(total)]));
+
+        // With no provider on, the heading already says nothing is checked.
+        if (!noProviders) {
+            showSiteStatus(document.getElementById('siteStatus'));
+        }
+    };
+
+    const siteStatusText = Object.freeze({
+        'checked': () => LangUtil.SITE_STATUS_CHECKED,
+        'excluded': () => LangUtil.SITE_STATUS_EXCLUDED,
+        'admin-allowed': () => LangUtil.SITE_STATUS_ADMIN_ALLOWED,
+        'internal': () => LangUtil.SITE_STATUS_INTERNAL,
+        'unsupported': () => LangUtil.SITE_STATUS_UNSUPPORTED,
+        'blocked': () => LangUtil.SITE_STATUS_BLOCKED,
+    });
+
+    // Says how Osprey treats the site in the current tab. The line stays hidden and empty until
+    // the background answers, and when it cannot tell, rather than guessing.
+    const showSiteStatus = line => {
+        if (line === null) {
+            return;
+        }
+
+        line.hidden = true;
+        line.textContent = '';
+
+        browserAPI.tabsQuery({active: true, currentWindow: true})
+            .then(tabs => {
+                const url = tabs?.[0]?.url;
+
+                if (typeof url !== 'string' || url.length === 0) {
+                    return null;
+                }
+                return browserAPI.runtimeSendMessage({messageType: globalThis.OspreyMessageBus.Messages.GET_SITE_STATUS, url});
+            })
+            .then(response => {
+                const text = response?.ok === true && Object.hasOwn(siteStatusText, response.status) ?
+                    siteStatusText[response.status]() : '';
+
+                if (text) {
+                    line.textContent = text;
+                    line.hidden = false;
+                }
+            })
+            .catch(error => {
+                console.warn('PopupSingleton could not read the current site status', error);
+            });
     };
 
     // Chrome and Edge close the popup when the settings tab takes focus, but Firefox leaves it

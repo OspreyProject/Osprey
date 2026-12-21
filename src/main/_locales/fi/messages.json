@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Suojattu"
   },
+  "siteStatusChecked": {
+    "message": "Osprey tarkistaa tämän sivuston."
+  },
+  "siteStatusExcluded": {
+    "message": "Olet sulkenut tämän sivuston pois, joten Osprey ei tarkista sitä."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Organisaatiosi sallii tämän sivuston, joten Osprey ei tarkista sitä."
+  },
+  "siteStatusInternal": {
+    "message": "Tämä on lähiverkon osoite, joten Osprey ei lähetä sitä palveluntarjoajille."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey tarkistaa vain verkkosivustoja, ei tätä sivua."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey esti tämän sivuston."
+  },
   "providersEnabledCount": {
     "message": "$enabled$/$total$ tarjoajaa käytössä",
     "placeholders": {

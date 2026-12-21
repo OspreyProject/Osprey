@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Védve"
   },
+  "siteStatusChecked": {
+    "message": "Az Osprey ellenőrzi ezt a webhelyet."
+  },
+  "siteStatusExcluded": {
+    "message": "Ezt a webhelyet kizárta, ezért az Osprey nem ellenőrzi."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "A szervezete engedélyezi ezt a webhelyet, ezért az Osprey nem ellenőrzi."
+  },
+  "siteStatusInternal": {
+    "message": "Ez egy helyi hálózati cím, ezért az Osprey nem küldi el a szolgáltatóknak."
+  },
+  "siteStatusUnsupported": {
+    "message": "Az Osprey csak webhelyeket ellenőriz, ezt az oldalt nem."
+  },
+  "siteStatusBlocked": {
+    "message": "Az Osprey letiltotta ezt a webhelyet."
+  },
   "providersEnabledCount": {
     "message": "$enabled$/$total$ szolgáltató engedélyezve",
     "placeholders": {

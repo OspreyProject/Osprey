@@ -117,6 +117,7 @@ globalThis.OspreyBrowserAPI = (() => {
 
         tabsUpdate: (tabId, updateProperties) => invoke(api?.tabs, api?.tabs?.update, 2, tabId, updateProperties),
         tabsCreate: createProperties => invoke(api?.tabs, api?.tabs?.create, 1, createProperties),
+        tabsQuery: queryInfo => invoke(api?.tabs, api?.tabs?.query, 1, queryInfo),
 
         actionSetBadgeText: details => invoke(api?.action, api?.action?.setBadgeText, 1, details),
         actionSetBadgeBackgroundColor: details => invoke(api?.action, api?.action?.setBadgeBackgroundColor, 1, details),

@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Захищено"
   },
+  "siteStatusChecked": {
+    "message": "Osprey перевіряє цей сайт."
+  },
+  "siteStatusExcluded": {
+    "message": "Ви виключили цей сайт, тому Osprey його не перевіряє."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Ваша організація дозволяє цей сайт, тому Osprey його не перевіряє."
+  },
+  "siteStatusInternal": {
+    "message": "Це адреса локальної мережі, тому Osprey не надсилає її постачальникам."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey перевіряє лише сайти, а не цю сторінку."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey заблокував цей сайт."
+  },
   "providersEnabledCount": {
     "message": "Увімкнено постачальників: $enabled$ з $total$",
     "placeholders": {

@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "Korunuyor"
   },
+  "siteStatusChecked": {
+    "message": "Osprey bu web sitesini kontrol ediyor."
+  },
+  "siteStatusExcluded": {
+    "message": "Bu web sitesini hariç tuttunuz, bu yüzden Osprey kontrol etmiyor."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "Kuruluşunuz bu web sitesine izin veriyor, bu yüzden Osprey kontrol etmiyor."
+  },
+  "siteStatusInternal": {
+    "message": "Bu bir yerel ağ adresi, bu yüzden Osprey sağlayıcılara göndermiyor."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey yalnızca web sitelerini kontrol eder, bu sayfayı değil."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey bu web sitesini engelledi."
+  },
   "providersEnabledCount": {
     "message": "$total$ sağlayıcıdan $enabled$ tanesi etkin",
     "placeholders": {

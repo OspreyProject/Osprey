@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "محافظت‌شده"
   },
+  "siteStatusChecked": {
+    "message": "Osprey این وب‌سایت را بررسی می‌کند."
+  },
+  "siteStatusExcluded": {
+    "message": "شما این وب‌سایت را مستثنا کرده‌اید، پس Osprey آن را بررسی نمی‌کند."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "سازمان شما این وب‌سایت را مجاز کرده است، پس Osprey آن را بررسی نمی‌کند."
+  },
+  "siteStatusInternal": {
+    "message": "این یک نشانی شبکه محلی است، پس Osprey آن را برای ارائه‌دهندگان نمی‌فرستد."
+  },
+  "siteStatusUnsupported": {
+    "message": "Osprey فقط وب‌سایت‌ها را بررسی می‌کند، نه این صفحه را."
+  },
+  "siteStatusBlocked": {
+    "message": "Osprey این وب‌سایت را مسدود کرد."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ از $total$ ارائه‌دهنده فعال",
     "placeholders": {

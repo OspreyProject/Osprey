@@ -247,6 +247,24 @@
   "statusIconAltProtected": {
     "message": "محمي"
   },
+  "siteStatusChecked": {
+    "message": "يفحص Osprey هذا الموقع."
+  },
+  "siteStatusExcluded": {
+    "message": "لقد استثنيت هذا الموقع، لذا لا يفحصه Osprey."
+  },
+  "siteStatusAdminAllowed": {
+    "message": "تسمح مؤسستك بهذا الموقع، لذا لا يفحصه Osprey."
+  },
+  "siteStatusInternal": {
+    "message": "هذا عنوان شبكة محلية، لذا لا يرسله Osprey إلى المزوّدين."
+  },
+  "siteStatusUnsupported": {
+    "message": "يفحص Osprey المواقع فقط، وليس هذه الصفحة."
+  },
+  "siteStatusBlocked": {
+    "message": "حظر Osprey هذا الموقع."
+  },
   "providersEnabledCount": {
     "message": "$enabled$ من $total$ مزوّدين مفعّلين",
     "placeholders": {
