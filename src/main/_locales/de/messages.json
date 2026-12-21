@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Anbieterstatus konnte nicht aktualisiert werden."
   },
-  "statusHeadingSecure": {
-    "message": "Sie sind geschützt"
+  "statusHeadingOn": {
+    "message": "Schutz ist aktiv"
   },
   "statusHeadingNoProviders": {
     "message": "Keine Anbieter aktiviert"

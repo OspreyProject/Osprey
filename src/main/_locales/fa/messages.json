@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "به‌روزرسانی وضعیت ارائه‌دهنده ناموفق بود."
   },
-  "statusHeadingSecure": {
-    "message": "شما ایمن هستید"
+  "statusHeadingOn": {
+    "message": "محافظت روشن است"
   },
   "statusHeadingNoProviders": {
     "message": "هیچ ارائه‌دهنده‌ای فعال نیست"

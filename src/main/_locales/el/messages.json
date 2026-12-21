@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Απέτυχε η ενημέρωση της κατάστασης του παρόχου."
   },
-  "statusHeadingSecure": {
-    "message": "Είστε ασφαλείς"
+  "statusHeadingOn": {
+    "message": "Η προστασία είναι ενεργή"
   },
   "statusHeadingNoProviders": {
     "message": "Δεν έχει ενεργοποιηθεί κανένας πάροχος"

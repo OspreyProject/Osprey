@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Kunne ikke opdatere udbyderens status."
   },
-  "statusHeadingSecure": {
-    "message": "Du er beskyttet"
+  "statusHeadingOn": {
+    "message": "Beskyttelse er slået til"
   },
   "statusHeadingNoProviders": {
     "message": "Ingen udbydere aktiveret"

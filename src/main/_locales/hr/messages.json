@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Ažuriranje stanja pružatelja nije uspjelo."
   },
-  "statusHeadingSecure": {
-    "message": "Sigurni ste"
+  "statusHeadingOn": {
+    "message": "Zaštita je uključena"
   },
   "statusHeadingNoProviders": {
     "message": "Nijedan pružatelj nije omogućen"

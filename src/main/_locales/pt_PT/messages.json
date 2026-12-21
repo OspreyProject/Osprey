@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Falha ao atualizar o estado do fornecedor."
   },
-  "statusHeadingSecure": {
-    "message": "Está protegido"
+  "statusHeadingOn": {
+    "message": "A proteção está ativada"
   },
   "statusHeadingNoProviders": {
     "message": "Nenhum fornecedor ativado"

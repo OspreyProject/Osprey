@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Nepavyko atnaujinti tiekėjo būsenos."
   },
-  "statusHeadingSecure": {
-    "message": "Esate saugūs"
+  "statusHeadingOn": {
+    "message": "Apsauga įjungta"
   },
   "statusHeadingNoProviders": {
     "message": "Nėra įjungtų tiekėjų"

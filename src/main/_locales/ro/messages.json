@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Actualizarea stării furnizorului a eșuat."
   },
-  "statusHeadingSecure": {
-    "message": "Ești protejat"
+  "statusHeadingOn": {
+    "message": "Protecția este activată"
   },
   "statusHeadingNoProviders": {
     "message": "Niciun furnizor activat"

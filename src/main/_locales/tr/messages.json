@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Sağlayıcı durumu güncellenemedi."
   },
-  "statusHeadingSecure": {
-    "message": "Güvendesiniz"
+  "statusHeadingOn": {
+    "message": "Koruma açık"
   },
   "statusHeadingNoProviders": {
     "message": "Etkin sağlayıcı yok"

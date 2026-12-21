@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "อัปเดตสถานะผู้ให้บริการไม่สำเร็จ"
   },
-  "statusHeadingSecure": {
-    "message": "คุณได้รับการป้องกัน"
+  "statusHeadingOn": {
+    "message": "การป้องกันเปิดอยู่"
   },
   "statusHeadingNoProviders": {
     "message": "ไม่มีผู้ให้บริการที่เปิดใช้งาน"

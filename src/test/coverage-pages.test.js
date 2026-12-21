@@ -7,7 +7,7 @@
 // Behavior tests for the extension pages (warning, popup, welcome) and the shared theme controller.
 
 const assert = require('node:assert/strict');
-const {readFileSync} = require('node:fs');
+const {readFileSync, readdirSync} = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
@@ -686,6 +686,19 @@ const loadPopup = (options = {}) => {
     };
 };
 
+test('popup heading says protection is on, not that the user is secure, in every locale', () => {
+    const localesDir = path.join(__dirname, '..', 'main', '_locales');
+
+    for (const locale of readdirSync(localesDir)) {
+        const messages = JSON.parse(readFileSync(path.join(localesDir, locale, 'messages.json'), 'utf8'));
+        assert.equal(messages.statusHeadingSecure, undefined, locale);
+        assert.equal(typeof messages.statusHeadingOn?.message, 'string', locale);
+    }
+
+    const english = JSON.parse(readFileSync(path.join(localesDir, 'en', 'messages.json'), 'utf8'));
+    assert.equal(english.statusHeadingOn.message, 'Protection is on');
+});
+
 test('popup says how Osprey treats the site in the current tab', async () => {
     const fixture = loadPopup();
     await settle();
@@ -767,7 +780,7 @@ test('popup shows protection status, organization branding, and opens settings',
     assert.equal(get('bannerLink').getAttribute('href'), 'https://help.acme.example/support');
     assert.equal(get('statusIcon').src, '../../assets/misc/checkmark.avif');
     assert.equal(get('statusIcon').alt, 'STATUS_ICON_ALT_PROTECTED');
-    assert.equal(get('statusHeading').textContent, 'STATUS_HEADING_SECURE');
+    assert.equal(get('statusHeading').textContent, 'STATUS_HEADING_ON');
     assert.equal(get('providerCount').textContent, 'providersEnabledCount(3,20)');
     assert.equal(get('settingsButton').textContent, 'OPEN_SETTINGS');
 
@@ -856,7 +869,7 @@ test('popup falls back to defaults when settings cannot be loaded', async () => 
     assert.equal(fixture.logs.warn.length, 1);
     assert.match(fixture.logs.warn[0][0], /fallback boot path/);
     assert.deepEqual(fixture.counted, [null]);
-    assert.equal(fixture.elements.get('statusHeading').textContent, 'STATUS_HEADING_SECURE');
+    assert.equal(fixture.elements.get('statusHeading').textContent, 'STATUS_HEADING_ON');
 
     // A null state from storage also renders the default popup.
     const nullState = loadPopup({state: null});

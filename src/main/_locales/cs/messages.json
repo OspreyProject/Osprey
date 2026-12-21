@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Nepodařilo se aktualizovat stav poskytovatele."
   },
-  "statusHeadingSecure": {
-    "message": "Jste v bezpečí"
+  "statusHeadingOn": {
+    "message": "Ochrana je zapnutá"
   },
   "statusHeadingNoProviders": {
     "message": "Žádní poskytovatelé nejsou zapnuti"

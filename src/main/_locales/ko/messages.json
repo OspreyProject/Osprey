@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "공급자 상태를 업데이트하지 못했습니다."
   },
-  "statusHeadingSecure": {
-    "message": "보호되고 있습니다"
+  "statusHeadingOn": {
+    "message": "보호 기능이 켜져 있음"
   },
   "statusHeadingNoProviders": {
     "message": "활성화된 공급자 없음"

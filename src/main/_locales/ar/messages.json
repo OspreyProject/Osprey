@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "فشل تحديث حالة المزوّد."
   },
-  "statusHeadingSecure": {
-    "message": "أنت محمي"
+  "statusHeadingOn": {
+    "message": "الحماية مفعّلة"
   },
   "statusHeadingNoProviders": {
     "message": "لا يوجد مزوّدون مفعّلون"

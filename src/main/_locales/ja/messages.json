@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "プロバイダーの状態の更新に失敗しました。"
   },
-  "statusHeadingSecure": {
-    "message": "あなたは保護されています"
+  "statusHeadingOn": {
+    "message": "保護はオンです"
   },
   "statusHeadingNoProviders": {
     "message": "有効なプロバイダーがありません"

@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Bijwerken van de providerstatus mislukt."
   },
-  "statusHeadingSecure": {
-    "message": "Je bent beschermd"
+  "statusHeadingOn": {
+    "message": "Bescherming staat aan"
   },
   "statusHeadingNoProviders": {
     "message": "Geen providers ingeschakeld"

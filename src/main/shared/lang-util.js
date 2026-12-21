@@ -65,7 +65,7 @@
         COMMERCIAL_DISABLED_TOOLTIP: 'commercialDisabledTooltip',
         VERSION: 'version',
         PRIVACY_POLICY: 'privacyPolicy',
-        STATUS_HEADING_SECURE: 'statusHeadingSecure',
+        STATUS_HEADING_ON: 'statusHeadingOn',
         STATUS_HEADING_NO_PROVIDERS: 'statusHeadingNoProviders',
         STATUS_ICON_ALT_PROTECTED: 'statusIconAltProtected',
         SITE_STATUS_CHECKED: 'siteStatusChecked',

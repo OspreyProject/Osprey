@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Không cập nhật được trạng thái nhà cung cấp."
   },
-  "statusHeadingSecure": {
-    "message": "Bạn được bảo vệ"
+  "statusHeadingOn": {
+    "message": "Đã bật bảo vệ"
   },
   "statusHeadingNoProviders": {
     "message": "Không có nhà cung cấp nào được bật"

@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Nie udało się zaktualizować stanu dostawcy."
   },
-  "statusHeadingSecure": {
-    "message": "Jesteś chroniony"
+  "statusHeadingOn": {
+    "message": "Ochrona jest włączona"
   },
   "statusHeadingNoProviders": {
     "message": "Nie włączono żadnych dostawców"

@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Det gick inte att uppdatera leverantörens status."
   },
-  "statusHeadingSecure": {
-    "message": "Du är skyddad"
+  "statusHeadingOn": {
+    "message": "Skyddet är på"
   },
   "statusHeadingNoProviders": {
     "message": "Inga leverantörer aktiverade"

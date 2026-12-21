@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Не вдалося оновити стан постачальника."
   },
-  "statusHeadingSecure": {
-    "message": "Ви захищені"
+  "statusHeadingOn": {
+    "message": "Захист увімкнено"
   },
   "statusHeadingNoProviders": {
     "message": "Немає ввімкнених постачальників"

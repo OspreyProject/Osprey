@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Failed to update provider state."
   },
-  "statusHeadingSecure": {
-    "message": "You are secure"
+  "statusHeadingOn": {
+    "message": "Protection is on"
   },
   "statusHeadingNoProviders": {
     "message": "No providers enabled"

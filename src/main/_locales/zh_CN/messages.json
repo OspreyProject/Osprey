@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "更新提供商状态失败。"
   },
-  "statusHeadingSecure": {
-    "message": "您已受到保护"
+  "statusHeadingOn": {
+    "message": "保护已开启"
   },
   "statusHeadingNoProviders": {
     "message": "未启用任何提供商"

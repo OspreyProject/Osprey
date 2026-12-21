@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "A szolgáltató állapotának frissítése sikertelen."
   },
-  "statusHeadingSecure": {
-    "message": "Ön védve van"
+  "statusHeadingOn": {
+    "message": "A védelem be van kapcsolva"
   },
   "statusHeadingNoProviders": {
     "message": "Nincs engedélyezett szolgáltató"

@@ -238,8 +238,8 @@
   "toastFailedToUpdateState": {
     "message": "Tarjoajan tilan päivitys epäonnistui."
   },
-  "statusHeadingSecure": {
-    "message": "Olet suojattu"
+  "statusHeadingOn": {
+    "message": "Suojaus on käytössä"
   },
   "statusHeadingNoProviders": {
     "message": "Ei käytössä olevia tarjoajia"

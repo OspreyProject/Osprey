@@ -116,7 +116,7 @@ globalThis.PopupSingleton = globalThis.PopupSingleton || (() => {
             statusIcon.alt = noProviders ? noProvidersText : LangUtil.STATUS_ICON_ALT_PROTECTED;
         }
 
-        setText(statusHeading, noProviders ? noProvidersText : LangUtil.STATUS_HEADING_SECURE);
+        setText(statusHeading, noProviders ? noProvidersText : LangUtil.STATUS_HEADING_ON);
 
         // Named placeholders let each locale put the enabled and total counts in its own order.
         setText(providerCount, LangUtil.format('providersEnabledCount', [String(enabledCount), String(total)]));
