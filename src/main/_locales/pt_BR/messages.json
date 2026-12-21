@@ -454,7 +454,7 @@
     "message": "Como funciona?"
   },
   "welcomeHowStep2": {
-    "message": "Enquanto você navega, o Osprey verifica cada link que você acessa em um enorme banco de dados de links perigosos conhecidos. Se você acessar um site perigoso, o Osprey impede que ele abra e mostra uma página de aviso no lugar:"
+    "message": "Enquanto você navega, o Osprey verifica cada link que você acessa com os provedores de proteção que você ativou. Se você acessar um site perigoso, o Osprey impede que ele abra e mostra uma página de aviso no lugar:"
   },
   "welcomePrivacyBody": {
     "message": "Para verificar um site, o Osprey envia o endereço dele ao servidor do Osprey, que consulta os provedores que você ativou. Os provedores veem o endereço IP do servidor, não o seu."

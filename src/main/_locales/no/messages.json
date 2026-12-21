@@ -454,7 +454,7 @@
     "message": "Hvordan fungerer det?"
   },
   "welcomeHowStep2": {
-    "message": "Mens du surfer, sjekker Osprey hver lenke du besøker mot en enorm database over kjente farlige lenker. Hvis du besøker et farlig nettsted, hindrer Osprey det i å åpnes og viser deg en advarselsside i stedet:"
+    "message": "Mens du surfer, sjekker Osprey hver lenke du besøker hos beskyttelsesleverandørene du har slått på. Hvis du besøker et farlig nettsted, hindrer Osprey det i å åpnes og viser deg en advarselsside i stedet:"
   },
   "welcomePrivacyBody": {
     "message": "For å sjekke et nettsted sender Osprey adressen til Ospreys server, som spør leverandørene du har slått på. Leverandørene ser serverens IP-adresse, ikke din."

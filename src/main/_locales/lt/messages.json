@@ -454,7 +454,7 @@
     "message": "Kaip tai veikia?"
   },
   "welcomeHowStep2": {
-    "message": "Kol naršote, Osprey kiekvieną jūsų atidaromą nuorodą patikrina didžiulėje žinomų pavojingų nuorodų duomenų bazėje. Jei atidarysite pavojingą svetainę, Osprey neleis jai atsidaryti ir vietoj jos parodys įspėjimo puslapį:"
+    "message": "Kol naršote, Osprey kiekvieną jūsų atidaromą nuorodą patikrina per jūsų įjungtus apsaugos teikėjus. Jei atidarysite pavojingą svetainę, Osprey neleis jai atsidaryti ir vietoj jos parodys įspėjimo puslapį:"
   },
   "welcomePrivacyBody": {
     "message": "Norėdamas patikrinti svetainę, Osprey siunčia jos adresą į Osprey serverį, kuris klausia jūsų įjungtų tiekėjų. Tiekėjai mato serverio IP adresą, o ne jūsų."

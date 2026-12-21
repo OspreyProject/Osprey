@@ -454,7 +454,7 @@
     "message": "Hogyan működik?"
   },
   "welcomeHowStep2": {
-    "message": "Böngészés közben az Osprey minden megnyitott linket összevet az ismert veszélyes linkek hatalmas adatbázisával. Ha veszélyes weboldalt nyit meg, az Osprey megakadályozza a betöltését, és helyette egy figyelmeztető oldalt mutat:"
+    "message": "Böngészés közben az Osprey minden megnyitott linket ellenőriz az Ön által bekapcsolt védelmi szolgáltatóknál. Ha veszélyes weboldalt nyit meg, az Osprey megakadályozza a betöltését, és helyette egy figyelmeztető oldalt mutat:"
   },
   "welcomePrivacyBody": {
     "message": "Egy webhely ellenőrzéséhez az Osprey elküldi a címét az Osprey szerverének, amely megkérdezi a bekapcsolt szolgáltatókat. A szolgáltatók a szerver IP-címét látják, nem az önét."

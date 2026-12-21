@@ -454,7 +454,7 @@
     "message": "Com funciona?"
   },
   "welcomeHowStep2": {
-    "message": "Mentre navegueu, Osprey comprova cada enllaç que visiteu amb una enorme base de dades d'enllaços perillosos coneguts. Si visiteu un lloc web perillós, Osprey impedeix que s'obri i us mostra una pàgina d'avís en el seu lloc:"
+    "message": "Mentre navegueu, Osprey comprova cada enllaç que visiteu amb els proveïdors de protecció que heu activat. Si visiteu un lloc web perillós, Osprey impedeix que s'obri i us mostra una pàgina d'avís en el seu lloc:"
   },
   "welcomePrivacyBody": {
     "message": "Per comprovar un lloc web, Osprey n'envia l'adreça al servidor d'Osprey, que consulta els proveïdors que tens activats. Els proveïdors veuen l'adreça IP del servidor, no la teva."

@@ -454,7 +454,7 @@
     "message": "How does it work?"
   },
   "welcomeHowStep2": {
-    "message": "Osprey checks every link you visit against a massive database of known dangerous links as you browse. If you visit a dangerous website, Osprey stops it from opening and shows you a warning page instead:"
+    "message": "As you browse, Osprey checks every link you visit with the protection providers you have enabled. If you visit a dangerous website, Osprey stops it from opening and shows you a warning page instead:"
   },
   "welcomePrivacyBody": {
     "message": "To check a website, Osprey sends its address to Osprey's server, which asks the providers you've turned on. Providers see the server's IP address, not yours."

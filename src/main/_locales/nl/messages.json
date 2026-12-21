@@ -454,7 +454,7 @@
     "message": "Hoe werkt het?"
   },
   "welcomeHowStep2": {
-    "message": "Terwijl u surft, controleert Osprey elke link die u bezoekt aan de hand van een enorme database met bekende gevaarlijke links. Als u een gevaarlijke website bezoekt, voorkomt Osprey dat die wordt geopend en toont u in plaats daarvan een waarschuwingspagina:"
+    "message": "Terwijl u surft, controleert Osprey elke link die u bezoekt bij de beschermingsproviders die u hebt ingeschakeld. Als u een gevaarlijke website bezoekt, voorkomt Osprey dat die wordt geopend en toont u in plaats daarvan een waarschuwingspagina:"
   },
   "welcomePrivacyBody": {
     "message": "Om een website te controleren, stuurt Osprey het adres naar de server van Osprey, die het navraagt bij de providers die je hebt ingeschakeld. Providers zien het IP-adres van de server, niet dat van jou."

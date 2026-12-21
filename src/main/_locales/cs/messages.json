@@ -454,7 +454,7 @@
     "message": "Jak to funguje?"
   },
   "welcomeHowStep2": {
-    "message": "Během prohlížení Osprey porovnává každý odkaz, který navštívíte, s obrovskou databází známých nebezpečných odkazů. Pokud navštívíte nebezpečný web, Osprey zabrání jeho otevření a místo něj vám zobrazí varovnou stránku:"
+    "message": "Během prohlížení Osprey ověřuje každý odkaz, který navštívíte, u poskytovatelů ochrany, které máte zapnuté. Pokud navštívíte nebezpečný web, Osprey zabrání jeho otevření a místo něj vám zobrazí varovnou stránku:"
   },
   "welcomePrivacyBody": {
     "message": "Při kontrole webu Osprey pošle jeho adresu na server Osprey, který se zeptá zapnutých poskytovatelů. Poskytovatelé vidí IP adresu serveru, ne vaši."

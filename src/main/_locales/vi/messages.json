@@ -454,7 +454,7 @@
     "message": "Nó hoạt động như thế nào?"
   },
   "welcomeHowStep2": {
-    "message": "Trong khi bạn duyệt web, Osprey kiểm tra mọi đường link bạn truy cập với một cơ sở dữ liệu khổng lồ gồm các đường link nguy hiểm đã biết. Nếu bạn truy cập một trang web nguy hiểm, Osprey sẽ ngăn trang đó mở ra và hiển thị một trang cảnh báo thay thế:"
+    "message": "Trong khi bạn duyệt web, Osprey kiểm tra mọi đường link bạn truy cập với các nhà cung cấp bảo vệ mà bạn đã bật. Nếu bạn truy cập một trang web nguy hiểm, Osprey sẽ ngăn trang đó mở ra và hiển thị một trang cảnh báo thay thế:"
   },
   "welcomePrivacyBody": {
     "message": "Để kiểm tra một trang web, Osprey gửi địa chỉ của trang đó đến máy chủ của Osprey, máy chủ sẽ hỏi các nhà cung cấp bạn đã bật. Nhà cung cấp chỉ thấy địa chỉ IP của máy chủ, không phải của bạn."
