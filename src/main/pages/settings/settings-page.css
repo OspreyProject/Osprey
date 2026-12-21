@@ -188,6 +188,7 @@ html, body {
     display: none;
 }
 
+/* An <h2>, so screen-reader heading navigation reaches each section; styled as a small label. */
 .section-label {
     font-size: 0.6875rem;
     font-weight: 600;

@@ -119,7 +119,7 @@ globalThis.OspreyProviderList = (() => {
             className: 'provider-section',
         });
 
-        section.appendChild(extraHeaderControl || formHelpers.createElement('p', {
+        section.appendChild(extraHeaderControl || formHelpers.createElement('h2', {
             className: 'section-label providers-label',
             textContent: title,
         }));

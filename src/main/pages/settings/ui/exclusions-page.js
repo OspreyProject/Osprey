@@ -264,7 +264,7 @@ globalThis.OspreyExclusionsPage = (() => {
         return item;
     };
 
-    const createSectionLabel = labelText => formHelpers.createElement('p', {
+    const createSectionLabel = labelText => formHelpers.createElement('h2', {
         className: 'section-label',
         textContent: labelText
     });

@@ -395,6 +395,8 @@ test('about page holds export, import, and reset all in a backup and reset secti
 
     // Settings-wide actions sit with the other settings-wide information, not after the provider list.
     assert.deepEqual(texts(container, '.section-label'), ['ABOUT_LABEL', 'BACKUP_AND_RESET_LABEL']);
+    // Section labels are headings, so a screen reader's heading list reaches each section.
+    assert.deepEqual(container.querySelectorAll('.section-label').map(label => label.tagName), ['H2', 'H2']);
     assert.deepEqual(backupButtons(container), [
         ['exportSettingsBtn', 'EXPORT_SETTINGS', false],
         ['importSettingsBtn', 'IMPORT_SETTINGS', false],
@@ -788,6 +790,9 @@ test('exclusions page lists trusted sites sorted by host and groups bypasses by 
     const {container} = fixture;
 
     assert.deepEqual(texts(container, '.excl-row-host'), ['', 'alpha.org', 'zeta.com']);
+    // Each section label is a heading a screen reader can jump to.
+    assert.ok(container.querySelectorAll('.section-label').length >= 2);
+    assert.ok(container.querySelectorAll('.section-label').every(label => label.tagName === 'H2'));
     // One Remove per trusted site (3) and per bypass entry (5).
     assert.equal(container.querySelectorAll('.excl-row-remove').length, 8);
     assert.equal(container.querySelectorAll('.excl-add-input').length, 1);

@@ -1322,6 +1322,8 @@ test('the provider list explains the blocking threshold under its label', () => 
     assert.deepEqual(section.children.slice(0, 2).map(child => [child.classList.contains('section-label'), child.textContent]),
         [[true, 'PROVIDERS_SECTION'], [false, 'PROVIDERS_THRESHOLD_NOTE']]);
     assert.ok(section.children[1].classList.contains('section-description'));
+    // The label is a heading, so a screen reader's heading list reaches the provider list.
+    assert.equal(section.children[0].tagName, 'H2');
 });
 
 test('the provider list explains its badges in a visible legend, for the badges its cards show', () => {

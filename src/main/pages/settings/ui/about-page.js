@@ -120,7 +120,7 @@ globalThis.OspreyAboutPage = (() => {
                 className: 'settings-section',
             },
 
-            formHelpers.createElement('p', {
+            formHelpers.createElement('h2', {
                 className: 'section-label',
                 textContent: LangUtil.BACKUP_AND_RESET_LABEL,
             }),
@@ -154,7 +154,7 @@ globalThis.OspreyAboutPage = (() => {
             return;
         }
 
-        const label = formHelpers.createElement('p', {
+        const label = formHelpers.createElement('h2', {
             className: 'section-label',
             textContent: LangUtil.ABOUT_LABEL,
         });
