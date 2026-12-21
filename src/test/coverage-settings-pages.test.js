@@ -1588,6 +1588,7 @@ test('a failed import shows a save error and allows a retry', async () => {
 
 const createController = ({
     withNav = true, withFooter = true, api, createRuntime, preset, withExclusions = true, withAbout = true, browser = {},
+    hash = '',
 } = {}) => {
     const document = createDocument();
     const nav = withNav ? addElement(document, 'nav', 'settingsNav') : null;
@@ -1623,8 +1624,28 @@ const createController = ({
         runtimes.push(runtime);
         return runtime;
     });
+    // The address bar: replaceState swaps the URL without a history entry, the way the page keeps its tab.
+    const location = {pathname: '/pages/settings/settings-page.html', search: '', hash};
+    const replacedUrls = [];
+    fixture.location = location;
+    fixture.replacedUrls = replacedUrls;
     const extra = {
+        location,
+        history: {
+            state: null,
+            replaceState: (state, unused, url) => {
+                replacedUrls.push(url);
+                location.hash = url.startsWith('#') ? url : '';
+            },
+        },
         addEventListener: (type, listener) => windowListeners.push({type, listener}),
+        removeEventListener: (type, listener) => {
+            const index = windowListeners.findIndex(entry => entry.type === type && entry.listener === listener);
+
+            if (index !== -1) {
+                windowListeners.splice(index, 1);
+            }
+        },
         OspreyBrowserAPI: {api: api === undefined ? {runtime: {getManifest: () => ({version: '1.2.3'})}} : api, ...browser},
         OspreyProviderList: {render: (state, runtime) => calls.providers.push([state, runtime])},
         OspreyProviderRuntimeFactory: {createRuntime: options => fixture.createRuntime(options)},
@@ -1835,6 +1856,55 @@ test('navigation switches pages and renders each with the current runtime', asyn
     fixture.document.dispatchEvent(new FakeCustomEvent('osprey:settings-changed'));
     await settle();
     assert.equal(fixture.calls.exclusions.at(-1), fixture.runtimes[1]);
+});
+
+test('the open tab is kept in the address, so a reload or a link comes back to it', async () => {
+    // A reload of settings-page.html#exclusions opens Exclusions, not Protection.
+    const fixture = createController({hash: '#exclusions'});
+    fixture.controller.initialize();
+    await settle();
+    assert.deepEqual(fixture.visiblePages(), ['exclusions']);
+    assert.equal(fixture.navButton('exclusions').getAttribute('aria-current'), 'page');
+    assert.deepEqual(fixture.calls.exclusions, [fixture.runtimes[0]]);
+    assert.equal(fixture.calls.providers.length, 0);
+    assert.deepEqual(fixture.replacedUrls, []);
+
+    // Switching tabs updates the address without adding history entries; Protection is the plain URL.
+    fixture.navButton('about').click();
+    assert.equal(fixture.location.hash, '#about');
+    fixture.navButton('providers').click();
+    assert.equal(fixture.location.hash, '');
+    assert.deepEqual(fixture.replacedUrls, ['#about', '/pages/settings/settings-page.html']);
+
+    // Editing the address (or following a link) to another tab opens it.
+    fixture.location.hash = '#exclusions';
+    fixture.windowListeners.filter(entry => entry.type === 'hashchange').forEach(entry => entry.listener());
+    assert.deepEqual(fixture.visiblePages(), ['exclusions']);
+
+    // After dispose, address changes no longer drive the page.
+    fixture.controller.dispose();
+    assert.equal(fixture.windowListeners.filter(entry => entry.type === 'hashchange').length, 0);
+});
+
+test('an unknown tab in the address opens Protection, and a refused tab puts the address back', async () => {
+    const unknown = createController({hash: '#nowhere'});
+    unknown.controller.initialize();
+    await settle();
+    assert.deepEqual(unknown.visiblePages(), ['providers']);
+    assert.equal(unknown.location.hash, '');
+
+    // Policy hides Protection: a link to it lands on Exclusions, and the address says so.
+    const hidden = createController({hash: '#providers'});
+    hidden.nextRuntime = {effectiveState: {app: {hideProviderControls: true}}};
+    hidden.controller.initialize();
+    await settle();
+    assert.deepEqual(hidden.visiblePages(), ['exclusions']);
+    assert.equal(hidden.location.hash, '#exclusions');
+
+    hidden.location.hash = '#providers';
+    hidden.windowListeners.filter(entry => entry.type === 'hashchange').forEach(entry => entry.listener());
+    assert.deepEqual(hidden.visiblePages(), ['exclusions']);
+    assert.equal(hidden.location.hash, '#exclusions');
 });
 
 test('pages that need a runtime wait for it, while About renders at once', async () => {

@@ -156,9 +156,25 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
             navButtons.set(item.page, button);
             nav.appendChild(button);
         }
-
-        syncNavState();
     }
+
+    // The open tab is kept in the address (#exclusions), so a reload or a link comes back to it.
+    // Protection, the default, is the plain URL. replaceState adds no history entry per tab switch.
+    function pageFromHash() {
+        const page = globalThis.location?.hash.slice(1);
+        return navItems().some(item => item.page === page) ? page : defaultPage;
+    }
+
+    function syncHash() {
+        const location = globalThis.location;
+        const hash = activePage === defaultPage ? '' : `#${activePage}`;
+
+        if (location && location.hash !== hash) {
+            globalThis.history.replaceState(globalThis.history.state, '', hash || location.pathname + location.search);
+        }
+    }
+
+    const onHashChange = () => setActivePage(pageFromHash());
 
     function syncNavState() {
         for (const [page, button] of navButtons.entries()) {
@@ -168,6 +184,7 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
             // press would release. "false" is not exposed to assistive technology.
             button.setAttribute('aria-current', isActive ? 'page' : 'false');
         }
+        syncHash();
     }
 
     function syncPageVisibility() {
@@ -220,7 +237,9 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
     }
 
     function setActivePage(page) {
+        // A refused page (one policy hides) leaves the open page, and the address back on it.
         if (!navButtons.has(page) || (page === 'providers' && providerControlsHidden())) {
+            syncHash();
             return;
         }
 
@@ -267,9 +286,12 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
         }
 
         isInitialized = true;
+        activePage = pageFromHash();
         buildNav();
+        syncNavState();
         syncPageVisibility();
         document.addEventListener('osprey:settings-changed', refresh);
+        globalThis.addEventListener?.('hashchange', onHashChange);
 
         refresh().then(initFooter).catch(onInitError);
     }
@@ -280,6 +302,7 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
         }
 
         document.removeEventListener('osprey:settings-changed', refresh);
+        globalThis.removeEventListener?.('hashchange', onHashChange);
         isInitialized = false;
     }
 
