@@ -146,10 +146,14 @@ globalThis.OspreyProviderList = (() => {
         };
     }
 
-    function createResetFooter(runtime = null) {
+    // The disable-all switch and the reset that belongs to this tab. Turning off every provider is
+    // rare and costly, so it comes after the list rather than as the first control on the page.
+    function createResetFooter(state, runtime = null) {
         const footer = formHelpers.createElement('div', {
             className: 'reset-footer',
         });
+
+        footer.appendChild(createMasterDisableRow(state, runtime));
 
         const appState = runtime?.effectiveState?.app;
         const resetProvidersDisabled = Boolean(appState?.disableSettingsReset || appState?.lockProviderSettings);
@@ -305,8 +309,6 @@ globalThis.OspreyProviderList = (() => {
         const fragment = document.createDocumentFragment();
         const masterDisabled = Boolean(state.app?.disableAllProviders);
 
-        fragment.appendChild(createMasterDisableRow(state, runtime));
-
         const builtInLength = builtIns.length;
         const builtInItems = Array.from({length: builtInLength});
 
@@ -327,7 +329,7 @@ globalThis.OspreyProviderList = (() => {
 
         fragment.appendChild(builtInSection.section);
 
-        fragment.appendChild(createResetFooter(runtime));
+        fragment.appendChild(createResetFooter(state, runtime));
 
         const viewState = captureViewState(container);
         container.replaceChildren(fragment);

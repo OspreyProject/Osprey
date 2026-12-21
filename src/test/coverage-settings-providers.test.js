@@ -1237,10 +1237,11 @@ const createListFixture = (options = {}) => {
     return {...fixture, container};
 };
 
+// The provider section, then the footer that holds the disable-all switch and the reset.
 const listParts = container => ({
-    toggle: container.children[0].querySelector('.toggle-switch'),
-    section: container.children[1],
-    footer: container.children[2],
+    toggle: container.children[1].children[0].querySelector('.toggle-switch'),
+    section: container.children[0],
+    footer: container.children[1],
 });
 
 test('render builds the disable-all row, built-in section, and reset footer', () => {
@@ -1255,10 +1256,10 @@ test('render builds the disable-all row, built-in section, and reset footer', ()
 
     list.render({providers: {alpha: {enabled: true}}, app: {}}, runtime);
 
-    assert.equal(container.children.length, 3);
+    assert.equal(container.children.length, 2);
     const {toggle, section, footer} = listParts(container);
-    assert.ok(container.children[0].classList.contains('master-disable-row'));
-    assert.equal(container.children[0].querySelector('.master-disable-label').textContent, 'MASTER_DISABLE_ALL');
+    assert.ok(footer.children[0].classList.contains('master-disable-row'));
+    assert.equal(footer.children[0].querySelector('.master-disable-label').textContent, 'MASTER_DISABLE_ALL');
     assert.ok(toggle.classList.contains('off'));
     assert.equal(toggle.tabIndex, 0);
     assert.equal(section.children[0].textContent, 'PROVIDERS_SECTION');
@@ -1271,8 +1272,20 @@ test('render builds the disable-all row, built-in section, and reset footer', ()
     const buttons = footer.querySelectorAll('BUTTON');
     assert.deepEqual(buttons.map(button => button.id), ['resetDefaultProvidersBtn', 'resetAllBtn']);
     assert.deepEqual(buttons.map(button => button.disabled), [false, false]);
-    assert.equal(footer.children.length, 2);
+    assert.equal(footer.children.length, 3);
     assert.deepEqual(builtControls, [runtime]);
+});
+
+test('the disable-all switch sits in the footer after the provider list, not above it', () => {
+    const {list, container} = createListFixture();
+    list.render({providers: {}, app: {}}, {effectiveState: {app: {}}});
+
+    // The list starts with the providers; turning everything off is a rare, costly action at the end.
+    assert.ok(container.children[0].classList.contains('provider-section'));
+    const footer = container.children.at(-1);
+    assert.ok(footer.classList.contains('reset-footer'));
+    assert.ok(footer.children[0].classList.contains('master-disable-row'));
+    assert.ok(footer.children[1].classList.contains('reset-footer-row'));
 });
 
 test('render marks providers locked under disable-all and without provider state', () => {
@@ -1284,8 +1297,8 @@ test('render marks providers locked under disable-all and without provider state
     assert.ok(toggle.classList.contains('on'));
     assert.equal(toggle.getAttribute('aria-checked'), 'true');
     assert.ok(section.querySelector('.provider-list-inner').classList.contains('providers-locked'));
-    // Without an import/export page the footer holds only the reset row.
-    assert.equal(footer.children.length, 1);
+    // The footer holds the disable-all row and the reset row.
+    assert.equal(footer.children.length, 2);
 });
 
 test('render disables the reset buttons and master toggle under a policy lock', async () => {
@@ -1338,7 +1351,7 @@ test('master toggle enables and disables all providers by click and keyboard', a
 test('re-rendering after a settings action keeps expanded cards open and keyboard focus in place', () => {
     const {list, container, document} = createListFixture({requiresApiKey: () => false});
     const runtime = {effectiveState: {app: {}}};
-    const cards = () => container.children[1].querySelector('.provider-list-inner').children;
+    const cards = () => container.children[0].querySelector('.provider-list-inner').children;
     const card = id => cards().find(item => item.dataset.id === id);
     list.render({providers: {alpha: {enabled: true}, delta: {enabled: true}}, app: {}}, runtime);
 
@@ -1377,7 +1390,7 @@ test('re-rendering returns focus to the same field, and leaves it when the focus
     const definitions = [builtIn(), direct({id: 'delta'})];
     const {list, container, document} = createListFixture({definitions, requiresApiKey: () => false});
     const runtime = {effectiveState: {app: {}}};
-    const card = id => container.children[1].querySelector('.provider-list-inner').children.find(item => item.dataset.id === id);
+    const card = id => container.children[0].querySelector('.provider-list-inner').children.find(item => item.dataset.id === id);
     const keyField = () => card('delta').querySelectorAll('INPUT').find(input => input.dataset.field === 'apiKey');
     list.render({providers: {delta: {enabled: true}}, app: {}}, runtime);
 
@@ -1444,7 +1457,7 @@ test('render reuses a connected container and rebinds after it is replaced', () 
     list.render({providers: {}});
     list.render({providers: {}});
     assert.equal(first.listenerCount('click'), 1);
-    assert.equal(first.children.length, 3);
+    assert.equal(first.children.length, 2);
 
     // The page replaced the container: the new one is found and gets its own listener.
     first.isConnected = false;
@@ -1452,7 +1465,7 @@ test('render reuses a connected container and rebinds after it is replaced', () 
     elements.providerList = second;
     list.render({providers: {}});
     assert.equal(second.listenerCount('click'), 1);
-    assert.equal(second.children.length, 3);
+    assert.equal(second.children.length, 2);
 
     // With no container in the page, render warns and stops.
     second.isConnected = false;

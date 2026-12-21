@@ -752,13 +752,14 @@ html[dir="rtl"] .toast-notification:not(.toast-visible) {
     gap: 6px;
 }
 
+/* Sits in the footer after the provider list, full width above Reset Protection Providers. */
 .master-disable-row {
     display: flex;
+    align-self: stretch;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     padding: 10px 12px;
-    margin-bottom: 16px;
     background-color: var(--surface);
     border-radius: 6px;
 }
