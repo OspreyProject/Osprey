@@ -150,7 +150,6 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
                 className: 'nav-item',
                 textContent: item.label,
                 dataset: {page: item.page},
-                ariaPressed: item.page === activePage,
             });
 
             button.addEventListener('click', () => setActivePage(item.page));
@@ -165,7 +164,9 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
         for (const [page, button] of navButtons.entries()) {
             const isActive = page === activePage;
             button.classList.toggle('active', isActive);
-            button.setAttribute('aria-pressed', String(isActive));
+            // The open tab is the current page of this navigation, not a pressed toggle that a second
+            // press would release. "false" is not exposed to assistive technology.
+            button.setAttribute('aria-current', isActive ? 'page' : 'false');
         }
     }
 

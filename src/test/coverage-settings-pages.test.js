@@ -1672,7 +1672,9 @@ test('initializing builds the navigation, shows the providers page, and fills th
     const buttons = fixture.nav.querySelectorAll('.nav-item');
     assert.deepEqual(buttons.map(button => [button.dataset.page, button.textContent]),
         [['providers', 'NAV_PROVIDERS'], ['exclusions', 'NAV_EXCLUSIONS'], ['about', 'NAV_ABOUT']]);
-    assert.deepEqual(buttons.map(button => button.getAttribute('aria-pressed')), ['true', 'false', 'false']);
+    // The open tab is the current page of the settings navigation, not a pressed toggle; "false" is not exposed.
+    assert.deepEqual(buttons.map(button => button.getAttribute('aria-current')), ['page', 'false', 'false']);
+    assert.deepEqual(buttons.map(button => button.getAttribute('aria-pressed')), [null, null, null]);
     assert.ok(buttons[0].classList.contains('active'));
     assert.deepEqual(fixture.visiblePages(), ['providers']);
 
@@ -1815,8 +1817,8 @@ test('navigation switches pages and renders each with the current runtime', asyn
     await settle();
     assert.deepEqual(fixture.visiblePages(), ['exclusions']);
     assert.deepEqual(fixture.calls.exclusions, [fixture.runtimes[0]]);
-    assert.equal(fixture.navButton('exclusions').getAttribute('aria-pressed'), 'true');
-    assert.equal(fixture.navButton('providers').getAttribute('aria-pressed'), 'false');
+    assert.equal(fixture.navButton('exclusions').getAttribute('aria-current'), 'page');
+    assert.equal(fixture.navButton('providers').getAttribute('aria-current'), 'false');
 
     fixture.navButton('about').click();
     assert.deepEqual(fixture.visiblePages(), ['about']);
@@ -1889,7 +1891,7 @@ test('hiding provider controls moves to Exclusions and blocks the Providers page
     await settle();
     assert.equal(fixture.navButton('providers').hidden, true);
     assert.deepEqual(fixture.visiblePages(), ['exclusions']);
-    assert.equal(fixture.navButton('exclusions').getAttribute('aria-pressed'), 'true');
+    assert.equal(fixture.navButton('exclusions').getAttribute('aria-current'), 'page');
     assert.deepEqual(fixture.calls.providers, []);
     assert.equal(fixture.calls.exclusions.length, 1);
 
