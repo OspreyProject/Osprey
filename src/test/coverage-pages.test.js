@@ -397,6 +397,18 @@ const loadWelcome = (options = {}) => {
     return {document, elements, documentListeners, errors, closed: () => closed};
 };
 
+test('welcome page has one h1, the logo, named by the page title', () => {
+    const html = readFileSync(path.join(__dirname, '..', 'main', 'pages', 'welcome', 'welcome-page.html'), 'utf8');
+    const headings = [...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)];
+    assert.deepEqual(headings.map(match => match[1]), ['1', '2', '2', '2'], 'an h1 comes first, before the h2 sections');
+    const h1 = headings[0][2];
+    // Both logo images sit in it with an empty alt, so the heading is named once, by the title text.
+    assert.equal([...h1.matchAll(/<img\b[^>]*\balt=""[^>]*>/g)].length, 2);
+    assert.match(h1, /id="logo"/);
+    assert.match(h1, /id="logoLight"/);
+    assert.match(h1, /id="welcomeTitleText"/);
+});
+
 test('welcome page translates its text and closes its own tab when done', async () => {
     const removed = [];
     const fixture = loadWelcome({
@@ -418,8 +430,9 @@ test('welcome page translates its text and closes its own tab when done', async 
     assert.equal(text('previewBack'), 'Back');
     assert.equal(text('doneButton'), 't:welcomeDoneButton');
     assert.equal(fixture.elements.get('warningPreview').getAttribute('aria-label'), 't:welcomeWarningPreviewAlt');
-    assert.equal(fixture.elements.get('logo').alt, 'logo-alt');
-    assert.equal(fixture.elements.get('logoLight').alt, 'logo-alt');
+    // The h1 around the logo reads the page title, and the script no longer names the logo images.
+    assert.equal(text('welcomeTitleText'), 't:welcomeTitle');
+    assert.equal(fixture.elements.has('logo'), false);
 
     fixture.elements.get('doneButton').onclick();
     await settle();

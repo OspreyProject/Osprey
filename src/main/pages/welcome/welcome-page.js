@@ -51,9 +51,10 @@
     };
 
     const initialize = () => {
+        // The h1 around the logo carries the page title as text, so the logo images keep an empty alt
+        // (welcome-page.html); a second name on them would be read as part of the heading.
         document.title = LangUtil.translate('welcomeTitle');
-        LangUtil.applyLogoAlt(document.getElementById('logo'));
-        LangUtil.applyLogoAlt(document.getElementById('logoLight'));
+        setText('welcomeTitleText', document.title);
 
         const translatedIds = [
             'welcomeWhyHeading',
