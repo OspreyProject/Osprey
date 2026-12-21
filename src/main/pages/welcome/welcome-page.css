@@ -112,16 +112,6 @@ p {
     color: var(--accent-ink-hover);
 }
 
-/* Marks the sample as an example, so its yellow button is not taken for a real one. */
-.preview-caption {
-    margin: 0 0 12px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
 .preview-icon {
     width: 56px;
     height: 56px;

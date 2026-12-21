@@ -533,10 +533,9 @@ test('welcome page has one h1, the logo, named by the page title', () => {
     assert.match(h1, /id="logoLight"/);
     assert.match(h1, /id="welcomeTitleText"/);
 
-    // The sample warning is labeled as an example on screen, ahead of its look-alike button.
+    // The sample warning has no visible caption; screen readers get its name from aria-label.
     const preview = html.match(/<div class="preview"[^>]*id="warningPreview">([\s\S]*?)<\/div>/)[1];
-    assert.match(preview, /^\s*<p id="previewCaption" class="preview-caption">/);
-    assert.ok(preview.indexOf('previewCaption') < preview.indexOf('previewBack'));
+    assert.doesNotMatch(preview, /previewCaption|preview-caption/);
 
     // Right after the sample, the page says where addresses go and links the privacy policy.
     const afterPreview = html.slice(html.indexOf('id="warningPreview"'), html.indexOf('id="welcomeIconHeading"'));
@@ -566,7 +565,7 @@ test('welcome page translates its text and closes its own tab when done', async 
     assert.equal(text('previewBack'), 'Back');
     assert.equal(text('doneButton'), 't:welcomeDoneButton');
     assert.equal(fixture.elements.get('warningPreview').getAttribute('aria-label'), 't:welcomeWarningPreviewAlt');
-    assert.equal(text('previewCaption'), 't:welcomeWarningPreviewAlt');
+    assert.equal(fixture.elements.has('previewCaption'), false);
     assert.equal(text('welcomePrivacyBody'), 't:welcomePrivacyBody');
     assert.equal(text('welcomePrivacyLink'), 't:aboutPrivacy');
     // The h1 around the logo reads the page title, and the script no longer names the logo images.
