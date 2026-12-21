@@ -66,7 +66,7 @@ html, body {
 
 .banner-heading {
     margin: 0;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 500;
     line-height: 1.2;
     padding: 8px 0;
@@ -123,7 +123,7 @@ html, body {
 }
 
 .status-heading {
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 600;
     color: var(--text);
     margin: 0 0 8px;
@@ -131,7 +131,7 @@ html, body {
 }
 
 .provider-count {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-label);
     margin: 0 0 24px;
     text-align: center;
@@ -143,7 +143,7 @@ html, body {
     border: none;
     border-radius: 5px;
     padding: 8px 24px;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-family: 'Segoe UI', system-ui, sans-serif;
     font-weight: 600;
     cursor: pointer;

@@ -86,7 +86,7 @@ html, body {
 }
 
 .bannerText {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
     text-shadow: var(--banner-text-shadow);
     padding: 8px 0;
@@ -100,7 +100,7 @@ html, body {
    Page layout
 -------------------------------------------------- */
 .warning-page-title {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -161,7 +161,7 @@ html, body {
 
 .warning-title {
     margin: 10px 0 0;
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 1.15;
     font-weight: 600;
     color: var(--text);
@@ -169,7 +169,7 @@ html, body {
 
 .warning-lead {
     margin: 7px 0 0;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.6;
     color: var(--text-muted-soft);
 }
@@ -193,7 +193,7 @@ html, body {
 
 .detail-label {
     display: block;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -202,7 +202,7 @@ html, body {
 }
 
 .detail-value {
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.5;
     color: var(--text);
 }
@@ -282,7 +282,7 @@ html[dir="rtl"] #url {
 -------------------------------------------------- */
 .warning-support {
     margin: 16px 0 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.6;
     color: var(--text-muted-soft);
 }
@@ -296,7 +296,7 @@ html[dir="rtl"] #url {
 -------------------------------------------------- */
 .warning-links {
     margin-top: 18px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.8;
 }
 
@@ -328,7 +328,7 @@ html[dir="rtl"] #url {
 
 .action-btn {
     font-family: 'Segoe UI', system-ui, sans-serif;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
     padding: 8px 18px;
     border-radius: 5px;
@@ -434,7 +434,7 @@ html[dir="rtl"] #url {
         min-width: 0;
         max-width: calc(100% - 56px);
         margin: 0;
-        font-size: 24px;
+        font-size: 1.5rem;
         overflow-wrap: anywhere;
     }
 

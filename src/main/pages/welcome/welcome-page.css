@@ -31,7 +31,7 @@ html, body {
     max-width: 640px;
     margin: 0 auto;
     padding: 48px 24px 64px;
-    font-size: 20px;
+    font-size: 1.25rem;
     line-height: 1.6;
 }
 
@@ -58,7 +58,7 @@ html[data-theme="light"] .logo-light {
 }
 
 h2 {
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 600;
     margin: 32px 0 8px;
 }
@@ -87,13 +87,13 @@ p {
 }
 
 .preview-title {
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 600;
     margin: 8px 0 4px;
 }
 
 .preview-text {
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--text-muted);
     margin: 0 0 16px;
 }
@@ -106,7 +106,7 @@ p {
     border: none;
     border-radius: 6px;
     padding: 12px 32px;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-family: 'Segoe UI', system-ui, sans-serif;
     font-weight: 600;
     user-select: none;
