@@ -478,7 +478,7 @@
     "message": "Example of the warning page"
   },
   "welcomeDoneButton": {
-    "message": "Close"
+    "message": "Close this page"
   },
   "policyWarningTitle": {
     "message": "This site is blocked by your organization's policy"

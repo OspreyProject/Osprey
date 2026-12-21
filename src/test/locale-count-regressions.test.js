@@ -120,8 +120,8 @@ test('English warning reasons use sentence case', () => {
     }
 });
 
-test('the welcome page closes with a plain verb', () => {
-    assert.equal(readMessages('en').welcomeDoneButton.message, 'Close');
+test('the welcome page button names what it does, not how to press it', () => {
+    assert.equal(readMessages('en').welcomeDoneButton.message, 'Close this page');
 });
 
 test('every locale fills both provider-count numbers exactly once', async () => {
