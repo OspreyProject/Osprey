@@ -637,7 +637,8 @@ test('exclusions page lists trusted sites sorted by host and groups bypasses by 
     const {container} = fixture;
 
     assert.deepEqual(texts(container, '.excl-row-host'), ['', 'alpha.org', 'zeta.com']);
-    assert.equal(container.querySelectorAll('.excl-row-remove').length, 3);
+    // One Remove per trusted site (3) and per bypass entry (5).
+    assert.equal(container.querySelectorAll('.excl-row-remove').length, 8);
     assert.equal(container.querySelectorAll('.excl-add-input').length, 1);
     assert.equal(container.querySelectorAll('.excl-locked-note').length, 0);
     assert.equal(container.querySelectorAll('.reset-all-btn').length, 1);
@@ -656,12 +657,29 @@ test('exclusions page lists trusted sites sorted by host and groups bypasses by 
     assert.equal(alphaEntry.querySelector('img').src, 'icons/alpha@2x.png');
     assert.equal(betaEntry.querySelector('img'), null);
     assert.ok(betaEntry.querySelector('.excl-dot-provider'));
-    assert.equal(betaEntry.querySelector('.excl-remove').getAttribute('aria-label'),
+    assert.equal(betaEntry.querySelector('.excl-row-remove').getAttribute('aria-label'),
         'REMOVE_EXCLUSION_LABEL: beta - shop.example');
 
     // A provider with an empty id shows the fallback name.
     assert.deepEqual(texts(cards[1], '.excl-entry-name'), ['PROVIDER_NAME_FALLBACK']);
     assert.deepEqual(texts(cards[0], '.excl-entry-name'), ['gamma']);
+});
+
+test('exclusions page removes trusted sites and bypasses with the same labeled control', async () => {
+    const fixture = createExclusions({
+        data: {globalAllowPatterns: ['*.trusted.example'], providers: {alpha: [{lookupKey: 'https://shop.example/'}]}},
+    });
+    await fixture.page.render(runtimeWith());
+    const {container} = fixture;
+    const trustedRemove = container.querySelector('.excl-row').querySelector('button');
+    const bypassRemove = container.querySelector('.excl-entry').querySelector('button');
+
+    // Both say Remove on screen and look the same; each one's name says what it removes.
+    assert.equal(bypassRemove.textContent, 'REMOVE_EXCLUSION_LABEL');
+    assert.equal(bypassRemove.className, trustedRemove.className);
+    assert.equal(trustedRemove.textContent, 'REMOVE_EXCLUSION_LABEL');
+    assert.equal(trustedRemove.getAttribute('aria-label'), 'REMOVE_EXCLUSION_LABEL: trusted.example');
+    assert.equal(bypassRemove.getAttribute('aria-label'), 'REMOVE_EXCLUSION_LABEL: Alpha Intel - shop.example');
 });
 
 test('exclusions page shows empty states for missing or malformed data', async () => {
@@ -682,7 +700,6 @@ test('a locked allowlist is read-only and says so', async () => {
     assert.deepEqual(texts(container, '.excl-locked-note'), ['EXCLUSIONS_LOCKED_NOTE']);
     assert.equal(container.querySelectorAll('.excl-add-input').length, 0);
     assert.equal(container.querySelectorAll('.excl-row-remove').length, 0);
-    assert.equal(container.querySelectorAll('.excl-remove').length, 0);
     assert.equal(container.querySelectorAll('.reset-providers-btn').length, 0);
     assert.equal(container.querySelectorAll('.reset-all-btn').length, 0);
     assert.deepEqual(texts(container, '.excl-row-host'), ['a.com']);
@@ -909,14 +926,14 @@ test('removing one bypass sends only that entry; remove-all sends every entry fo
     const fixture = createExclusions({data: bypassData()});
     await fixture.page.render(runtimeWith());
     const card = fixture.container.querySelector('.excl-item');
-    card.querySelector('.excl-remove').click();
+    card.querySelector('.excl-row-remove').click();
     await settle();
     assert.deepEqual(fixture.sentOf('REMOVE_PROVIDER_EXCLUSION').map(({providerId, lookupKey}) => [providerId, lookupKey]),
         [['alpha', 'https://site.example/a']]);
     assert.deepEqual(fixture.shown, [['TOAST_EXCLUSION_REMOVED', false]]);
 
     fixture.sent.length = 0;
-    fixture.container.querySelector('.excl-item').querySelector('.reset-providers-btn').click();
+    fixture.container.querySelector('.excl-item').querySelector('.excl-remove-all').click();
     await settle();
     assert.deepEqual(fixture.sentOf('REMOVE_PROVIDER_EXCLUSION').map(({providerId}) => providerId).sort(),
         ['alpha', 'beta']);
@@ -945,7 +962,7 @@ test('a partly failed bypass removal reports the failure and still re-renders', 
             }
             return response;
         };
-        fixture.container.querySelector('.excl-item').querySelector('.reset-providers-btn').click();
+        fixture.container.querySelector('.excl-item').querySelector('.excl-remove-all').click();
         await settle();
         assert.deepEqual(fixture.shown, [toast]);
         assert.equal(fixture.sentOf('GET_EXCLUSIONS').length, 2);

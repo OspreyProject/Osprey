@@ -931,7 +931,7 @@ html[dir="rtl"] .excl-row-host {
     display: block;
 }
 
-.excl-item-body .reset-btn {
+.excl-item-body .excl-remove-all {
     margin-top: 12px;
 }
 
@@ -964,10 +964,13 @@ html[dir="rtl"] .excl-row-host {
 }
 
 /* Provider rows inside a bypass card body */
+/* Wraps rather than overflows: on a narrow screen the badge and Remove drop to a second line
+   instead of pushing Remove past the card or cutting the provider name. */
 .excl-entry {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 9px;
+    gap: 6px 9px;
     padding: 6px 0;
 }
 
@@ -985,16 +988,25 @@ html[dir="rtl"] .excl-row-host {
 .excl-entry-detail {
     font-size: 11px;
     color: var(--text-faint);
-    flex: 1 1 auto;
+    /* A zero basis so a long path fills the leftover space but never forces a wrap. */
+    flex: 1 1 0;
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.excl-temp-badge {
+/* Keeps to the end edge, on its own line too, so Remove never lines up under Remove all. */
+.excl-entry-trailing {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     flex-shrink: 0;
     margin-inline-start: auto;
+}
+
+.excl-temp-badge {
+    flex-shrink: 0;
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -1005,33 +1017,6 @@ html[dir="rtl"] .excl-row-host {
     border-radius: 20px;
     padding: 1px 7px;
     cursor: help;
-}
-
-.excl-remove {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    line-height: 1;
-    background: none;
-    border: none;
-    border-radius: 4px;
-    color: var(--text-faint);
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.excl-remove:hover {
-    background-color: var(--reset-all-bg);
-    color: var(--reset-all-text);
-}
-
-.excl-remove:focus-visible {
-    outline: 2px solid var(--accent-border);
-    outline-offset: 1px;
 }
 
 /* Empty and error states */

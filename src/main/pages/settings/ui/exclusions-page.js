@@ -185,11 +185,14 @@ globalThis.OspreyExclusionsPage = (() => {
         className: `excl-dot excl-dot-${variant}`
     });
 
-    const createRemoveButton = (accessibleName, onClick) => {
+    // One remove control for every list, so the same job looks the same. It says Remove on screen;
+    // its accessible name starts with that word and adds what it removes.
+    const createRemoveButton = (target, onClick) => {
+        const accessibleName = `${LangUtil.REMOVE_EXCLUSION_LABEL}: ${target}`;
         const button = formHelpers.createElement('button', {
             type: 'button',
-            className: 'excl-remove',
-            textContent: '\u00D7',
+            className: 'reset-btn reset-providers-btn excl-row-remove',
+            textContent: LangUtil.REMOVE_EXCLUSION_LABEL,
             ariaLabel: accessibleName,
             title: accessibleName,
         });
@@ -201,7 +204,7 @@ globalThis.OspreyExclusionsPage = (() => {
     const createBodyButton = (label, onClick) => {
         const button = formHelpers.createElement('button', {
             type: 'button',
-            className: 'reset-btn reset-providers-btn',
+            className: 'reset-btn reset-providers-btn excl-remove-all',
             textContent: label,
         });
 
@@ -321,14 +324,7 @@ globalThis.OspreyExclusionsPage = (() => {
         );
 
         if (!readOnly) {
-            const removeButton = formHelpers.createElement('button', {
-                type: 'button',
-                className: 'reset-btn reset-providers-btn excl-row-remove',
-                textContent: LangUtil.REMOVE_EXCLUSION_LABEL,
-            });
-
-            removeButton.addEventListener('click', () => removeGlobal(pattern));
-            row.appendChild(removeButton);
+            row.appendChild(createRemoveButton(host, () => removeGlobal(pattern)));
         }
         return row;
     };
@@ -397,18 +393,20 @@ globalThis.OspreyExclusionsPage = (() => {
             }));
         }
 
-        row.appendChild(formHelpers.createElement('span', {
+        // The badge and Remove stay together at the end edge, and wrap as one on a narrow screen.
+        const trailing = formHelpers.createElement('span', {
+            className: 'excl-entry-trailing'
+        }, formHelpers.createElement('span', {
             className: 'excl-temp-badge',
             textContent: LangUtil.TEMPORARY_BADGE,
             title: LangUtil.TEMPORARY_BADGE_TOOLTIP,
         }));
 
         if (!readOnly) {
-            row.appendChild(createRemoveButton(
-                `${LangUtil.REMOVE_EXCLUSION_LABEL}: ${entry.name} - ${entry.host}`,
-                () => removeProviderEntries([entry]),
-            ));
+            trailing.appendChild(createRemoveButton(`${entry.name} - ${entry.host}`, () => removeProviderEntries([entry])));
         }
+
+        row.appendChild(trailing);
         return row;
     };
 
