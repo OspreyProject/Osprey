@@ -316,7 +316,7 @@
     "message": "Ignorerte advarsler"
   },
   "bypassesDescription": {
-    "message": "Nettsteder du fortsatte til fra en advarsel. Hvert av dem utløper $DURATION$ etter at du fortsetter.",
+    "message": "Dette er nettsteder du besøkte til tross for en advarsel. Hver oppføring utløper automatisk etter $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

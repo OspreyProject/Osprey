@@ -316,7 +316,7 @@
     "message": "무시한 경고"
   },
   "bypassesDescription": {
-    "message": "경고에서 계속 진행한 웹사이트입니다. 각 항목은 계속한 후 $DURATION$ 뒤에 만료됩니다.",
+    "message": "경고에도 불구하고 방문한 웹사이트입니다. 각 항목은 $DURATION$ 후에 자동으로 만료됩니다.",
     "placeholders": {
       "duration": {
         "content": "$1",

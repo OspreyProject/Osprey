@@ -316,7 +316,7 @@
     "message": "Advertencias ignoradas"
   },
   "bypassesDescription": {
-    "message": "Sitios web a los que continuaste desde una advertencia. Cada uno caduca $DURATION$ después de continuar.",
+    "message": "Estos son sitios web que visitaste a pesar de una advertencia. Cada entrada caduca automáticamente después de $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

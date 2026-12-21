@@ -316,7 +316,7 @@
     "message": "Figyelmen kívül hagyott figyelmeztetések"
   },
   "bypassesDescription": {
-    "message": "Webhelyek, amelyekre egy figyelmeztetésből továbbléptél. Mindegyik a továbblépés után $DURATION$ elteltével lejár.",
+    "message": "Ezeket a webhelyeket egy figyelmeztetés ellenére látogattad meg. Mindegyik bejegyzés $DURATION$ elteltével automatikusan lejár.",
     "placeholders": {
       "duration": {
         "content": "$1",

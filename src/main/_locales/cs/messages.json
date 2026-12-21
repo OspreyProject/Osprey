@@ -316,7 +316,7 @@
     "message": "Ignorovaná varování"
   },
   "bypassesDescription": {
-    "message": "Weby, na které jste z varování pokračovali. Platnost každé položky vyprší $DURATION$ po pokračování.",
+    "message": "Toto jsou weby, které jste navštívili navzdory varování. Platnost každé položky automaticky vyprší za $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

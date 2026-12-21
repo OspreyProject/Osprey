@@ -316,7 +316,7 @@
     "message": "التحذيرات المتجاهَلة"
   },
   "bypassesDescription": {
-    "message": "مواقع تابعت إليها من تحذير. تنتهي صلاحية كل منها بعد $DURATION$ من المتابعة.",
+    "message": "هذه مواقع زرتها رغم التحذير. تنتهي صلاحية كل إدخال تلقائيًا بعد $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

@@ -316,7 +316,7 @@
     "message": "Yoksayılan uyarılar"
   },
   "bypassesDescription": {
-    "message": "Bir uyarıdan devam ettiğiniz web siteleri. Her biri, devam ettikten $DURATION$ sonra sona erer.",
+    "message": "Bunlar, bir uyarıya rağmen ziyaret ettiğiniz web siteleridir. Her kaydın süresi $DURATION$ sonra otomatik olarak dolar.",
     "placeholders": {
       "duration": {
         "content": "$1",

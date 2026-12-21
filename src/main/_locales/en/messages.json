@@ -316,7 +316,7 @@
     "message": "Ignored warnings"
   },
   "bypassesDescription": {
-    "message": "Websites you continued to from a warning. Each one expires $DURATION$ after you continue.",
+    "message": "These are websites you visited, despite a warning. Each entry automatically expires after $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

@@ -316,7 +316,7 @@
     "message": "Ignorierte Warnungen"
   },
   "bypassesDescription": {
-    "message": "Websites, zu denen du von einer Warnung aus weitergegangen bist. Jeder Eintrag läuft $DURATION$ nach dem Fortfahren ab.",
+    "message": "Das sind Websites, die du trotz einer Warnung besucht hast. Jeder Eintrag gilt $DURATION$ lang und läuft dann automatisch ab.",
     "placeholders": {
       "duration": {
         "content": "$1",

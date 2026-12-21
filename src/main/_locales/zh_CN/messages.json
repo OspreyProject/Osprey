@@ -316,7 +316,7 @@
     "message": "已忽略的警告"
   },
   "bypassesDescription": {
-    "message": "你从警告页面继续访问的网站。每项在你继续访问 $DURATION$后过期。",
+    "message": "这些是你在出现警告后仍然访问的网站。每一项会在 $DURATION$后自动过期。",
     "placeholders": {
       "duration": {
         "content": "$1",

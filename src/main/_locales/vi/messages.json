@@ -316,7 +316,7 @@
     "message": "Cảnh báo đã bỏ qua"
   },
   "bypassesDescription": {
-    "message": "Các trang web bạn đã tiếp tục truy cập từ một cảnh báo. Mỗi mục hết hạn sau $DURATION$ kể từ khi bạn tiếp tục.",
+    "message": "Đây là các trang web bạn đã truy cập dù có cảnh báo. Mỗi mục sẽ tự động hết hạn sau $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

@@ -316,7 +316,7 @@
     "message": "Zanemarena upozorenja"
   },
   "bypassesDescription": {
-    "message": "Web-stranice na koje ste nastavili s upozorenja. Svaka istječe $DURATION$ nakon nastavka.",
+    "message": "Ovo su web-stranice koje ste posjetili unatoč upozorenju. Svaki unos automatski istječe nakon $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

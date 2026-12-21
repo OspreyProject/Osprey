@@ -316,7 +316,7 @@
     "message": "Ohitetut varoitukset"
   },
   "bypassesDescription": {
-    "message": "Sivustot, joille jatkoit varoituksesta. Kukin vanhenee $DURATION$ jatkamisen jälkeen.",
+    "message": "Nämä ovat sivustoja, joilla kävit varoituksesta huolimatta. Jokainen merkintä vanhenee automaattisesti, kun $DURATION$ on kulunut.",
     "placeholders": {
       "duration": {
         "content": "$1",

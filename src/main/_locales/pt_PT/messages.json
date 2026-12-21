@@ -316,7 +316,7 @@
     "message": "Avisos ignorados"
   },
   "bypassesDescription": {
-    "message": "Sites aos quais continuou a partir de um aviso. Cada um expira $DURATION$ depois de continuar.",
+    "message": "Estes são sites que visitou apesar de um aviso. Cada entrada expira automaticamente após $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

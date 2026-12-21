@@ -316,7 +316,7 @@
     "message": "Ignorerade varningar"
   },
   "bypassesDescription": {
-    "message": "Webbplatser du fortsatte till från en varning. Var och en upphör $DURATION$ efter att du fortsätter.",
+    "message": "Det här är webbplatser du besökte trots en varning. Varje post upphör automatiskt efter $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

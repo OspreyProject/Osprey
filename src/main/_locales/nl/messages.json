@@ -316,7 +316,7 @@
     "message": "Genegeerde waarschuwingen"
   },
   "bypassesDescription": {
-    "message": "Websites waarnaar je vanuit een waarschuwing bent doorgegaan. Elke vervalt $DURATION$ nadat je doorgaat.",
+    "message": "Dit zijn websites die je ondanks een waarschuwing hebt bezocht. Elk item verloopt automatisch na $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

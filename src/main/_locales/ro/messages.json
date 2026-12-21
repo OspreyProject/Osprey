@@ -316,7 +316,7 @@
     "message": "Avertismente ignorate"
   },
   "bypassesDescription": {
-    "message": "Site-uri web la care ai continuat dintr-un avertisment. Fiecare expiră la $DURATION$ după ce continui.",
+    "message": "Acestea sunt site-uri web pe care le-ai vizitat în ciuda unui avertisment. Fiecare intrare expiră automat după $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

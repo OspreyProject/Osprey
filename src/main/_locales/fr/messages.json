@@ -316,7 +316,7 @@
     "message": "Avertissements ignorés"
   },
   "bypassesDescription": {
-    "message": "Sites web auxquels vous avez continué depuis un avertissement. Chacun expire $DURATION$ après avoir continué.",
+    "message": "Voici les sites web que vous avez visités malgré un avertissement. Chaque entrée expire automatiquement après $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

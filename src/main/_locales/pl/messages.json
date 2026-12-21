@@ -316,7 +316,7 @@
     "message": "Zignorowane ostrzeżenia"
   },
   "bypassesDescription": {
-    "message": "Strony otwarte mimo ostrzeżenia. Każda wygasa $DURATION$ po kontynuowaniu.",
+    "message": "To strony odwiedzone mimo ostrzeżenia. Każdy wpis wygasa automatycznie, gdy upłynie $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

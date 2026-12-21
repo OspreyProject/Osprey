@@ -316,7 +316,7 @@
     "message": "Advertiments ignorats"
   },
   "bypassesDescription": {
-    "message": "Llocs web als quals heu continuat des d'un advertiment. Cadascun caduca $DURATION$ després de continuar.",
+    "message": "Aquests són llocs web que heu visitat malgrat un advertiment. Cada entrada caduca automàticament al cap de $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",

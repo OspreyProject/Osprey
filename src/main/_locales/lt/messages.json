@@ -316,7 +316,7 @@
     "message": "Nepaisyti įspėjimai"
   },
   "bypassesDescription": {
-    "message": "Svetainės, į kurias tęsėte iš įspėjimo. Kiekvienos galiojimas: $DURATION$ nuo tęsimo.",
+    "message": "Tai svetainės, kuriose lankėtės nepaisydami įspėjimo. Kiekvienas įrašas automatiškai nustoja galioti praėjus šiam laikui: $DURATION$.",
     "placeholders": {
       "duration": {
         "content": "$1",
