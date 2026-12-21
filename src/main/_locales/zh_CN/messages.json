@@ -48,7 +48,24 @@
     "message": "举报此网站为安全"
   },
   "allowWebsite": {
-    "message": "将网站加入排除列表"
+    "message": "始终允许此网站"
+  },
+  "allowWebsiteConfirm": {
+    "message": "始终允许 $host$？Osprey 将不再检查此网站及其子域名。你可以在设置的“$page$”中撤消此操作。",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "始终允许"
+  },
+  "cancelButton": {
+    "message": "取消"
   },
   "backButton": {
     "message": "返回安全页面"

@@ -48,7 +48,24 @@
     "message": "Ilmoita tämä sivusto turvalliseksi"
   },
   "allowWebsite": {
-    "message": "Lisää sivusto poikkeuksiin"
+    "message": "Salli tämä sivusto aina"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Sallitaanko $host$ aina? Osprey ei enää tarkista tätä sivustoa tai sen aliverkkotunnuksia. Voit kumota tämän asetusten kohdassa $page$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Salli aina"
+  },
+  "cancelButton": {
+    "message": "Peruuta"
   },
   "backButton": {
     "message": "Takaisin turvaan"

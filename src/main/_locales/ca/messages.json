@@ -48,7 +48,24 @@
     "message": "Reporta aquest lloc web com a segur"
   },
   "allowWebsite": {
-    "message": "Afegeix el lloc web a les exclusions"
+    "message": "Permet sempre aquest lloc web"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Vols permetre sempre $host$? Osprey no tornarà a comprovar aquest lloc web ni els seus subdominis. Pots desfer-ho a $page$, a la configuració.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Permet sempre"
+  },
+  "cancelButton": {
+    "message": "Cancel·la"
   },
   "backButton": {
     "message": "Torna a la seguretat"

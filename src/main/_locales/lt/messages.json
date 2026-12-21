@@ -48,7 +48,24 @@
     "message": "Pranešti, kad ši svetainė saugi"
   },
   "allowWebsite": {
-    "message": "Pridėti svetainę prie išimčių"
+    "message": "Visada leisti šią svetainę"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Visada leisti $host$? Osprey daugiau nebetikrins šios svetainės ir jos subdomenų. Tai galite atšaukti nustatymų skiltyje „$page$“.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Visada leisti"
+  },
+  "cancelButton": {
+    "message": "Atšaukti"
   },
   "backButton": {
     "message": "Grįžti į saugumą"

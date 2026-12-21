@@ -48,7 +48,24 @@
     "message": "Повідомити, що цей сайт безпечний"
   },
   "allowWebsite": {
-    "message": "Додати сайт до винятків"
+    "message": "Завжди дозволяти цей сайт"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Завжди дозволяти $host$? Osprey більше не перевірятиме цей сайт і його піддомени. Скасувати це можна в розділі «$page$» у налаштуваннях.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Завжди дозволяти"
+  },
+  "cancelButton": {
+    "message": "Скасувати"
   },
   "backButton": {
     "message": "Повернутися в безпеку"

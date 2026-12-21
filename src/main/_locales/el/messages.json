@@ -48,7 +48,24 @@
     "message": "Αναφορά αυτού του ιστότοπου ως ασφαλούς"
   },
   "allowWebsite": {
-    "message": "Προσθήκη ιστότοπου στις εξαιρέσεις"
+    "message": "Να επιτρέπεται πάντα αυτός ο ιστότοπος"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Να επιτρέπεται πάντα το $host$; Το Osprey δεν θα ελέγχει ξανά αυτόν τον ιστότοπο ή τους υποτομείς του. Μπορείτε να το αναιρέσετε από την ενότητα $page$ στις ρυθμίσεις.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Να επιτρέπεται πάντα"
+  },
+  "cancelButton": {
+    "message": "Ακύρωση"
   },
   "backButton": {
     "message": "Επιστροφή στην ασφάλεια"

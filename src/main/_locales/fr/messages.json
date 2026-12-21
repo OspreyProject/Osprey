@@ -48,7 +48,24 @@
     "message": "Signaler ce site web comme sûr"
   },
   "allowWebsite": {
-    "message": "Ajouter le site web aux exclusions"
+    "message": "Toujours autoriser ce site web"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Toujours autoriser $host$ ? Osprey ne vérifiera plus ce site web ni ses sous-domaines. Vous pouvez annuler ce choix dans $page$, dans les paramètres.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Toujours autoriser"
+  },
+  "cancelButton": {
+    "message": "Annuler"
   },
   "backButton": {
     "message": "Retour en sécurité"

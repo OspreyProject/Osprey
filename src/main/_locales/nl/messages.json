@@ -48,7 +48,24 @@
     "message": "Deze website als veilig rapporteren"
   },
   "allowWebsite": {
-    "message": "Website toevoegen aan uitzonderingen"
+    "message": "Deze website altijd toestaan"
+  },
+  "allowWebsiteConfirm": {
+    "message": "$host$ altijd toestaan? Osprey controleert deze website en de subdomeinen ervan niet meer. Je kunt dit ongedaan maken onder $page$ in de instellingen.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Altijd toestaan"
+  },
+  "cancelButton": {
+    "message": "Annuleren"
   },
   "backButton": {
     "message": "Terug naar veiligheid"

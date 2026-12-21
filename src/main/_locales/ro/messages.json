@@ -48,7 +48,24 @@
     "message": "Raportează acest site web ca fiind sigur"
   },
   "allowWebsite": {
-    "message": "Adaugă site-ul web la excepții"
+    "message": "Permite întotdeauna acest site web"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Permiți întotdeauna $host$? Osprey nu va mai verifica acest site web și subdomeniile sale. Poți anula asta din $page$, în setări.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Permite întotdeauna"
+  },
+  "cancelButton": {
+    "message": "Anulează"
   },
   "backButton": {
     "message": "Înapoi în siguranță"

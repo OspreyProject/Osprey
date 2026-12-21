@@ -48,7 +48,24 @@
     "message": "Report this website as safe"
   },
   "allowWebsite": {
-    "message": "Add website to exclusions"
+    "message": "Always allow this website"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Always allow $host$? Osprey won't check this website or its subdomains again. You can undo this under $page$ in the settings.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Always allow"
+  },
+  "cancelButton": {
+    "message": "Cancel"
   },
   "backButton": {
     "message": "Back to safety"

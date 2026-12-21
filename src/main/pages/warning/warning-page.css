@@ -431,7 +431,8 @@ html[dir="rtl"] #url {
         text-align: center;
     }
 
-    .button-row {
+    .button-row,
+    .allow-confirm-actions {
         justify-content: center;
     }
 }
@@ -466,6 +467,44 @@ html[dir="rtl"] #url {
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
+}
+
+/* Keeps Allow apart from Report above it, so a tap meant for one does not land on the other. */
+#reportBreakpoint:not(.hidden) + #allowWebsite:not(.hidden) {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+/* Always allow asks first: it saves a lasting exclusion, unlike Continue. */
+.allow-confirm {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background-color: var(--detail-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    line-height: 1.5;
+}
+
+.allow-confirm:focus {
+    outline: none;
+}
+
+.allow-confirm:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+.allow-confirm-text {
+    margin: 0 0 10px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.allow-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
 }
 
 .inline-action-btn:disabled {

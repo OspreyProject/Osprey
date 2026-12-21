@@ -48,7 +48,24 @@
     "message": "Báo cáo trang web này là an toàn"
   },
   "allowWebsite": {
-    "message": "Thêm trang web vào danh sách loại trừ"
+    "message": "Luôn cho phép trang web này"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Luôn cho phép $host$? Osprey sẽ không kiểm tra lại trang web này hoặc các tên miền phụ của nó. Bạn có thể hoàn tác trong mục $page$ ở phần cài đặt.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Luôn cho phép"
+  },
+  "cancelButton": {
+    "message": "Hủy"
   },
   "backButton": {
     "message": "Quay lại nơi an toàn"

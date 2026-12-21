@@ -48,7 +48,24 @@
     "message": "Rapportér dette websted som sikkert"
   },
   "allowWebsite": {
-    "message": "Føj websted til undtagelser"
+    "message": "Tillad altid dette websted"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Tillad altid $host$? Osprey kontrollerer ikke dette websted eller dets underdomæner igen. Du kan fortryde det under $page$ i indstillingerne.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Tillad altid"
+  },
+  "cancelButton": {
+    "message": "Annuller"
   },
   "backButton": {
     "message": "Tilbage til sikkerhed"

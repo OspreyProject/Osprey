@@ -48,7 +48,24 @@
     "message": "Diese Website als sicher melden"
   },
   "allowWebsite": {
-    "message": "Website zu den Ausnahmen hinzufügen"
+    "message": "Diese Website immer zulassen"
+  },
+  "allowWebsiteConfirm": {
+    "message": "$host$ immer zulassen? Osprey prüft diese Website und ihre Subdomains nicht mehr. Du kannst das in den Einstellungen unter $page$ rückgängig machen.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Immer zulassen"
+  },
+  "cancelButton": {
+    "message": "Abbrechen"
   },
   "backButton": {
     "message": "Zurück zur Sicherheit"

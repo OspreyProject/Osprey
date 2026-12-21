@@ -48,7 +48,24 @@
     "message": "Prijavi ovu web-stranicu kao sigurnu"
   },
   "allowWebsite": {
-    "message": "Dodaj web-stranicu u iznimke"
+    "message": "Uvijek dopusti ovu web-stranicu"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Uvijek dopustiti $host$? Osprey više neće provjeravati ovu web-stranicu ni njezine poddomene. To možete poništiti u odjeljku $page$ u postavkama.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Uvijek dopusti"
+  },
+  "cancelButton": {
+    "message": "Odustani"
   },
   "backButton": {
     "message": "Natrag na sigurno"

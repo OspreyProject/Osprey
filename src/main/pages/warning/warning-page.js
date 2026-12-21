@@ -65,6 +65,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         'backButton', 'continueButton', 'warningTitle', 'recommendation',
         'urlLabel', 'reportedByLabel', 'reasonLabel', 'logo', 'reportBreakpoint',
         'reportedByLogo', 'reportedByLink', 'reportedBySuffix', 'supportContact',
+        'allowConfirm', 'allowConfirmText', 'allowConfirmButton', 'allowCancelButton',
     ];
 
     const warningContextFallback = {
@@ -80,6 +81,8 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         reasonLabel: LangUtil.REASON_LABEL,
         reportWebsite: LangUtil.REPORT_WEBSITE,
         allowWebsite: LangUtil.ALLOW_WEBSITE,
+        allowConfirmButton: LangUtil.ALLOW_WEBSITE_CONFIRM_BUTTON,
+        allowCancelButton: LangUtil.CANCEL_BUTTON,
         backButton: LangUtil.BACK_BUTTON,
         continueButton: LangUtil.CONTINUE_BUTTON,
     };
@@ -723,10 +726,44 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         setButtonState(domElements.reportWebsite, canReport, canReport);
         const canAllow = canProceed && !appState?.disableUserAllowlist && !appState?.lockUserAllowlist;
         setButtonState(domElements.allowWebsite, canAllow, canAllow);
+        setButtonState(domElements.allowConfirmButton, true, canAllow);
+
+        // A question left open when allowing stops being possible would offer what the page now refuses.
+        if (!canAllow) {
+            setAllowConfirmOpen(false);
+        }
         setButtonState(domElements.continueButton, canContinue, canContinue);
         setButtonState(domElements.backButton, true, true);
         // The break only separates Report from Allow.
         setElementVisibility(domElements.reportBreakpoint, canReport && canAllow);
+    }
+
+    // Always allow saves a lasting exclusion for the site and its subdomains, unlike Continue, so
+    // its first click only asks. The question names the host the exclusion covers (blocking-service.js
+    // allowWebsite stores the canonical host) and where the exclusion can be removed.
+    function setAllowConfirmOpen(open) {
+        setElementVisibility(domElements.allowConfirm, open);
+
+        if (domElements.allowWebsite) {
+            domElements.allowWebsite.setAttribute('aria-expanded', String(open));
+        }
+    }
+
+    function openAllowConfirm() {
+        if (!domElements.allowConfirm) {
+            return;
+        }
+
+        const host = globalThis.OspreyUrlService.canonicalizeHostname(new URL(currentContext.blockedUrl).hostname);
+        setTextContent(domElements.allowConfirmText, LangUtil.format('allowWebsiteConfirm', [host, LangUtil.NAV_EXCLUSIONS]));
+        setAllowConfirmOpen(true);
+        // Focus goes to the question, not to a button, so a repeated Enter allows nothing.
+        domElements.allowConfirm.focus();
+    }
+
+    function cancelAllowConfirm() {
+        setAllowConfirmOpen(false);
+        domElements.allowWebsite.focus();
     }
 
     function applyNextBlockedContext(nextContext) {
@@ -955,7 +992,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
                 await browserAPI.runtimeSendMessage(Object.assign(buildActionMessage(messages.REPORT_WEBSITE), {reportUrl}));
             }],
 
-            [domElements.allowWebsite, () => sendNavigationMessage(buildActionMessage(messages.ALLOW_WEBSITE))],
+            [domElements.allowConfirmButton, () => sendNavigationMessage(buildActionMessage(messages.ALLOW_WEBSITE))],
 
             [domElements.continueButton, async () => {
                 const response = await sendNavigationMessage(buildActionMessage(messages.CONTINUE_TO_WEBSITE));
@@ -981,6 +1018,15 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
             if (button) {
                 button.addEventListener('click', createActionHandler(handler));
             }
+        }
+
+        // Opening and closing the question send nothing, so they skip the in-flight guard.
+        if (domElements.allowWebsite) {
+            domElements.allowWebsite.addEventListener('click', openAllowConfirm);
+        }
+
+        if (domElements.allowCancelButton) {
+            domElements.allowCancelButton.addEventListener('click', cancelAllowConfirm);
         }
     }
 

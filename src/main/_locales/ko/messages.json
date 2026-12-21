@@ -48,7 +48,24 @@
     "message": "이 웹사이트를 안전한 것으로 신고"
   },
   "allowWebsite": {
-    "message": "웹사이트를 제외 목록에 추가"
+    "message": "이 웹사이트 항상 허용"
+  },
+  "allowWebsiteConfirm": {
+    "message": "$host$을(를) 항상 허용할까요? Osprey는 이 웹사이트와 하위 도메인을 더 이상 검사하지 않습니다. 설정의 $page$에서 되돌릴 수 있습니다.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "항상 허용"
+  },
+  "cancelButton": {
+    "message": "취소"
   },
   "backButton": {
     "message": "안전한 곳으로 돌아가기"

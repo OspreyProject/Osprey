@@ -48,7 +48,24 @@
     "message": "گزارش این وب‌سایت به‌عنوان ایمن"
   },
   "allowWebsite": {
-    "message": "افزودن وب‌سایت به استثناها"
+    "message": "همیشه این وب‌سایت مجاز باشد"
+  },
+  "allowWebsiteConfirm": {
+    "message": "همیشه $host$ مجاز باشد؟ Osprey دیگر این وب‌سایت یا زیردامنه‌های آن را بررسی نمی‌کند. می‌توانید این کار را از بخش $page$ در تنظیمات لغو کنید.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "همیشه مجاز باشد"
+  },
+  "cancelButton": {
+    "message": "لغو"
   },
   "backButton": {
     "message": "بازگشت به ایمنی"

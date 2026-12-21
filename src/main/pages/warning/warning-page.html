@@ -37,6 +37,7 @@
     <script defer src="../../platform/protection-result.js"></script>
     <script defer src="../../platform/message-bus.js"></script>
     <script defer src="../../platform/report-link-builder.js"></script>
+    <script defer src="../../platform/url-service.js"></script>
     <script defer src="warning-page.js"></script>
 </head>
 
@@ -108,9 +109,22 @@
                 <!-- Automatically translated -->
             </button>
             <br id="reportBreakpoint" class="hidden" hidden>
-            <button id="allowWebsite" class="inline-action-btn hidden" type="button" hidden disabled>
+            <button id="allowWebsite" class="inline-action-btn hidden" type="button" hidden disabled
+                    aria-expanded="false" aria-controls="allowConfirm">
                 <!-- Automatically translated -->
             </button>
+            <div id="allowConfirm" class="allow-confirm hidden" role="group" aria-labelledby="allowConfirmText"
+                 tabindex="-1" hidden>
+                <p id="allowConfirmText" class="allow-confirm-text"></p>
+                <div class="allow-confirm-actions">
+                    <button id="allowConfirmButton" class="action-btn secondary-btn" type="button">
+                        <!-- Automatically translated -->
+                    </button>
+                    <button id="allowCancelButton" class="inline-action-btn" type="button">
+                        <!-- Automatically translated -->
+                    </button>
+                </div>
+            </div>
         </div>
 
         <div id="buttonRow" class="button-row">

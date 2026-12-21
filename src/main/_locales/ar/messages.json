@@ -48,7 +48,24 @@
     "message": "الإبلاغ عن هذا الموقع كآمن"
   },
   "allowWebsite": {
-    "message": "إضافة الموقع إلى الاستثناءات"
+    "message": "السماح دائمًا بهذا الموقع"
+  },
+  "allowWebsiteConfirm": {
+    "message": "هل تريد السماح دائمًا بـ $host$؟ لن يفحص Osprey هذا الموقع أو نطاقاته الفرعية مرة أخرى. يمكنك التراجع عن ذلك من $page$ في الإعدادات.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "السماح دائمًا"
+  },
+  "cancelButton": {
+    "message": "إلغاء"
   },
   "backButton": {
     "message": "العودة إلى الأمان"

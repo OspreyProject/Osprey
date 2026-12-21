@@ -48,7 +48,24 @@
     "message": "Rapporter dette nettstedet som trygt"
   },
   "allowWebsite": {
-    "message": "Legg nettstedet til i unntak"
+    "message": "Tillat alltid dette nettstedet"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Vil du alltid tillate $host$? Osprey sjekker ikke dette nettstedet eller underdomenene igjen. Du kan angre dette under $page$ i innstillingene.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Tillat alltid"
+  },
+  "cancelButton": {
+    "message": "Avbryt"
   },
   "backButton": {
     "message": "Tilbake til trygghet"

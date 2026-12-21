@@ -48,7 +48,24 @@
     "message": "Segnala questo sito web come sicuro"
   },
   "allowWebsite": {
-    "message": "Aggiungi il sito web alle esclusioni"
+    "message": "Consenti sempre questo sito web"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Consentire sempre $host$? Osprey non controllerà più questo sito web né i suoi sottodomini. Puoi annullare l'operazione in $page$, nelle impostazioni.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Consenti sempre"
+  },
+  "cancelButton": {
+    "message": "Annulla"
   },
   "backButton": {
     "message": "Torna alla sicurezza"

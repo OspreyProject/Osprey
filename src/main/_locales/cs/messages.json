@@ -48,7 +48,24 @@
     "message": "Nahlásit tento web jako bezpečný"
   },
   "allowWebsite": {
-    "message": "Přidat web mezi výjimky"
+    "message": "Vždy povolit tento web"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Vždy povolit $host$? Osprey už tento web ani jeho subdomény nebude kontrolovat. Vrátit to můžete v nastavení v části $page$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Vždy povolit"
+  },
+  "cancelButton": {
+    "message": "Zrušit"
   },
   "backButton": {
     "message": "Zpět do bezpečí"

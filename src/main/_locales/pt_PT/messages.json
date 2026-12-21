@@ -48,7 +48,24 @@
     "message": "Comunicar este site como seguro"
   },
   "allowWebsite": {
-    "message": "Adicionar site às exclusões"
+    "message": "Permitir sempre este site"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Permitir sempre $host$? O Osprey deixará de verificar este site e os respetivos subdomínios. Pode anular esta ação em $page$, nas definições.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Permitir sempre"
+  },
+  "cancelButton": {
+    "message": "Cancelar"
   },
   "backButton": {
     "message": "Voltar à segurança"

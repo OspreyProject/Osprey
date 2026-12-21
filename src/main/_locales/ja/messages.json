@@ -48,7 +48,24 @@
     "message": "このウェブサイトを安全として報告"
   },
   "allowWebsite": {
-    "message": "ウェブサイトを除外リストに追加"
+    "message": "このウェブサイトを常に許可"
+  },
+  "allowWebsiteConfirm": {
+    "message": "$host$ を常に許可しますか？Osprey はこのウェブサイトとそのサブドメインを今後チェックしません。設定の「$page$」で元に戻せます。",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "常に許可"
+  },
+  "cancelButton": {
+    "message": "キャンセル"
   },
   "backButton": {
     "message": "安全な場所に戻る"

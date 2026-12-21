@@ -48,7 +48,24 @@
     "message": "Webhely biztonságosként való bejelentése"
   },
   "allowWebsite": {
-    "message": "Webhely hozzáadása a kivételekhez"
+    "message": "Webhely engedélyezése mindig"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Mindig engedélyezed ezt: $host$? Az Osprey többé nem ellenőrzi ezt a webhelyet és az aldomainjeit. A beállítások $page$ részében visszavonhatod.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Engedélyezés mindig"
+  },
+  "cancelButton": {
+    "message": "Mégse"
   },
   "backButton": {
     "message": "Vissza a biztonságba"

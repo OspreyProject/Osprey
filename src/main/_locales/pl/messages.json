@@ -48,7 +48,24 @@
     "message": "Zgłoś tę stronę jako bezpieczną"
   },
   "allowWebsite": {
-    "message": "Dodaj stronę do wykluczeń"
+    "message": "Zawsze zezwalaj na tę stronę"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Zawsze zezwalać na $host$? Osprey nie będzie już sprawdzać tej strony ani jej subdomen. Możesz to cofnąć w sekcji $page$ w ustawieniach.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Zawsze zezwalaj"
+  },
+  "cancelButton": {
+    "message": "Anuluj"
   },
   "backButton": {
     "message": "Powrót do bezpieczeństwa"

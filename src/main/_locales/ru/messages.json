@@ -48,7 +48,24 @@
     "message": "Сообщить, что этот сайт безопасен"
   },
   "allowWebsite": {
-    "message": "Добавить сайт в исключения"
+    "message": "Всегда разрешать этот сайт"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Всегда разрешать $host$? Osprey больше не будет проверять этот сайт и его поддомены. Отменить это можно в разделе «$page$» в настройках.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Всегда разрешать"
+  },
+  "cancelButton": {
+    "message": "Отмена"
   },
   "backButton": {
     "message": "Вернуться в безопасность"

@@ -48,7 +48,24 @@
     "message": "รายงานว่าเว็บไซต์นี้ปลอดภัย"
   },
   "allowWebsite": {
-    "message": "เพิ่มเว็บไซต์ลงในรายการยกเว้น"
+    "message": "อนุญาตเว็บไซต์นี้เสมอ"
+  },
+  "allowWebsiteConfirm": {
+    "message": "อนุญาต $host$ เสมอหรือไม่ Osprey จะไม่ตรวจสอบเว็บไซต์นี้หรือโดเมนย่อยของเว็บไซต์อีก คุณเลิกทำได้ที่ $page$ ในการตั้งค่า",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "อนุญาตเสมอ"
+  },
+  "cancelButton": {
+    "message": "ยกเลิก"
   },
   "backButton": {
     "message": "กลับสู่ความปลอดภัย"

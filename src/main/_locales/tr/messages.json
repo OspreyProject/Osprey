@@ -48,7 +48,24 @@
     "message": "Bu web sitesini güvenli olarak bildir"
   },
   "allowWebsite": {
-    "message": "Web sitesini istisnalara ekle"
+    "message": "Bu web sitesine her zaman izin ver"
+  },
+  "allowWebsiteConfirm": {
+    "message": "$host$ sitesine her zaman izin verilsin mi? Osprey bu web sitesini ve alt alan adlarını bir daha denetlemeyecek. Bunu ayarlardaki $page$ bölümünden geri alabilirsiniz.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Her zaman izin ver"
+  },
+  "cancelButton": {
+    "message": "İptal"
   },
   "backButton": {
     "message": "Güvenliğe geri dön"

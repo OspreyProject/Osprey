@@ -78,6 +78,8 @@
         SUPPORT_CONTACT_LINK: 'supportContactLink',
         REPORT_WEBSITE: 'reportWebsite',
         ALLOW_WEBSITE: 'allowWebsite',
+        ALLOW_WEBSITE_CONFIRM_BUTTON: 'allowWebsiteConfirmButton',
+        CANCEL_BUTTON: 'cancelButton',
         BACK_BUTTON: 'backButton',
         CONTINUE_BUTTON: 'continueButton',
         REPORTED_BY_OTHERS: 'reportedByOthers',

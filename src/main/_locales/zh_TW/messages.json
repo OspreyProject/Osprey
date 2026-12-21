@@ -48,7 +48,24 @@
     "message": "回報此網站為安全"
   },
   "allowWebsite": {
-    "message": "將網站加入排除清單"
+    "message": "一律允許此網站"
+  },
+  "allowWebsiteConfirm": {
+    "message": "一律允許 $host$？Osprey 將不再檢查此網站及其子網域。你可以在設定的「$page$」中復原此操作。",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "一律允許"
+  },
+  "cancelButton": {
+    "message": "取消"
   },
   "backButton": {
     "message": "返回安全頁面"

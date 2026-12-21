@@ -95,6 +95,10 @@ const makeElement = (tagName = 'div') => {
         },
         fire: (name, event) => Promise.all((listeners.get(name) || []).map(fn => fn(event))),
         listeners,
+        focusCount: 0,
+        focus() {
+            this.focusCount++;
+        },
     };
 };
 
@@ -832,6 +836,7 @@ const loadWarning = (options = {}) => {
 
     const context = vm.createContext(globals);
     load(context, 'platform/protection-result.js');
+    load(context, 'platform/url-service.js');
     load(context, 'pages/warning/warning-page.js');
 
     const get = id => elements.get(id);
@@ -890,7 +895,8 @@ test('warning page renders a provider block with its report link, provider ident
         },
     };
     await fixture.click('reportWebsite', event);
-    await fixture.click('allowWebsite', event);
+    await fixture.click('allowWebsite');
+    await fixture.click('allowConfirmButton', event);
     await fixture.click('backButton', event);
     assert.equal(prevented, 3);
     const action = {blockedUrl: 'https://bad.example/path', origin: 'provider'};
@@ -909,6 +915,43 @@ test('warning page renders a provider block with its report link, provider ident
     // A failed provider logo is hidden.
     await logo.fire('error');
     assert.equal(logo.hidden, true);
+});
+
+test('warning page asks before always allowing a website, naming the site and where to undo it', async () => {
+    const fixture = loadWarning({blockedUrl: 'https://www.Bad.example./path/'});
+    await settle();
+    const {get} = fixture;
+
+    // The first click only asks: nothing is allowed yet.
+    await fixture.click('allowWebsite');
+    assert.deepEqual(fixture.sent, []);
+    assert.equal(fixture.isShown('allowConfirm'), true);
+    assert.equal(get('allowWebsite').getAttribute('aria-expanded'), 'true');
+    // The host is the one the allowlist entry covers: lowercase, no www., no trailing dot.
+    assert.equal(get('allowConfirmText').textContent, 'allowWebsiteConfirm(bad.example,NAV_EXCLUSIONS)');
+    assert.equal(get('allowConfirmButton').textContent, 'ALLOW_WEBSITE_CONFIRM_BUTTON');
+    assert.equal(get('allowCancelButton').textContent, 'CANCEL_BUTTON');
+    // Focus moves to the question, not to a button, so a repeated Enter allows nothing.
+    assert.equal(get('allowConfirm').focusCount, 1);
+
+    // Cancel closes the question and returns focus to the action.
+    await fixture.click('allowCancelButton');
+    assert.deepEqual(fixture.sent, []);
+    assert.equal(get('allowConfirm').hidden, true);
+    assert.equal(get('allowWebsite').getAttribute('aria-expanded'), 'false');
+    assert.equal(get('allowWebsite').focusCount, 1);
+
+    // Confirming sends the allow action.
+    await fixture.click('allowWebsite');
+    await fixture.click('allowConfirmButton');
+    assert.deepEqual(fixture.sent, [{messageType: 'allow-website', blockedUrl: 'https://www.bad.example./path', origin: 'provider'}]);
+
+    // When allowing stops being possible (a managed block arrives), the open question closes with it.
+    await fixture.click('allowWebsite');
+    fixture.pong({known: true, count: 1, systems: ['managed-blocklist']});
+    assert.equal(get('allowWebsite').hidden, true);
+    assert.equal(get('allowConfirm').hidden, true);
+    assert.equal(get('allowConfirmButton').disabled, true);
 });
 
 test('warning page lists the other providers that blocked the URL and counts the remaining blocks', async () => {
@@ -1073,7 +1116,7 @@ test('warning page actions ignore repeat clicks and handle message failures', as
     await settle();
 
     const first = fixture.click('backButton', undefined);
-    const second = fixture.click('allowWebsite');
+    const second = fixture.click('allowConfirmButton');
     pending.resolve({ok: true, navigated: true});
     await Promise.all([first, second]);
     assert.deepEqual(fixture.sent.map(message => message.messageType), ['continue-to-safety']);
@@ -1096,7 +1139,7 @@ test('warning page actions ignore repeat clicks and handle message failures', as
     // Actions run again after a failure.
     reply = () => ({ok: true});
     const before = fixture.sent.length;
-    await fixture.click('allowWebsite');
+    await fixture.click('allowConfirmButton');
     assert.equal(fixture.sent.length, before + 1);
 });
 
@@ -1569,6 +1612,17 @@ test('warning page works when optional elements are missing', async () => {
     withRow.pong({known: true, count: 1, systems: ['other']});
     withRow.pong({known: true, count: 0, systems: []});
     assert.equal(withRow.get('reportedByLink').textContent, 'Provider');
+
+    // Without the question, Always allow allows nothing rather than skipping the confirmation.
+    const noConfirm = loadWarning({missing: ['allowConfirm', 'allowConfirmButton', 'allowCancelButton']});
+    await settle();
+    await noConfirm.click('allowWebsite');
+    assert.deepEqual(noConfirm.sent, []);
+
+    // Without the Always allow button, a policy that hides it still closes the question.
+    const noAllow = loadWarning({missing: ['allowWebsite'], app: {hideWarningProceedButton: true}});
+    await settle();
+    assert.equal(noAllow.get('allowConfirm').hidden, true);
 });
 
 test('warning page initializes once, after the DOM loads', async () => {

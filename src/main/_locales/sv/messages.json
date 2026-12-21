@@ -48,7 +48,24 @@
     "message": "Rapportera denna webbplats som säker"
   },
   "allowWebsite": {
-    "message": "Lägg till webbplats i undantag"
+    "message": "Tillåt alltid den här webbplatsen"
+  },
+  "allowWebsiteConfirm": {
+    "message": "Tillåta $host$ alltid? Osprey kontrollerar inte längre den här webbplatsen eller dess underdomäner. Du kan ångra det under $page$ i inställningarna.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "page": {
+        "content": "$2"
+      }
+    }
+  },
+  "allowWebsiteConfirmButton": {
+    "message": "Tillåt alltid"
+  },
+  "cancelButton": {
+    "message": "Avbryt"
   },
   "backButton": {
     "message": "Tillbaka till säkerhet"
