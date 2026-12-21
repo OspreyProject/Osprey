@@ -122,10 +122,10 @@
     "message": "Dynamische DNS-Domain"
   },
   "clearAllowedWebsites": {
-    "message": "Alle ausgeschlossenen Websites löschen"
+    "message": "Alle Ausnahmen löschen"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Alle ausgeschlossenen Websites wurden gelöscht."
+    "message": "Alle Ausnahmen wurden gelöscht."
   },
   "settingsTitle": {
     "message": "Einstellungen"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Alles zurücksetzen"
+  },
+  "clearAllConfirm": {
+    "message": "Alle ausgeschlossenen Websites und ignorierten Warnungen entfernen? Das kann nicht rückgängig gemacht werden."
+  },
+  "clearAllConfirmButton": {
+    "message": "Alle entfernen"
   },
   "fieldLabelApiKey": {
     "message": "API-Schlüssel"

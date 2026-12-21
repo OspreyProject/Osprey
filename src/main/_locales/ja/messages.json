@@ -122,10 +122,10 @@
     "message": "ダイナミック DNS ドメイン"
   },
   "clearAllowedWebsites": {
-    "message": "除外したウェブサイトをすべて消去"
+    "message": "すべての除外を消去"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "除外したウェブサイトをすべて消去しました。"
+    "message": "すべての除外を消去しました。"
   },
   "settingsTitle": {
     "message": "設定"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "すべてリセット"
+  },
+  "clearAllConfirm": {
+    "message": "除外したウェブサイトと無視した警告をすべて削除しますか？この操作は元に戻せません。"
+  },
+  "clearAllConfirmButton": {
+    "message": "すべて削除"
   },
   "fieldLabelApiKey": {
     "message": "API キー"

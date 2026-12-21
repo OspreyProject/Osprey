@@ -122,10 +122,10 @@
     "message": "Dynamisch DNS-domein"
   },
   "clearAllowedWebsites": {
-    "message": "Alle uitgesloten websites wissen"
+    "message": "Alle uitzonderingen wissen"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Alle uitgesloten websites zijn gewist."
+    "message": "Alle uitzonderingen zijn gewist."
   },
   "settingsTitle": {
     "message": "Instellingen"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Alles herstellen"
+  },
+  "clearAllConfirm": {
+    "message": "Alle uitgesloten websites en genegeerde waarschuwingen verwijderen? Dit kan niet ongedaan worden gemaakt."
+  },
+  "clearAllConfirmButton": {
+    "message": "Alles verwijderen"
   },
   "fieldLabelApiKey": {
     "message": "API-sleutel"

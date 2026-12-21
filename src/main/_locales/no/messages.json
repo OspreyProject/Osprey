@@ -122,10 +122,10 @@
     "message": "Dynamisk DNS-domene"
   },
   "clearAllowedWebsites": {
-    "message": "Tøm alle ekskluderte nettsteder"
+    "message": "Tøm alle unntak"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Alle ekskluderte nettsteder er tømt."
+    "message": "Alle unntak er tømt."
   },
   "settingsTitle": {
     "message": "Innstillinger"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Tilbakestill alt"
+  },
+  "clearAllConfirm": {
+    "message": "Vil du fjerne alle ekskluderte nettsteder og ignorerte advarsler? Dette kan ikke angres."
+  },
+  "clearAllConfirmButton": {
+    "message": "Fjern alle"
   },
   "fieldLabelApiKey": {
     "message": "API-nøkkel"

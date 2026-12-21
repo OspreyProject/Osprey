@@ -122,10 +122,10 @@
     "message": "โดเมน DNS แบบไดนามิก"
   },
   "clearAllowedWebsites": {
-    "message": "ล้างเว็บไซต์ที่ยกเว้นทั้งหมด"
+    "message": "ล้างการยกเว้นทั้งหมด"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "ล้างเว็บไซต์ที่ยกเว้นทั้งหมดแล้ว"
+    "message": "ล้างการยกเว้นทั้งหมดแล้ว"
   },
   "settingsTitle": {
     "message": "การตั้งค่า"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "รีเซ็ตทั้งหมด"
+  },
+  "clearAllConfirm": {
+    "message": "นำเว็บไซต์ที่ยกเว้นและคำเตือนที่ถูกเพิกเฉยออกทั้งหมดใช่ไหม การดำเนินการนี้เลิกทำไม่ได้"
+  },
+  "clearAllConfirmButton": {
+    "message": "นำออกทั้งหมด"
   },
   "fieldLabelApiKey": {
     "message": "คีย์ API"

@@ -122,10 +122,10 @@
     "message": "동적 DNS 도메인"
   },
   "clearAllowedWebsites": {
-    "message": "제외된 웹사이트 모두 지우기"
+    "message": "모든 제외 항목 지우기"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "제외된 웹사이트가 모두 지워졌습니다."
+    "message": "모든 제외 항목을 지웠습니다."
   },
   "settingsTitle": {
     "message": "설정"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "모두 재설정"
+  },
+  "clearAllConfirm": {
+    "message": "제외된 웹사이트와 무시한 경고를 모두 제거할까요? 이 작업은 되돌릴 수 없습니다."
+  },
+  "clearAllConfirmButton": {
+    "message": "모두 제거"
   },
   "fieldLabelApiKey": {
     "message": "API 키"

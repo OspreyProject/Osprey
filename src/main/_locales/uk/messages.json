@@ -122,10 +122,10 @@
     "message": "Домен динамічного DNS"
   },
   "clearAllowedWebsites": {
-    "message": "Очистити всі виключені сайти"
+    "message": "Очистити всі винятки"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Усі виключені сайти очищено."
+    "message": "Усі винятки очищено."
   },
   "settingsTitle": {
     "message": "Налаштування"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Скинути все"
+  },
+  "clearAllConfirm": {
+    "message": "Видалити всі виключені сайти та проігноровані попередження? Цю дію не можна скасувати."
+  },
+  "clearAllConfirmButton": {
+    "message": "Видалити все"
   },
   "fieldLabelApiKey": {
     "message": "Ключ API"

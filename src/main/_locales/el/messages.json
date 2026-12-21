@@ -122,10 +122,10 @@
     "message": "Τομέας δυναμικού DNS"
   },
   "clearAllowedWebsites": {
-    "message": "Εκκαθάριση όλων των εξαιρούμενων ιστότοπων"
+    "message": "Εκκαθάριση όλων των εξαιρέσεων"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Όλοι οι εξαιρούμενοι ιστότοποι εκκαθαρίστηκαν."
+    "message": "Όλες οι εξαιρέσεις εκκαθαρίστηκαν."
   },
   "settingsTitle": {
     "message": "Ρυθμίσεις"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Επαναφορά όλων"
+  },
+  "clearAllConfirm": {
+    "message": "Αφαίρεση όλων των εξαιρούμενων ιστότοπων και των αγνοημένων προειδοποιήσεων; Αυτό δεν αναιρείται."
+  },
+  "clearAllConfirmButton": {
+    "message": "Αφαίρεση όλων"
   },
   "fieldLabelApiKey": {
     "message": "Κλειδί API"

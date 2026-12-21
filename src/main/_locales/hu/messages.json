@@ -122,10 +122,10 @@
     "message": "Dinamikus DNS-domain"
   },
   "clearAllowedWebsites": {
-    "message": "Összes kizárt webhely törlése"
+    "message": "Összes kivétel törlése"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Az összes kizárt webhely törölve lett."
+    "message": "Az összes kivétel törölve."
   },
   "settingsTitle": {
     "message": "Beállítások"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Összes visszaállítása"
+  },
+  "clearAllConfirm": {
+    "message": "Eltávolítja az összes kizárt webhelyet és figyelmen kívül hagyott figyelmeztetést? Ez nem vonható vissza."
+  },
+  "clearAllConfirmButton": {
+    "message": "Összes eltávolítása"
   },
   "fieldLabelApiKey": {
     "message": "API-kulcs"

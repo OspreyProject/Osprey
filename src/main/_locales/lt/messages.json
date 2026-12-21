@@ -122,10 +122,10 @@
     "message": "Dinaminio DNS domenas"
   },
   "clearAllowedWebsites": {
-    "message": "Išvalyti visas išskirtas svetaines"
+    "message": "Išvalyti visas išimtis"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Visos išskirtos svetainės išvalytos."
+    "message": "Visos išimtys išvalytos."
   },
   "settingsTitle": {
     "message": "Nustatymai"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Atkurti viską"
+  },
+  "clearAllConfirm": {
+    "message": "Pašalinti visas išskirtas svetaines ir nepaisytus įspėjimus? To negalima atšaukti."
+  },
+  "clearAllConfirmButton": {
+    "message": "Pašalinti viską"
   },
   "fieldLabelApiKey": {
     "message": "API raktas"

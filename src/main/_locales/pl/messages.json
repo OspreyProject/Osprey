@@ -122,10 +122,10 @@
     "message": "Domena dynamicznego DNS"
   },
   "clearAllowedWebsites": {
-    "message": "Wyczyść wszystkie wykluczone strony"
+    "message": "Wyczyść wszystkie wykluczenia"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Wszystkie wykluczone strony zostały wyczyszczone."
+    "message": "Wszystkie wykluczenia zostały wyczyszczone."
   },
   "settingsTitle": {
     "message": "Ustawienia"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Przywróć wszystko"
+  },
+  "clearAllConfirm": {
+    "message": "Usunąć wszystkie wykluczone strony i zignorowane ostrzeżenia? Tej operacji nie można cofnąć."
+  },
+  "clearAllConfirmButton": {
+    "message": "Usuń wszystko"
   },
   "fieldLabelApiKey": {
     "message": "Klucz API"

@@ -122,10 +122,10 @@
     "message": "Dynaaminen DNS-verkkotunnus"
   },
   "clearAllowedWebsites": {
-    "message": "Tyhjennä kaikki poissuljetut sivustot"
+    "message": "Tyhjennä kaikki poikkeukset"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Kaikki poissuljetut sivustot on tyhjennetty."
+    "message": "Kaikki poikkeukset on tyhjennetty."
   },
   "settingsTitle": {
     "message": "Asetukset"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Palauta kaikki"
+  },
+  "clearAllConfirm": {
+    "message": "Poistetaanko kaikki poissuljetut sivustot ja ohitetut varoitukset? Tätä ei voi kumota."
+  },
+  "clearAllConfirmButton": {
+    "message": "Poista kaikki"
   },
   "fieldLabelApiKey": {
     "message": "API-avain"

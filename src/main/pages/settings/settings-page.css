@@ -863,6 +863,52 @@ html[dir="rtl"] .toast-notification:not(.toast-visible) {
     color: var(--reset-all-hover-text);
 }
 
+/* The question an erase-or-replace action asks before it runs (form-helpers.js createConfirmPanel).
+   It takes a whole line below its button inside the flex rows that hold those buttons. */
+.confirm-panel {
+    flex-basis: 100%;
+    margin-top: 10px;
+    padding: 12px 14px;
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.confirm-panel[hidden],
+.confirm-panel-details[hidden] {
+    display: none;
+}
+
+.confirm-panel:focus {
+    outline: none;
+}
+
+.confirm-panel:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+.confirm-panel-text {
+    margin: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.confirm-panel-details {
+    margin: 6px 0 0;
+    padding-inline-start: 18px;
+    color: var(--text);
+}
+
+.confirm-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
 /* --------------------------------------------------
    Exclusions page
 -------------------------------------------------- */
@@ -1060,6 +1106,7 @@ html[dir="rtl"] .excl-row-host {
 /* Clear-all footer */
 .excl-footer {
     display: flex;
+    flex-wrap: wrap;
     padding: 14px 2px 20px;
     border-top: 1px solid var(--border-subtle);
     margin-top: 6px;

@@ -122,10 +122,10 @@
     "message": "نطاق DNS ديناميكي"
   },
   "clearAllowedWebsites": {
-    "message": "مسح جميع المواقع المستثناة"
+    "message": "مسح جميع الاستثناءات"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "تم مسح جميع المواقع المستثناة."
+    "message": "تم مسح جميع الاستثناءات."
   },
   "settingsTitle": {
     "message": "الإعدادات"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "إعادة تعيين الكل"
+  },
+  "clearAllConfirm": {
+    "message": "هل تريد إزالة كل المواقع المستثناة والتحذيرات المتجاهَلة؟ لا يمكن التراجع عن ذلك."
+  },
+  "clearAllConfirmButton": {
+    "message": "إزالة الكل"
   },
   "fieldLabelApiKey": {
     "message": "مفتاح API"

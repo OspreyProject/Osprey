@@ -122,10 +122,10 @@
     "message": "Doména dynamické DNS"
   },
   "clearAllowedWebsites": {
-    "message": "Vymazat všechny vyloučené weby"
+    "message": "Vymazat všechny výjimky"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Všechny vyloučené weby byly vymazány."
+    "message": "Všechny výjimky byly vymazány."
   },
   "settingsTitle": {
     "message": "Nastavení"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Obnovit vše"
+  },
+  "clearAllConfirm": {
+    "message": "Odebrat všechny vyloučené weby a ignorovaná varování? Tuto akci nelze vrátit zpět."
+  },
+  "clearAllConfirmButton": {
+    "message": "Odebrat vše"
   },
   "fieldLabelApiKey": {
     "message": "Klíč API"

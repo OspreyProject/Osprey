@@ -122,10 +122,10 @@
     "message": "Tên miền DNS động"
   },
   "clearAllowedWebsites": {
-    "message": "Xóa tất cả trang web bị loại trừ"
+    "message": "Xóa tất cả loại trừ"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Đã xóa tất cả trang web bị loại trừ."
+    "message": "Đã xóa tất cả loại trừ."
   },
   "settingsTitle": {
     "message": "Cài đặt"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Đặt lại tất cả"
+  },
+  "clearAllConfirm": {
+    "message": "Xóa tất cả trang web bị loại trừ và cảnh báo đã bỏ qua? Không thể hoàn tác thao tác này."
+  },
+  "clearAllConfirmButton": {
+    "message": "Xóa tất cả"
   },
   "fieldLabelApiKey": {
     "message": "Khóa API"

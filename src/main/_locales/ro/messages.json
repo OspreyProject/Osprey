@@ -122,10 +122,10 @@
     "message": "Domeniu DNS dinamic"
   },
   "clearAllowedWebsites": {
-    "message": "Șterge toate site-urile web excluse"
+    "message": "Șterge toate excluderile"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Toate site-urile web excluse au fost șterse."
+    "message": "Toate excluderile au fost șterse."
   },
   "settingsTitle": {
     "message": "Setări"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Resetează tot"
+  },
+  "clearAllConfirm": {
+    "message": "Elimini toate site-urile web excluse și avertismentele ignorate? Acțiunea nu poate fi anulată."
+  },
+  "clearAllConfirmButton": {
+    "message": "Elimină tot"
   },
   "fieldLabelApiKey": {
     "message": "Cheie API"

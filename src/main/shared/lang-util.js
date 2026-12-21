@@ -109,6 +109,8 @@
         TOAST_ALL_PROVIDERS_ENABLED: 'toastAllProvidersEnabled',
         RESET_DEFAULT_PROVIDERS: 'resetDefaultProviders',
         RESET_ALL: 'resetAll',
+        CLEAR_ALL_CONFIRM: 'clearAllConfirm',
+        CLEAR_ALL_CONFIRM_BUTTON: 'clearAllConfirmButton',
         FIELD_LABEL_API_KEY: 'fieldLabelApiKey',
         BYPASS_BLOCKING_THRESHOLD: 'bypassBlockingThreshold',
         BYPASS_BLOCKING_THRESHOLD_TOOLTIP: 'bypassBlockingThresholdTooltip',

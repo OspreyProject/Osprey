@@ -122,10 +122,10 @@
     "message": "Domini de DNS dinàmic"
   },
   "clearAllowedWebsites": {
-    "message": "Esborra tots els llocs web exclosos"
+    "message": "Esborra totes les exclusions"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "S'han esborrat tots els llocs web exclosos."
+    "message": "S'han esborrat totes les exclusions."
   },
   "settingsTitle": {
     "message": "Configuració"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Restableix-ho tot"
+  },
+  "clearAllConfirm": {
+    "message": "Vols eliminar tots els llocs web exclosos i els advertiments ignorats? No es pot desfer."
+  },
+  "clearAllConfirmButton": {
+    "message": "Elimina-ho tot"
   },
   "fieldLabelApiKey": {
     "message": "Clau API"

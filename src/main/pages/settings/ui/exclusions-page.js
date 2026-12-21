@@ -524,6 +524,36 @@ globalThis.OspreyExclusionsPage = (() => {
         return section;
     };
 
+    const readLists = data => ({
+        patterns: Array.isArray(data?.globalAllowPatterns) ? data.globalAllowPatterns : [],
+        providers: data?.providers && typeof data.providers === 'object' ? data.providers : {},
+    });
+
+    // Clear all erases both lists (cache-service.js clearAll replaces the whole snapshot) with no undo,
+    // so it asks first. The counts are read again when it asks, since the background clears what is
+    // stored then, including entries added in another tab after this page rendered.
+    const openClearConfirm = confirmation => {
+        if (isBusy) {
+            return Promise.resolve();
+        }
+
+        return send(messages.GET_EXCLUSIONS, {}).then(response => {
+            if (!response?.ok) {
+                return [];
+            }
+
+            const {patterns, providers} = readLists(response.data);
+            return [
+                `${LangUtil.TRUSTED_SITES_LABEL}: ${patterns.length}`,
+                `${LangUtil.BYPASSES_LABEL}: ${groupBypasses(providers).size}`,
+            ];
+        }, error => {
+            // Without the counts the question is still asked; it just names no numbers.
+            console.error('ExclusionsPage failed to count exclusions', error);
+            return [];
+        }).then(details => confirmation.open(LangUtil.CLEAR_ALL_CONFIRM, details));
+    };
+
     const buildClearFooter = () => {
         const footer = formHelpers.createElement('div', {
             className: 'excl-footer'
@@ -535,8 +565,9 @@ globalThis.OspreyExclusionsPage = (() => {
             textContent: LangUtil.CLEAR_ALLOWED_WEBSITES,
         });
 
-        clearButton.addEventListener('click', () => clearAll());
-        footer.appendChild(clearButton);
+        const confirmation = formHelpers.createConfirmPanel(clearButton, LangUtil.CLEAR_ALL_CONFIRM_BUTTON, () => clearAll());
+        clearButton.addEventListener('click', () => openClearConfirm(confirmation));
+        footer.append(clearButton, confirmation.panel);
         return footer;
     };
 
@@ -555,8 +586,7 @@ globalThis.OspreyExclusionsPage = (() => {
             }));
         }
 
-        const patterns = Array.isArray(data?.globalAllowPatterns) ? data.globalAllowPatterns : [];
-        const providers = data?.providers && typeof data.providers === 'object' ? data.providers : {};
+        const {patterns, providers} = readLists(data);
 
         wrapper.appendChild(buildTrustedSection(patterns, readOnly, !readOnly && !allowlistDisabled, allowlistDisabled));
         wrapper.appendChild(buildBypassSection(providers, readOnly));

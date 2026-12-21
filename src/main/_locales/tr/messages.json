@@ -122,10 +122,10 @@
     "message": "Dinamik DNS alan adı"
   },
   "clearAllowedWebsites": {
-    "message": "Tüm hariç tutulan web sitelerini temizle"
+    "message": "Tüm hariç tutmaları temizle"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Hariç tutulan tüm web siteleri temizlendi."
+    "message": "Tüm hariç tutmalar temizlendi."
   },
   "settingsTitle": {
     "message": "Ayarlar"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Tümünü sıfırla"
+  },
+  "clearAllConfirm": {
+    "message": "Tüm hariç tutulan web siteleri ve yoksayılan uyarılar kaldırılsın mı? Bu işlem geri alınamaz."
+  },
+  "clearAllConfirmButton": {
+    "message": "Tümünü kaldır"
   },
   "fieldLabelApiKey": {
     "message": "API anahtarı"

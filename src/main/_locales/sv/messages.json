@@ -122,10 +122,10 @@
     "message": "Dynamisk DNS-domän"
   },
   "clearAllowedWebsites": {
-    "message": "Rensa alla undantagna webbplatser"
+    "message": "Rensa alla undantag"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Alla undantagna webbplatser har rensats."
+    "message": "Alla undantag har rensats."
   },
   "settingsTitle": {
     "message": "Inställningar"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Återställ allt"
+  },
+  "clearAllConfirm": {
+    "message": "Vill du ta bort alla undantagna webbplatser och ignorerade varningar? Det går inte att ångra."
+  },
+  "clearAllConfirmButton": {
+    "message": "Ta bort alla"
   },
   "fieldLabelApiKey": {
     "message": "API-nyckel"

@@ -122,10 +122,10 @@
     "message": "動態 DNS 網域"
   },
   "clearAllowedWebsites": {
-    "message": "清除所有已排除的網站"
+    "message": "清除所有排除項目"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "已清除所有已排除的網站。"
+    "message": "已清除所有排除項目。"
   },
   "settingsTitle": {
     "message": "設定"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "全部重設"
+  },
+  "clearAllConfirm": {
+    "message": "要移除所有已排除的網站和已忽略的警告嗎？此動作無法復原。"
+  },
+  "clearAllConfirmButton": {
+    "message": "全部移除"
   },
   "fieldLabelApiKey": {
     "message": "API 金鑰"

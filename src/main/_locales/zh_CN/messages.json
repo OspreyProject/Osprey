@@ -122,10 +122,10 @@
     "message": "动态 DNS 域名"
   },
   "clearAllowedWebsites": {
-    "message": "清除所有已排除的网站"
+    "message": "清除所有排除项"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "已清除所有已排除的网站。"
+    "message": "已清除所有排除项。"
   },
   "settingsTitle": {
     "message": "设置"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "全部重置"
+  },
+  "clearAllConfirm": {
+    "message": "要移除所有已排除的网站和已忽略的警告吗？此操作无法撤消。"
+  },
+  "clearAllConfirmButton": {
+    "message": "全部移除"
   },
   "fieldLabelApiKey": {
     "message": "API 密钥"

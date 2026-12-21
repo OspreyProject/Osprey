@@ -122,10 +122,10 @@
     "message": "دامنه DNS پویا"
   },
   "clearAllowedWebsites": {
-    "message": "پاک کردن همه وب‌سایت‌های مستثنا"
+    "message": "پاک کردن همه استثناها"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "همه وب‌سایت‌های مستثنا پاک شدند."
+    "message": "همه استثناها پاک شدند."
   },
   "settingsTitle": {
     "message": "تنظیمات"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "بازنشانی همه"
+  },
+  "clearAllConfirm": {
+    "message": "همه وب‌سایت‌های مستثنا و هشدارهای نادیده‌گرفته‌شده حذف شوند؟ این کار قابل بازگشت نیست."
+  },
+  "clearAllConfirmButton": {
+    "message": "حذف همه"
   },
   "fieldLabelApiKey": {
     "message": "کلید API"

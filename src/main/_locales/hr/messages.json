@@ -122,10 +122,10 @@
     "message": "Domena dinamičkog DNS-a"
   },
   "clearAllowedWebsites": {
-    "message": "Očisti sve isključene web-stranice"
+    "message": "Očisti sva isključenja"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Sve isključene web-stranice su očišćene."
+    "message": "Sva isključenja su očišćena."
   },
   "settingsTitle": {
     "message": "Postavke"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Vrati sve na zadano"
+  },
+  "clearAllConfirm": {
+    "message": "Ukloniti sve isključene web-stranice i zanemarena upozorenja? To se ne može poništiti."
+  },
+  "clearAllConfirmButton": {
+    "message": "Ukloni sve"
   },
   "fieldLabelApiKey": {
     "message": "API ključ"

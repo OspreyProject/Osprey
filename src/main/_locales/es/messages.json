@@ -122,10 +122,10 @@
     "message": "Dominio de DNS dinámico"
   },
   "clearAllowedWebsites": {
-    "message": "Borrar todos los sitios web excluidos"
+    "message": "Borrar todas las exclusiones"
   },
   "clearAllowedWebsitesMessage": {
-    "message": "Se han borrado todos los sitios web excluidos."
+    "message": "Se han borrado todas las exclusiones."
   },
   "settingsTitle": {
     "message": "Configuración"
@@ -141,6 +141,12 @@
   },
   "resetAll": {
     "message": "Restablecer todo"
+  },
+  "clearAllConfirm": {
+    "message": "¿Quitar todos los sitios web excluidos y las advertencias ignoradas? No se puede deshacer."
+  },
+  "clearAllConfirmButton": {
+    "message": "Quitar todo"
   },
   "fieldLabelApiKey": {
     "message": "Clave de API"

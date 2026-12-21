@@ -363,6 +363,13 @@ const createAbout = ({api, withContainer = true} = {}) => {
     return {document, container, context, logs, about: context.OspreyAboutPage};
 };
 
+// Clicks the confirm button of the confirmation that is open under root.
+const confirmOpenPanel = root => {
+    const open = root.querySelectorAll('.confirm-panel').filter(panel => !panel.hidden);
+    assert.equal(open.length, 1, 'exactly one confirmation is open');
+    open[0].querySelector('.confirm-panel-confirm').click();
+};
+
 test('about page renders the app name, version, notices, and external links', () => {
     const {container, about} = createAbout();
     about.render();
@@ -641,7 +648,7 @@ test('exclusions page lists trusted sites sorted by host and groups bypasses by 
     assert.equal(container.querySelectorAll('.excl-row-remove').length, 8);
     assert.equal(container.querySelectorAll('.excl-add-input').length, 1);
     assert.equal(container.querySelectorAll('.excl-locked-note').length, 0);
-    assert.equal(container.querySelectorAll('.reset-all-btn').length, 1);
+    assert.equal(container.querySelectorAll('.excl-footer').length, 1);
 
     // Bypass cards are sorted by host; a lookup key without a scheme, or one that is not http(s), is a bare host.
     assert.deepEqual(texts(container, '.excl-item-host'),
@@ -743,7 +750,7 @@ test('a disabled allowlist hides adding but still allows removing, and wins over
     assert.deepEqual(texts(fixture.container, '.excl-locked-note'), ['EXCLUSIONS_DISABLED_NOTE']);
     assert.equal(fixture.container.querySelectorAll('.excl-add-input').length, 0);
     assert.equal(fixture.container.querySelectorAll('.excl-row-remove').length, 1);
-    assert.equal(fixture.container.querySelectorAll('.reset-all-btn').length, 1);
+    assert.equal(fixture.container.querySelectorAll('.excl-footer').length, 1);
 
     await fixture.page.render(runtimeWith({disableUserAllowlist: true, lockUserAllowlist: true}));
     assert.deepEqual(texts(fixture.container, '.excl-locked-note'), ['EXCLUSIONS_DISABLED_NOTE']);
@@ -891,6 +898,7 @@ test('a second action while one is running is ignored', async () => {
     await settle();
     assert.equal(fixture.sentOf('REMOVE_GLOBAL_EXCLUSION').length, 1);
     assert.equal(fixture.sentOf('CLEAR_ALLOWED_WEBSITES').length, 0);
+    assert.equal(fixture.container.querySelector('.confirm-panel').hidden, true, 'clear all does not ask while busy');
     release();
     await settle();
     assert.deepEqual(fixture.shown, [['TOAST_EXCLUSION_REMOVED', false]]);
@@ -940,9 +948,80 @@ test('clearing all allowed websites reports success or failure and re-renders', 
         fixture.handler = message => (message.messageType === 'GET_EXCLUSIONS' ? {ok: true, data: {}} : response);
         fixture.container.querySelector('.reset-all-btn').click();
         await settle();
+        confirmOpenPanel(fixture.container);
+        await settle();
         assert.equal(fixture.sentOf('CLEAR_ALLOWED_WEBSITES').length, 1);
         assert.deepEqual(fixture.shown, [toast]);
-        assert.equal(fixture.sentOf('GET_EXCLUSIONS').length, 2);
+        // One read for the first render, one to count what the question names, one after clearing.
+        assert.equal(fixture.sentOf('GET_EXCLUSIONS').length, 3);
+    }
+});
+
+test('clear all asks first, counts both lists it removes, and clears only on confirm', async () => {
+    const fixture = createExclusions({data: {globalAllowPatterns: ['a.com', 'b.com'], providers: bypassData().providers}});
+    await fixture.page.render(runtimeWith());
+    const clear = fixture.container.querySelector('.reset-all-btn');
+
+    // A website excluded in another tab after this page rendered is cleared too, so it is counted.
+    fixture.data = {globalAllowPatterns: ['a.com', 'b.com', 'c.com'], providers: bypassData().providers};
+    clear.click();
+    await settle();
+    assert.equal(fixture.sentOf('CLEAR_ALLOWED_WEBSITES').length, 0, 'one click clears nothing');
+    const panel = fixture.container.querySelector('.confirm-panel');
+    assert.ok(panel, 'a confirmation opens');
+    assert.equal(panel.hidden, false);
+    assert.equal(panel.querySelector('.confirm-panel-text').textContent, 'CLEAR_ALL_CONFIRM');
+    assert.deepEqual(texts(panel, '.confirm-panel-detail'), ['TRUSTED_SITES_LABEL: 3', 'BYPASSES_LABEL: 1']);
+    assert.equal(fixture.document.activeElement, panel);
+    assert.equal(clear.getAttribute('aria-expanded'), 'true');
+
+    // Cancel and Escape close it without clearing and return focus to the button.
+    panel.querySelector('.confirm-panel-cancel').click();
+    assert.equal(panel.hidden, true);
+    assert.equal(clear.getAttribute('aria-expanded'), 'false');
+    assert.equal(fixture.document.activeElement, clear);
+    clear.click();
+    await settle();
+    const escape = panel.dispatchEvent({type: 'keydown', key: 'Escape'});
+    assert.ok(escape.defaultPrevented);
+    assert.equal(panel.hidden, true);
+    panel.dispatchEvent({type: 'keydown', key: 'Enter'});
+    assert.equal(fixture.sentOf('CLEAR_ALLOWED_WEBSITES').length, 0);
+
+    // The confirm button repeats the action, and clears.
+    clear.click();
+    await settle();
+    const confirm = panel.querySelector('.confirm-panel-confirm');
+    assert.equal(confirm.textContent, 'CLEAR_ALL_CONFIRM_BUTTON');
+    confirm.click();
+    await settle();
+    assert.equal(fixture.sentOf('CLEAR_ALLOWED_WEBSITES').length, 1);
+    assert.deepEqual(fixture.shown, [['CLEAR_ALLOWED_WEBSITES_MESSAGE', false]]);
+});
+
+test('clear all still asks when the lists cannot be counted, without numbers', async () => {
+    for (const failure of [{ok: false}, 'reject']) {
+        const fixture = createExclusions();
+        await fixture.page.render(runtimeWith());
+        fixture.handler = message => {
+            if (message.messageType !== 'GET_EXCLUSIONS') {
+                return {ok: true};
+            }
+
+            if (failure === 'reject') {
+                throw new Error('lost');
+            }
+            return failure;
+        };
+        fixture.container.querySelector('.reset-all-btn').click();
+        await settle();
+        const panel = fixture.container.querySelector('.confirm-panel');
+        assert.equal(panel.hidden, false);
+        assert.equal(panel.querySelector('.confirm-panel-text').textContent, 'CLEAR_ALL_CONFIRM');
+        assert.deepEqual(texts(panel, '.confirm-panel-detail'), []);
+        assert.equal(panel.querySelector('.confirm-panel-details').hidden, true);
+        assert.equal(fixture.logs.error.length, failure === 'reject' ? 1 : 0);
+        assert.equal(fixture.sentOf('CLEAR_ALLOWED_WEBSITES').length, 0);
     }
 });
 
