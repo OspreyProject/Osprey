@@ -41,7 +41,8 @@
     --text-muted-soft: #bdc1c3;
     --text-label: #b1b5b8;
     --text-detail-label: #bababa;
-    --text-faint: #787878;
+    /* The quietest text tone, still 4.5:1 on every surface, the hover and raised ones included. */
+    --text-faint: #a6a6a6;
     --text-icon: #c8c8c8;
     --input-text-disabled: #414141;
 
@@ -136,7 +137,7 @@ html[data-theme="light"] {
     --text-muted-soft: #505358;
     --text-label: #55595E;
     --text-detail-label: #4C4F52;
-    --text-faint: #8b8b8d;
+    --text-faint: #68686b;
     --text-icon: #565656;
     --input-text-disabled: #a0a0a0;
 
