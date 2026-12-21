@@ -20,12 +20,24 @@
 globalThis.OspreyTheme = globalThis.OspreyTheme || (() => {
     const storageKey = 'darkMode';
     const mirrorKey = 'osprey_dark_mode';
-    const defaultDarkMode = true;
-
     const api = globalThis.chrome ?? globalThis.browser;
     const root = document.documentElement;
 
-    let currentDarkMode = defaultDarkMode;
+    // Until the user picks a theme, pages follow the system color scheme. Without matchMedia
+    // (or if it throws) they stay dark, as before.
+    let systemScheme = null;
+
+    try {
+        systemScheme = globalThis.matchMedia?.('(prefers-color-scheme: dark)') ?? null;
+    } catch {
+        // ignored
+    }
+
+    const systemDarkMode = () => systemScheme ? Boolean(systemScheme.matches) : true;
+
+    // True once a choice is known to be saved; only a saved choice is mirrored or overrides the system.
+    let hasChoice = false;
+    let currentDarkMode = systemDarkMode();
 
     const readMirror = () => {
         try {
@@ -41,12 +53,21 @@ globalThis.OspreyTheme = globalThis.OspreyTheme || (() => {
         } catch {
             // ignored
         }
-        return defaultDarkMode;
+        return systemDarkMode();
     };
 
     const writeMirror = darkMode => {
         try {
             globalThis.localStorage?.setItem(mirrorKey, darkMode ? '1' : '0');
+        } catch {
+            // ignored
+        }
+    };
+
+    // Earlier versions mirrored the default as well, which would pin it against the system scheme.
+    const clearMirror = () => {
+        try {
+            globalThis.localStorage?.removeItem(mirrorKey);
         } catch {
             // ignored
         }
@@ -97,17 +118,42 @@ globalThis.OspreyTheme = globalThis.OspreyTheme || (() => {
         }
     };
 
-    readStored().then(data => {
-        const stored = data?.[storageKey];
-        const darkMode = typeof stored === 'boolean' ? stored : defaultDarkMode;
+    // A saved boolean is the user's choice; anything else (nothing saved, removed, malformed) means
+    // follow the system scheme and keep no mirror.
+    const applySaved = value => {
+        if (typeof value === 'boolean') {
+            hasChoice = true;
+            apply(value);
+            return;
+        }
 
-        apply(darkMode);
+        hasChoice = false;
+        apply(systemDarkMode(), {persistMirror: false});
+        clearMirror();
+    };
+
+    // A failed read (null) says nothing about the choice, so the page keeps what the mirror showed.
+    readStored().then(data => {
+        if (data) {
+            applySaved(data[storageKey]);
+        }
     });
 
     const setDarkMode = darkMode => {
+        hasChoice = true;
         apply(darkMode);
         writeStored(currentDarkMode);
     };
+
+    try {
+        systemScheme?.addEventListener?.('change', () => {
+            if (!hasChoice) {
+                apply(systemDarkMode(), {persistMirror: false});
+            }
+        });
+    } catch {
+        // ignored
+    }
 
     const toggle = () => setDarkMode(!currentDarkMode);
 
@@ -122,8 +168,7 @@ globalThis.OspreyTheme = globalThis.OspreyTheme || (() => {
     try {
         api?.storage?.onChanged?.addListener?.((changes, area) => {
             if (area === 'local' && changes && Object.hasOwn(changes, storageKey)) {
-                const next = changes[storageKey].newValue;
-                apply(typeof next === 'boolean' ? next : defaultDarkMode);
+                applySaved(changes[storageKey].newValue);
             }
         });
     } catch {

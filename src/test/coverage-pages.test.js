@@ -140,6 +140,9 @@ const memoryStorage = initial => {
         setItem: (key, value) => {
             map.set(key, String(value));
         },
+        removeItem: key => {
+            map.delete(key);
+        },
         map,
     };
 };
@@ -179,7 +182,7 @@ const loadTheme = (options = {}) => {
         globals.localStorage = options.localStorage ?? memoryStorage(options.mirror);
     }
 
-    for (const key of ['chrome', 'browser', 'OspreyTheme']) {
+    for (const key of ['chrome', 'browser', 'OspreyTheme', 'matchMedia']) {
         if (Object.hasOwn(options, key)) {
             globals[key] = options[key];
         }
@@ -196,6 +199,52 @@ const loadTheme = (options = {}) => {
         click: target => listeners.filter(entry => entry.name === 'click').forEach(entry => entry.fn({target})),
     };
 };
+
+// A system color scheme the test can switch, like prefers-color-scheme in a browser.
+const systemScheme = dark => {
+    const listeners = [];
+    return {
+        matchMedia: query => ({
+            media: query,
+            get matches() {
+                return query === '(prefers-color-scheme: dark)' && dark;
+            },
+            addEventListener: (type, fn) => type === 'change' && listeners.push(fn),
+        }),
+        set: next => {
+            dark = next;
+            listeners.forEach(fn => fn({matches: next}));
+        },
+    };
+};
+
+test('with no saved choice, the theme follows the system color scheme, also when it changes', async () => {
+    const system = systemScheme(false);
+    const fixture = loadTheme({chrome: fakeStorageApi({get: () => Promise.resolve({})}), matchMedia: system.matchMedia});
+
+    // A light system theme gets light pages from the first paint and after storage answers.
+    assert.equal(fixture.document.documentElement.dataset.theme, 'light');
+    await settle();
+    assert.equal(fixture.document.documentElement.dataset.theme, 'light');
+    // Nothing is pinned, so a later change of the system theme still applies on the next page.
+    assert.equal(fixture.mirror(), undefined);
+
+    system.set(true);
+    assert.equal(fixture.document.documentElement.dataset.theme, 'dark');
+});
+
+test('a saved theme choice wins over the system color scheme', async () => {
+    const system = systemScheme(true);
+    const fixture = loadTheme({
+        mirror: '0', chrome: fakeStorageApi({get: () => Promise.resolve({darkMode: false})}), matchMedia: system.matchMedia,
+    });
+    await settle();
+    assert.equal(fixture.document.documentElement.dataset.theme, 'light');
+
+    system.set(false);
+    system.set(true);
+    assert.equal(fixture.document.documentElement.dataset.theme, 'light');
+});
 
 test('theme starts from the local mirror, then follows the stored preference and refreshes the mirror', async () => {
     const stored = deferred();
@@ -262,11 +311,82 @@ test('theme falls back to dark when the mirror and storage both fail', async () 
     await settle();
     assert.equal(thrown.document.documentElement.dataset.theme, 'dark');
 
-    // A stored value that is not a boolean is ignored in favor of the default.
+    // A stored value that is not a boolean is no choice: the default applies and nothing is mirrored.
     const invalid = loadTheme({mirror: '0', chrome: fakeStorageApi({get: () => Promise.resolve({darkMode: 'yes'})})});
     await settle();
     assert.equal(invalid.document.documentElement.dataset.theme, 'dark');
-    assert.equal(invalid.mirror(), '1');
+    assert.equal(invalid.mirror(), undefined);
+
+    // A failed read keeps the mirrored choice rather than replacing it with the default.
+    const unreadable = loadTheme({mirror: '0', chrome: fakeStorageApi({get: () => Promise.reject(new Error('no access'))})});
+    await settle();
+    assert.equal(unreadable.document.documentElement.dataset.theme, 'light');
+    assert.equal(unreadable.mirror(), '0');
+});
+
+test('theme stays dark when the system color scheme cannot be read, and a removed choice follows the system again', async () => {
+    const throwingMedia = loadTheme({
+        matchMedia: () => {
+            throw new Error('unsupported');
+        },
+    });
+    assert.equal(throwingMedia.document.documentElement.dataset.theme, 'dark');
+
+    // A media query list without change events, or whose events cannot be subscribed, still gives the initial scheme.
+    const noEvents = loadTheme({matchMedia: () => ({matches: false})});
+    assert.equal(noEvents.document.documentElement.dataset.theme, 'light');
+    const throwingEvents = loadTheme({
+        matchMedia: () => ({
+            matches: false, addEventListener: () => {
+                throw new Error('unsupported');
+            },
+        }),
+    });
+    assert.equal(throwingEvents.document.documentElement.dataset.theme, 'light');
+
+    // Without localStorage, a saved choice and no choice both still apply; only the mirror is skipped.
+    for (const [saved, expected] of [[{darkMode: false}, 'light'], [{}, 'light']]) {
+        const noMirror = loadTheme({
+            localStorage: null, chrome: fakeStorageApi({get: () => Promise.resolve(saved)}), matchMedia: () => ({matches: false}),
+        });
+        await settle();
+        assert.equal(noMirror.document.documentElement.dataset.theme, expected);
+        assert.deepEqual(noMirror.errors, []);
+
+        // A localStorage that refuses every write or removal is ignored the same way.
+        const refusing = loadTheme({
+            localStorage: {
+                getItem: () => null,
+                setItem: () => {
+                    throw new Error('quota');
+                },
+                removeItem: () => {
+                    throw new Error('disabled');
+                },
+            },
+            chrome: fakeStorageApi({get: () => Promise.resolve(saved)}), matchMedia: () => ({matches: false}),
+        });
+        await settle();
+        assert.equal(refusing.document.documentElement.dataset.theme, expected);
+        assert.deepEqual(refusing.errors, []);
+    }
+
+    const system = systemScheme(false);
+    const api = fakeStorageApi({get: () => Promise.resolve({darkMode: true})});
+    const fixture = loadTheme({chrome: api, matchMedia: system.matchMedia});
+    await settle();
+    assert.equal(fixture.document.documentElement.dataset.theme, 'dark');
+
+    // Another page removed the saved choice: follow the light system scheme and drop the mirror.
+    api.emit({darkMode: {}}, 'local');
+    assert.equal(fixture.document.documentElement.dataset.theme, 'light');
+    assert.equal(fixture.mirror(), undefined);
+
+    // A toggle saves a choice, which then holds against system changes.
+    fixture.theme.toggle();
+    assert.equal(fixture.document.documentElement.dataset.theme, 'dark');
+    system.set(false);
+    assert.equal(fixture.document.documentElement.dataset.theme, 'dark');
 });
 
 test('theme toggle buttons flip the theme and persist it, reporting storage failures', async () => {
