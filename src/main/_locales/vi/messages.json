@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Trang web bị loại trừ"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey sẽ không kiểm tra các trang web này hoặc tên miền phụ của chúng."
+  },
   "bypassesLabel": {
     "message": "Cảnh báo đã bỏ qua"
+  },
+  "bypassesDescription": {
+    "message": "Các trang web bạn đã tiếp tục truy cập từ một cảnh báo. Mỗi mục hết hạn sau $DURATION$ kể từ khi bạn tiếp tục.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Thêm"

@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "المواقع المستثناة"
   },
+  "trustedSitesDescription": {
+    "message": "لن يفحص Osprey هذه المواقع أو نطاقاتها الفرعية."
+  },
   "bypassesLabel": {
     "message": "التحذيرات المتجاهَلة"
+  },
+  "bypassesDescription": {
+    "message": "مواقع تابعت إليها من تحذير. تنتهي صلاحية كل منها بعد $DURATION$ من المتابعة.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "إضافة"

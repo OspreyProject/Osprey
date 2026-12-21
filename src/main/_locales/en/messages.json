@@ -255,8 +255,20 @@
   "trustedSitesLabel": {
     "message": "Excluded websites"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey won't check these websites or their subdomains."
+  },
   "bypassesLabel": {
     "message": "Ignored warnings"
+  },
+  "bypassesDescription": {
+    "message": "Websites you continued to from a warning. Each one expires $DURATION$ after you continue.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Add"

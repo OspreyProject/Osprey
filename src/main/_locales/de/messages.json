@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Ausgeschlossene Websites"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey prüft diese Websites und ihre Subdomains nicht."
+  },
   "bypassesLabel": {
     "message": "Ignorierte Warnungen"
+  },
+  "bypassesDescription": {
+    "message": "Websites, zu denen du von einer Warnung aus weitergegangen bist. Jeder Eintrag läuft $DURATION$ nach dem Fortfahren ab.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Hinzufügen"

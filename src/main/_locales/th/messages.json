@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "เว็บไซต์ที่ยกเว้น"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey จะไม่ตรวจสอบเว็บไซต์เหล่านี้หรือโดเมนย่อยของเว็บไซต์"
+  },
   "bypassesLabel": {
     "message": "คำเตือนที่ถูกเพิกเฉย"
+  },
+  "bypassesDescription": {
+    "message": "เว็บไซต์ที่คุณดำเนินการต่อจากคำเตือน แต่ละรายการจะหมดอายุ $DURATION$ หลังจากที่คุณดำเนินการต่อ",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "เพิ่ม"

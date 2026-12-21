@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Llocs web exclosos"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey no comprovarà aquests llocs web ni els seus subdominis."
+  },
   "bypassesLabel": {
     "message": "Advertiments ignorats"
+  },
+  "bypassesDescription": {
+    "message": "Llocs web als quals heu continuat des d'un advertiment. Cadascun caduca $DURATION$ després de continuar.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Afegeix"

@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Undantagna webbplatser"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey kontrollerar inte de här webbplatserna eller deras underdomäner."
+  },
   "bypassesLabel": {
     "message": "Ignorerade varningar"
+  },
+  "bypassesDescription": {
+    "message": "Webbplatser du fortsatte till från en varning. Var och en upphör $DURATION$ efter att du fortsätter.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Lägg till"

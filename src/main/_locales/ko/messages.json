@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "제외된 웹사이트"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey는 이 웹사이트와 하위 도메인을 검사하지 않습니다."
+  },
   "bypassesLabel": {
     "message": "무시한 경고"
+  },
+  "bypassesDescription": {
+    "message": "경고에서 계속 진행한 웹사이트입니다. 각 항목은 계속한 후 $DURATION$ 뒤에 만료됩니다.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "추가"

@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Hariç tutulan web siteleri"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey bu web sitelerini ve alt alan adlarını denetlemez."
+  },
   "bypassesLabel": {
     "message": "Yoksayılan uyarılar"
+  },
+  "bypassesDescription": {
+    "message": "Bir uyarıdan devam ettiğiniz web siteleri. Her biri, devam ettikten $DURATION$ sonra sona erer.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Ekle"

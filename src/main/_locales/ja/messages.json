@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "除外したウェブサイト"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey はこれらのウェブサイトとそのサブドメインをチェックしません。"
+  },
   "bypassesLabel": {
     "message": "無視した警告"
+  },
+  "bypassesDescription": {
+    "message": "警告から続行したウェブサイトです。各項目は続行してから $DURATION$後に期限切れになります。",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "追加"

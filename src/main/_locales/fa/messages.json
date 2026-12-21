@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "وب‌سایت‌های مستثنا"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey این وب‌سایت‌ها و زیردامنه‌های آن‌ها را بررسی نمی‌کند."
+  },
   "bypassesLabel": {
     "message": "هشدارهای نادیده‌گرفته‌شده"
+  },
+  "bypassesDescription": {
+    "message": "وب‌سایت‌هایی که از یک هشدار به آن‌ها ادامه دادید. هر کدام $DURATION$ پس از ادامه منقضی می‌شود.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "افزودن"

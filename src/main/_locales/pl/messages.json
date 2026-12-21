@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Wykluczone strony"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey nie będzie sprawdzać tych stron ani ich subdomen."
+  },
   "bypassesLabel": {
     "message": "Zignorowane ostrzeżenia"
+  },
+  "bypassesDescription": {
+    "message": "Strony otwarte mimo ostrzeżenia. Każda wygasa $DURATION$ po kontynuowaniu.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Dodaj"

@@ -143,6 +143,7 @@
         ABOUT_PRIVACY: 'aboutPrivacy',
         ABOUT_TERMS: 'aboutTerms',
         TRUSTED_SITES_LABEL: 'trustedSitesLabel',
+        TRUSTED_SITES_DESCRIPTION: 'trustedSitesDescription',
         BYPASSES_LABEL: 'bypassesLabel',
         ADD_SITE_BUTTON: 'addSiteButton',
         ADD_SITE_ARIA_LABEL: 'addSiteAriaLabel',

@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Исключённые сайты"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey не будет проверять эти сайты и их поддомены."
+  },
   "bypassesLabel": {
     "message": "Проигнорированные предупреждения"
+  },
+  "bypassesDescription": {
+    "message": "Сайты, на которые вы перешли из предупреждения. Каждый истекает через $DURATION$ после перехода.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Добавить"

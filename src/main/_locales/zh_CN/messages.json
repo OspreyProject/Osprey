@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "已排除的网站"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey 不会检查这些网站及其子域名。"
+  },
   "bypassesLabel": {
     "message": "已忽略的警告"
+  },
+  "bypassesDescription": {
+    "message": "你从警告页面继续访问的网站。每项在你继续访问 $DURATION$后过期。",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "添加"

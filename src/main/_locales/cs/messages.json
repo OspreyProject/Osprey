@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Vyloučené weby"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey tyto weby ani jejich subdomény nebude kontrolovat."
+  },
   "bypassesLabel": {
     "message": "Ignorovaná varování"
+  },
+  "bypassesDescription": {
+    "message": "Weby, na které jste z varování pokračovali. Platnost každé položky vyprší $DURATION$ po pokračování.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Přidat"

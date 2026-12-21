@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Poissuljetut sivustot"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey ei tarkista näitä sivustoja eikä niiden aliverkkotunnuksia."
+  },
   "bypassesLabel": {
     "message": "Ohitetut varoitukset"
+  },
+  "bypassesDescription": {
+    "message": "Sivustot, joille jatkoit varoituksesta. Kukin vanhenee $DURATION$ jatkamisen jälkeen.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Lisää"

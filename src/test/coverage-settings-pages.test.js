@@ -665,6 +665,38 @@ test('exclusions page lists trusted sites sorted by host and groups bypasses by 
     assert.deepEqual(texts(cards[0], '.excl-entry-name'), ['gamma']);
 });
 
+test('each exclusions section says what its entries do, with the real expiry of ignored warnings', async () => {
+    const descriptions = async (app, lang = 'en') => {
+        const fixture = createExclusions();
+        fixture.document.documentElement.lang = lang;
+        await fixture.page.render(runtimeWith(app));
+        return fixture.container.querySelectorAll('.excl-section').map(section => {
+            const description = section.querySelector('.excl-section-description');
+            return description ? description.textContent : null;
+        });
+    };
+
+    // 604800 seconds is the default (provider-state-store.js); the policy allows 60 to 2592000.
+    assert.deepEqual(await descriptions({cacheExpirationSeconds: 604800}),
+        ['TRUSTED_SITES_DESCRIPTION', 'bypassesDescription:7 days']);
+    assert.deepEqual((await descriptions({cacheExpirationSeconds: 86400}))[1], 'bypassesDescription:1 day');
+    assert.deepEqual((await descriptions({cacheExpirationSeconds: 7200}))[1], 'bypassesDescription:2 hours');
+    assert.deepEqual((await descriptions({cacheExpirationSeconds: 60}))[1], 'bypassesDescription:1 minute');
+    assert.deepEqual((await descriptions({cacheExpirationSeconds: 90}))[1], 'bypassesDescription:1.5 minutes');
+    // The number and unit follow the page's language.
+    assert.deepEqual((await descriptions({cacheExpirationSeconds: 604800}, 'de'))[1], 'bypassesDescription:7 Tage');
+    // A page with no language tag uses the browser's own locale.
+    const browserDays = new Intl.NumberFormat(undefined, {style: 'unit', unit: 'day', unitDisplay: 'long'}).format(7);
+    assert.deepEqual((await descriptions({cacheExpirationSeconds: 604800}, ''))[1], `bypassesDescription:${browserDays}`);
+    // The settings runtime always carries a normalized expiry; without one, no duration is guessed.
+    assert.deepEqual(await descriptions({}), ['TRUSTED_SITES_DESCRIPTION', null]);
+    // A locked list still applies, but a disabled one does not, so its sites are checked after all.
+    assert.deepEqual(await descriptions({lockUserAllowlist: true, cacheExpirationSeconds: 3600}),
+        ['TRUSTED_SITES_DESCRIPTION', 'bypassesDescription:1 hour']);
+    assert.deepEqual(await descriptions({disableUserAllowlist: true, cacheExpirationSeconds: 3600}),
+        [null, 'bypassesDescription:1 hour']);
+});
+
 test('exclusions page removes trusted sites and bypasses with the same labeled control', async () => {
     const fixture = createExclusions({
         data: {globalAllowPatterns: ['*.trusted.example'], providers: {alpha: [{lookupKey: 'https://shop.example/'}]}},

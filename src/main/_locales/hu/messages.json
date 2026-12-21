@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Kizárt webhelyek"
   },
+  "trustedSitesDescription": {
+    "message": "Az Osprey nem ellenőrzi ezeket a webhelyeket és az aldomainjeiket."
+  },
   "bypassesLabel": {
     "message": "Figyelmen kívül hagyott figyelmeztetések"
+  },
+  "bypassesDescription": {
+    "message": "Webhelyek, amelyekre egy figyelmeztetésből továbbléptél. Mindegyik a továbblépés után $DURATION$ elteltével lejár.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Hozzáadás"

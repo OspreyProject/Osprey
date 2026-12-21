@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Ekskluderte nettsteder"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey sjekker ikke disse nettstedene eller underdomenene deres."
+  },
   "bypassesLabel": {
     "message": "Ignorerte advarsler"
+  },
+  "bypassesDescription": {
+    "message": "Nettsteder du fortsatte til fra en advarsel. Hvert av dem utløper $DURATION$ etter at du fortsetter.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Legg til"

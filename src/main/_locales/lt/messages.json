@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Išskirtos svetainės"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey netikrins šių svetainių ir jų subdomenų."
+  },
   "bypassesLabel": {
     "message": "Nepaisyti įspėjimai"
+  },
+  "bypassesDescription": {
+    "message": "Svetainės, į kurias tęsėte iš įspėjimo. Kiekvienos galiojimas: $DURATION$ nuo tęsimo.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Pridėti"

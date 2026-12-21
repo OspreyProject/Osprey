@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Uitgesloten websites"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey controleert deze websites en hun subdomeinen niet."
+  },
   "bypassesLabel": {
     "message": "Genegeerde waarschuwingen"
+  },
+  "bypassesDescription": {
+    "message": "Websites waarnaar je vanuit een waarschuwing bent doorgegaan. Elke vervalt $DURATION$ nadat je doorgaat.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Toevoegen"

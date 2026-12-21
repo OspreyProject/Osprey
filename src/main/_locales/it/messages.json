@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Siti web esclusi"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey non controllerà questi siti web né i loro sottodomini."
+  },
   "bypassesLabel": {
     "message": "Avvisi ignorati"
+  },
+  "bypassesDescription": {
+    "message": "Siti web a cui hai continuato da un avviso. Ognuno scade $DURATION$ dopo aver continuato.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Aggiungi"

@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Udelukkede websteder"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey tjekker ikke disse websteder eller deres underdomæner."
+  },
   "bypassesLabel": {
     "message": "Ignorerede advarsler"
+  },
+  "bypassesDescription": {
+    "message": "Websteder, du fortsatte til fra en advarsel. Hvert udløber $DURATION$ efter, at du fortsætter.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Tilføj"

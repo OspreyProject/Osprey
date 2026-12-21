@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Site-uri web excluse"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey nu va verifica aceste site-uri web și subdomeniile lor."
+  },
   "bypassesLabel": {
     "message": "Avertismente ignorate"
+  },
+  "bypassesDescription": {
+    "message": "Site-uri web la care ai continuat dintr-un avertisment. Fiecare expiră la $DURATION$ după ce continui.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Adaugă"

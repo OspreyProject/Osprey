@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Εξαιρούμενοι ιστότοποι"
   },
+  "trustedSitesDescription": {
+    "message": "Το Osprey δεν θα ελέγχει αυτούς τους ιστοτόπους ή τους υποτομείς τους."
+  },
   "bypassesLabel": {
     "message": "Αγνοημένες προειδοποιήσεις"
+  },
+  "bypassesDescription": {
+    "message": "Ιστότοποι στους οποίους συνεχίσατε από μια προειδοποίηση. Ο καθένας λήγει $DURATION$ μετά τη συνέχιση.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Προσθήκη"

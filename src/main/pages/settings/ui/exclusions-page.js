@@ -270,6 +270,27 @@ globalThis.OspreyExclusionsPage = (() => {
         textContent: labelText
     });
 
+    const createSectionDescription = text => formHelpers.createElement('p', {
+        className: 'section-description excl-section-description',
+        textContent: text
+    });
+
+    // Continue saves each ignored warning for the effective cacheExpirationSeconds (blocking-service.js),
+    // which the settings runtime always carries normalized (provider-state-store.js: 60 to 2592000).
+    const formatExpiry = seconds => {
+        if (!Number.isFinite(seconds) || seconds <= 0) {
+            return '';
+        }
+
+        const [unit, size] = seconds % 86400 === 0 ? ['day', 86400] : seconds % 3600 === 0 ? ['hour', 3600] : ['minute', 60];
+        return new Intl.NumberFormat(document.documentElement.lang || undefined, {
+            style: 'unit',
+            unit,
+            unitDisplay: 'long',
+            maximumFractionDigits: 1,
+        }).format(seconds / size);
+    };
+
     const createEmptyState = text => formHelpers.createElement('p', {
         className: 'excl-empty',
         textContent: text
@@ -329,12 +350,17 @@ globalThis.OspreyExclusionsPage = (() => {
         return row;
     };
 
-    const buildTrustedSection = (patterns, readOnly, canAdd) => {
+    const buildTrustedSection = (patterns, readOnly, canAdd, allowlistDisabled) => {
         const section = formHelpers.createElement('section', {
             className: 'excl-section'
         });
 
         section.appendChild(createSectionLabel(LangUtil.TRUSTED_SITES_LABEL));
+        // A host is stored as *.host and matched with its parent domains (cache-service.js), so subdomains
+        // are included. With the allowlist disabled they are checked after all, which the page's note says.
+        if (!allowlistDisabled) {
+            section.appendChild(createSectionDescription(LangUtil.TRUSTED_SITES_DESCRIPTION));
+        }
 
         if (canAdd) {
             section.appendChild(buildAddRow());
@@ -470,6 +496,12 @@ globalThis.OspreyExclusionsPage = (() => {
 
         section.appendChild(createSectionLabel(LangUtil.BYPASSES_LABEL));
 
+        const expiry = formatExpiry(currentRuntime?.effectiveState?.app?.cacheExpirationSeconds);
+
+        if (expiry) {
+            section.appendChild(createSectionDescription(LangUtil.format('bypassesDescription', [expiry])));
+        }
+
         const groups = groupBypasses(providers);
 
         if (groups.size === 0) {
@@ -526,7 +558,7 @@ globalThis.OspreyExclusionsPage = (() => {
         const patterns = Array.isArray(data?.globalAllowPatterns) ? data.globalAllowPatterns : [];
         const providers = data?.providers && typeof data.providers === 'object' ? data.providers : {};
 
-        wrapper.appendChild(buildTrustedSection(patterns, readOnly, !readOnly && !allowlistDisabled));
+        wrapper.appendChild(buildTrustedSection(patterns, readOnly, !readOnly && !allowlistDisabled, allowlistDisabled));
         wrapper.appendChild(buildBypassSection(providers, readOnly));
 
         if (!readOnly) {

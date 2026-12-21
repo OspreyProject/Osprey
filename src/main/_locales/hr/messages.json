@@ -252,8 +252,20 @@
   "trustedSitesLabel": {
     "message": "Isključene web-stranice"
   },
+  "trustedSitesDescription": {
+    "message": "Osprey neće provjeravati ove web-stranice ni njihove poddomene."
+  },
   "bypassesLabel": {
     "message": "Zanemarena upozorenja"
+  },
+  "bypassesDescription": {
+    "message": "Web-stranice na koje ste nastavili s upozorenja. Svaka istječe $DURATION$ nakon nastavka.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "7 days"
+      }
+    }
   },
   "addSiteButton": {
     "message": "Dodaj"
