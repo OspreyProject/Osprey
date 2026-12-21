@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Összes eltávolítása"
   },
+  "resetAllConfirm": {
+    "message": "Visszaállítja az összes beállítást az alapértelmezettre? Ez a mentett API-kulcsokat is törli. Ha meg szeretné őrizni a többi beállítás másolatát, előbb exportálja őket."
+  },
+  "resetAllConfirmButton": {
+    "message": "Összes beállítás visszaállítása"
+  },
+  "importConfirm": {
+    "message": "Importálja a(z) $FILE$ fájl beállításait? Ezek felülírják a jelenlegi választásait minden szolgáltatónál és beállításnál, amelyet a fájl tartalmaz. Ha meg szeretné őrizni a jelenlegi beállítások másolatát, előbb exportálja őket.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Beállítások importálása"
+  },
   "fieldLabelApiKey": {
     "message": "API-kulcs"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Névjegy"
+  },
+  "backupAndResetLabel": {
+    "message": "Biztonsági mentés és visszaállítás"
   },
   "aboutVersion": {
     "message": "Verzió: $ver$",

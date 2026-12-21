@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Удалить все"
   },
+  "resetAllConfirm": {
+    "message": "Сбросить все настройки до значений по умолчанию? Сохранённые ключи API тоже будут удалены. Чтобы сохранить копию остальных настроек, сначала экспортируйте их."
+  },
+  "resetAllConfirmButton": {
+    "message": "Сбросить все настройки"
+  },
+  "importConfirm": {
+    "message": "Импортировать настройки из $FILE$? Они заменят ваш текущий выбор для каждого поставщика и параметра, указанного в файле. Чтобы сохранить копию текущих настроек, сначала экспортируйте их.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Импортировать настройки"
+  },
   "fieldLabelApiKey": {
     "message": "Ключ API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "О программе"
+  },
+  "backupAndResetLabel": {
+    "message": "Резервное копирование и сброс"
   },
   "aboutVersion": {
     "message": "Версия $ver$",

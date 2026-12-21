@@ -1288,11 +1288,12 @@ test('render builds the disable-all row, built-in section, and reset footer', ()
     assert.ok(inner.children[0].querySelector('.toggle-switch').classList.contains('on'));
     assert.ok(inner.children[1].querySelector('.toggle-switch').classList.contains('off'));
     assert.ok(!inner.classList.contains('providers-locked'));
+    // Protection keeps only its own reset; the settings-wide actions live on About.
     const buttons = footer.querySelectorAll('BUTTON');
-    assert.deepEqual(buttons.map(button => button.id), ['resetDefaultProvidersBtn', 'resetAllBtn']);
-    assert.deepEqual(buttons.map(button => button.disabled), [false, false]);
-    assert.equal(footer.children.length, 3);
-    assert.deepEqual(builtControls, [runtime]);
+    assert.deepEqual(buttons.map(button => button.id), ['resetDefaultProvidersBtn']);
+    assert.deepEqual(buttons.map(button => button.disabled), [false]);
+    assert.equal(footer.children.length, 2);
+    assert.deepEqual(builtControls, []);
 });
 
 test('the disable-all switch sits in the footer after the provider list, not above it', () => {
@@ -1435,45 +1436,43 @@ test('re-rendering returns focus to the same field, and leaves it when the focus
     assert.equal(document.activeElement, focused);
 });
 
-test('reset buttons restore defaults through event delegation', async () => {
+test('the reset button restores default providers through event delegation', async () => {
     const {list, container, store, toasts, document} = createListFixture();
     list.render({providers: {}});
     const {footer} = listParts(container);
-    const [resetProviders, resetAll] = footer.querySelectorAll('BUTTON');
+    const [resetProviders] = footer.querySelectorAll('BUTTON');
 
     container.fire('click', {target: resetProviders});
     await settle();
-    container.fire('click', {target: resetAll});
-    await settle();
 
-    assert.deepEqual(store.calls, [['resetDefaultProviders'], ['resetAll']]);
-    assert.deepEqual(toasts, [
-        ['TOAST_DEFAULT_PROVIDERS_RESTORED', false],
-        ['TOAST_ALL_SETTINGS_RESTORED', false],
-    ]);
-    assert.deepEqual(document.dispatched, ['osprey:settings-changed', 'osprey:settings-changed']);
+    assert.deepEqual(store.calls, [['resetDefaultProviders']]);
+    assert.deepEqual(toasts, [['TOAST_DEFAULT_PROVIDERS_RESTORED', false]]);
+    assert.deepEqual(document.dispatched, ['osprey:settings-changed']);
 
-    // Clicks elsewhere, and on other reset buttons, do nothing.
+    // Clicks elsewhere, and on other reset buttons (Reset All now lives on About), do nothing.
     container.fire('click', {target: footer});
-    const otherReset = new FakeElement('button');
-    otherReset.className = 'reset-btn';
-    otherReset.id = 'somethingElse';
-    container.fire('click', {target: otherReset});
+
+    for (const id of ['somethingElse', 'resetAllBtn']) {
+        const otherReset = new FakeElement('button');
+        otherReset.className = 'reset-btn';
+        otherReset.id = id;
+        container.fire('click', {target: otherReset});
+    }
     await settle();
-    assert.equal(store.calls.length, 2);
+    assert.equal(store.calls.length, 1);
 });
 
 test('a failed reset reports the error instead of success', async () => {
     const {list, container, toasts, errors, document} = createListFixture({
-        storeResults: {resetAll: new Error('nope')},
+        storeResults: {resetDefaultProviders: new Error('nope')},
     });
     list.render({providers: {}});
 
-    container.fire('click', {target: listParts(container).footer.querySelectorAll('BUTTON')[1]});
+    container.fire('click', {target: listParts(container).footer.querySelectorAll('BUTTON')[0]});
     await settle();
 
     assert.deepEqual(toasts, [['TOAST_FAILED_TO_SAVE', true]]);
-    assert.equal(errors[0][0], 'ProviderList failed to reset all settings');
+    assert.equal(errors[0][0], 'ProviderList failed to reset default providers');
     assert.deepEqual(document.dispatched, []);
 });
 

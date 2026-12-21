@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "全部移除"
   },
+  "resetAllConfirm": {
+    "message": "要將所有設定重設為預設值嗎？這也會刪除所有已儲存的 API 金鑰。如需保留其他設定的副本，請先匯出。"
+  },
+  "resetAllConfirmButton": {
+    "message": "重設所有設定"
+  },
+  "importConfirm": {
+    "message": "要匯入 $FILE$ 中的設定嗎？這些設定將取代檔案中列出的每個提供者和選項的目前選擇。如需保留目前設定的副本，請先匯出。",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "匯入設定"
+  },
   "fieldLabelApiKey": {
     "message": "API 金鑰"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "關於"
+  },
+  "backupAndResetLabel": {
+    "message": "備份與重設"
   },
   "aboutVersion": {
     "message": "版本 $ver$",

@@ -173,7 +173,10 @@ const runExport = async store => {
                 };
                 elements.push(element);
                 return element;
-            }
+            },
+            // Import and Reset All ask first; export does not, so their panels are inert here.
+            createConfirmPanel: () => ({panel: {}, open() {
+            }}),
         },
         URL: {
             createObjectURL: blob => {

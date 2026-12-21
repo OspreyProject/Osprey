@@ -178,8 +178,9 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
         }
     }
 
-    // HideProviderControls hides the Providers page (provider toggles, keys, resets, import and export),
-    // matching the popup, which closes itself under the same policy.
+    // HideProviderControls hides the Providers page (provider toggles, keys, resets) and the Backup and
+    // reset section on About (import, export, reset all), matching the popup, which closes itself
+    // under the same policy.
     const providerControlsHidden = () => Boolean(currentRuntime?.effectiveState?.app?.hideProviderControls);
 
     function syncProviderControlsPolicy() {
@@ -198,8 +199,9 @@ globalThis.SettingsSingleton = globalThis.SettingsSingleton || (() => {
     }
 
     function renderActivePage() {
+        // About renders at once; its Backup and reset section appears once the runtime is known.
         if (activePage === 'about') {
-            aboutPage?.render();
+            aboutPage?.render(currentRuntime);
             return;
         }
 

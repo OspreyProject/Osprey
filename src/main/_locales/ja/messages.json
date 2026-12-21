@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "すべて削除"
   },
+  "resetAllConfirm": {
+    "message": "すべての設定を既定値にリセットしますか？保存されている API キーも削除されます。ほかの設定のコピーを残すには、先にエクスポートしてください。"
+  },
+  "resetAllConfirmButton": {
+    "message": "すべての設定をリセット"
+  },
+  "importConfirm": {
+    "message": "$FILE$ の設定をインポートしますか？ファイルに含まれる各プロバイダーとオプションについて、現在の選択が置き換えられます。現在の設定のコピーを残すには、先にエクスポートしてください。",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "設定をインポート"
+  },
   "fieldLabelApiKey": {
     "message": "API キー"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "情報"
+  },
+  "backupAndResetLabel": {
+    "message": "バックアップとリセット"
   },
   "aboutVersion": {
     "message": "バージョン $ver$",

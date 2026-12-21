@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Remove all"
   },
+  "resetAllConfirm": {
+    "message": "Reset every setting to its default? This also deletes any saved API keys. To keep a copy of your other settings, export them first."
+  },
+  "resetAllConfirmButton": {
+    "message": "Reset all settings"
+  },
+  "importConfirm": {
+    "message": "Import the settings in $FILE$? They replace your current choices for each provider and option the file lists. To keep a copy of your current settings, export them first.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Import settings"
+  },
   "fieldLabelApiKey": {
     "message": "API Key"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "About"
+  },
+  "backupAndResetLabel": {
+    "message": "Backup and reset"
   },
   "aboutVersion": {
     "message": "Version $ver$",

@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Elimină tot"
   },
+  "resetAllConfirm": {
+    "message": "Resetezi toate setările la valorile implicite? Se vor șterge și cheile API salvate. Pentru a păstra o copie a celorlalte setări, exportă-le mai întâi."
+  },
+  "resetAllConfirmButton": {
+    "message": "Resetează toate setările"
+  },
+  "importConfirm": {
+    "message": "Imporți setările din $FILE$? Acestea înlocuiesc alegerile tale actuale pentru fiecare furnizor și opțiune din fișier. Pentru a păstra o copie a setărilor actuale, exportă-le mai întâi.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Importă setările"
+  },
   "fieldLabelApiKey": {
     "message": "Cheie API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Despre"
+  },
+  "backupAndResetLabel": {
+    "message": "Backup și resetare"
   },
   "aboutVersion": {
     "message": "Versiunea $ver$",

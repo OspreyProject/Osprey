@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "إزالة الكل"
   },
+  "resetAllConfirm": {
+    "message": "هل تريد إعادة تعيين كل الإعدادات إلى قيمها الافتراضية؟ سيؤدي ذلك أيضًا إلى حذف أي مفاتيح API محفوظة. للاحتفاظ بنسخة من إعداداتك الأخرى، صدّرها أولًا."
+  },
+  "resetAllConfirmButton": {
+    "message": "إعادة تعيين كل الإعدادات"
+  },
+  "importConfirm": {
+    "message": "هل تريد استيراد الإعدادات من $FILE$؟ ستحل محل اختياراتك الحالية لكل مزوّد وخيار يذكره الملف. للاحتفاظ بنسخة من إعداداتك الحالية، صدّرها أولًا.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "استيراد الإعدادات"
+  },
   "fieldLabelApiKey": {
     "message": "مفتاح API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "حول"
+  },
+  "backupAndResetLabel": {
+    "message": "النسخ الاحتياطي وإعادة التعيين"
   },
   "aboutVersion": {
     "message": "الإصدار $ver$",

@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "全部移除"
   },
+  "resetAllConfirm": {
+    "message": "要将所有设置重置为默认值吗？这也会删除所有已保存的 API 密钥。如需保留其他设置的副本，请先导出。"
+  },
+  "resetAllConfirmButton": {
+    "message": "重置所有设置"
+  },
+  "importConfirm": {
+    "message": "要导入 $FILE$ 中的设置吗？它们将替换文件中列出的每个提供商和选项的当前选择。如需保留当前设置的副本，请先导出。",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "导入设置"
+  },
   "fieldLabelApiKey": {
     "message": "API 密钥"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "关于"
+  },
+  "backupAndResetLabel": {
+    "message": "备份和重置"
   },
   "aboutVersion": {
     "message": "版本 $ver$",

@@ -115,7 +115,9 @@ globalThis.OspreyImportExportPage = (() => {
         return hasStateShape(payload) ? payload : null;
     };
 
-    const handleImportFile = async file => {
+    // A valid file is not applied yet: Import overwrites every provider and option the file lists, so
+    // the page first asks, naming the file. The parsed settings wait here until the user confirms.
+    const handleImportFile = async (file, confirmation) => {
         if (isBusy || !file) {
             return;
         }
@@ -150,6 +152,27 @@ globalThis.OspreyImportExportPage = (() => {
                 return;
             }
 
+            confirmation.pending = payload;
+            confirmation.open(LangUtil.format('importConfirm', [String(file.name ?? '')]));
+        } catch (error) {
+            // Reading can fail, for example when the file was moved or deleted after it was chosen.
+            console.error('ImportExportPage failed to read the import file', error);
+            toast.show(LangUtil.TOAST_FAILED_TO_SAVE, true);
+        } finally {
+            isBusy = false;
+        }
+    };
+
+    const applyImport = async payload => {
+        // A lock can arrive while the question is open; the store refuses too, but this says so plainly.
+        if (isBusy || isLocked()) {
+            toast.show(LangUtil.TOAST_FAILED_TO_SAVE, true);
+            return;
+        }
+
+        isBusy = true;
+
+        try {
             await providerStateStore.importState(payload);
             toast.show(LangUtil.TOAST_SETTINGS_IMPORTED);
             document.dispatchEvent(new CustomEvent('osprey:settings-changed'));
@@ -158,6 +181,23 @@ globalThis.OspreyImportExportPage = (() => {
             toast.show(LangUtil.TOAST_FAILED_TO_SAVE, true);
         } finally {
             isBusy = false;
+        }
+    };
+
+    // Reset All changes every setting, like Import, so it sits beside Import and follows its lock.
+    // It runs only from its confirmation (buildControls).
+    const handleResetAll = async () => {
+        if (isLocked()) {
+            return;
+        }
+
+        try {
+            await providerStateStore.resetAll();
+            toast.show(LangUtil.TOAST_ALL_SETTINGS_RESTORED);
+            document.dispatchEvent(new CustomEvent('osprey:settings-changed'));
+        } catch (error) {
+            console.error('ImportExportPage failed to reset all settings', error);
+            toast.show(LangUtil.TOAST_FAILED_TO_SAVE, true);
         }
     };
 
@@ -196,16 +236,51 @@ globalThis.OspreyImportExportPage = (() => {
 
         importButton.addEventListener('click', () => fileInput.click());
 
-        fileInput.addEventListener('change', () => {
-            const file = fileInput.files?.[0];
-            fileInput.value = '';
+        const importConfirmation = formHelpers.createConfirmPanel(importButton, LangUtil.IMPORT_CONFIRM_BUTTON, () => {
+            const payload = importConfirmation.pending;
+            importConfirmation.pending = null;
 
-            handleImportFile(file).then(() => {
+            applyImport(payload).then(() => {
                 // ignored
             });
         });
 
-        wrap.append(exportButton, importButton, fileInput);
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files?.[0];
+            fileInput.value = '';
+
+            handleImportFile(file, importConfirmation).then(() => {
+                // ignored
+            });
+        });
+
+        const resetAllButton = formHelpers.createElement('button', {
+            id: 'resetAllBtn',
+            type: 'button',
+            className: 'reset-btn reset-all-btn',
+            textContent: LangUtil.RESET_ALL,
+            disabled: isLocked(),
+        });
+
+        const resetConfirmation = formHelpers.createConfirmPanel(resetAllButton, LangUtil.RESET_ALL_CONFIRM_BUTTON, () => {
+            handleResetAll().then(() => {
+                // ignored
+            });
+        });
+
+        resetAllButton.addEventListener('click', () => {
+            if (!isLocked()) {
+                resetConfirmation.open(LangUtil.RESET_ALL_CONFIRM);
+            }
+        });
+
+        // Reset All goes on its own line below a hairline, apart from the two file actions.
+        const divider = formHelpers.createElement('div', {
+            className: 'settings-card-divider import-export-divider',
+        });
+
+        wrap.append(exportButton, importButton, fileInput, importConfirmation.panel, divider, resetAllButton,
+            resetConfirmation.panel);
         return wrap;
     };
 

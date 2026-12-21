@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Odebrat vše"
   },
+  "resetAllConfirm": {
+    "message": "Obnovit všechna nastavení na výchozí hodnoty? Smažou se také všechny uložené klíče API. Chcete-li si ponechat kopii ostatních nastavení, nejprve je exportujte."
+  },
+  "resetAllConfirmButton": {
+    "message": "Obnovit všechna nastavení"
+  },
+  "importConfirm": {
+    "message": "Importovat nastavení ze souboru $FILE$? Nahradí vaše současné volby u každého poskytovatele a možnosti, které soubor obsahuje. Chcete-li si ponechat kopii současného nastavení, nejprve ho exportujte.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Importovat nastavení"
+  },
   "fieldLabelApiKey": {
     "message": "Klíč API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "O aplikaci"
+  },
+  "backupAndResetLabel": {
+    "message": "Záloha a obnovení"
   },
   "aboutVersion": {
     "message": "Verze $ver$",

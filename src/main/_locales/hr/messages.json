@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Ukloni sve"
   },
+  "resetAllConfirm": {
+    "message": "Vratiti sve postavke na zadane vrijednosti? Time se brišu i spremljeni API ključevi. Ako želite zadržati kopiju ostalih postavki, najprije ih izvezite."
+  },
+  "resetAllConfirmButton": {
+    "message": "Vrati sve postavke"
+  },
+  "importConfirm": {
+    "message": "Uvesti postavke iz datoteke $FILE$? Zamijenit će vaše trenutačne odabire za svakog pružatelja i opciju koju datoteka navodi. Ako želite zadržati kopiju trenutačnih postavki, najprije ih izvezite.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Uvezi postavke"
+  },
   "fieldLabelApiKey": {
     "message": "API ključ"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "O aplikaciji"
+  },
+  "backupAndResetLabel": {
+    "message": "Sigurnosna kopija i vraćanje na zadano"
   },
   "aboutVersion": {
     "message": "Verzija $ver$",

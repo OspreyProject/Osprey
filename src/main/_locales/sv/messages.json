@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Ta bort alla"
   },
+  "resetAllConfirm": {
+    "message": "Vill du återställa alla inställningar till standard? Det tar även bort sparade API-nycklar. Exportera dina övriga inställningar först om du vill behålla en kopia."
+  },
+  "resetAllConfirmButton": {
+    "message": "Återställ alla inställningar"
+  },
+  "importConfirm": {
+    "message": "Vill du importera inställningarna i $FILE$? De ersätter dina nuvarande val för varje leverantör och alternativ som filen anger. Exportera dina nuvarande inställningar först om du vill behålla en kopia.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Importera inställningar"
+  },
   "fieldLabelApiKey": {
     "message": "API-nyckel"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Om"
+  },
+  "backupAndResetLabel": {
+    "message": "Säkerhetskopiering och återställning"
   },
   "aboutVersion": {
     "message": "Version $ver$",

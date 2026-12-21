@@ -353,15 +353,33 @@ test('settings page does nothing when the controller is missing', () => {
 
 // --- about-page.js ---
 
-const createAbout = ({api, withContainer = true} = {}) => {
+const createAbout = ({api, withContainer = true, withBackup = false, resetAll} = {}) => {
     const document = createDocument();
     const container = withContainer ? addElement(document, 'div', 'aboutList') : null;
+    const storeCalls = [];
+    const shown = [];
     const {context, logs} = createBaseContext(document, {
         OspreyBrowserAPI: {api: api === undefined ? {runtime: {getManifest: () => ({version: '9.8.7'})}} : api},
+        OspreyProviderStateStore: {
+            resetAll: resetAll ?? (async () => {
+                storeCalls.push('resetAll');
+            }),
+        },
+        OspreyToast: {show: (message, isError = false) => shown.push([message, isError])},
     });
+
+    if (withBackup) {
+        load(context, 'pages/settings/ui/import-export-page.js');
+    }
     load(context, 'pages/settings/ui/about-page.js');
-    return {document, container, context, logs, about: context.OspreyAboutPage};
+    const settingsChanged = [];
+    document.addEventListener('osprey:settings-changed', event => settingsChanged.push(event));
+    return {document, container, context, logs, storeCalls, shown, settingsChanged, about: context.OspreyAboutPage};
 };
+
+// The section's own buttons; the confirmation panels' buttons have no id.
+const backupButtons = container => container.querySelectorAll('button').filter(button => button.id)
+    .map(button => [button.id, button.textContent, Boolean(button.disabled)]);
 
 // Clicks the confirm button of the confirmation that is open under root.
 const confirmOpenPanel = root => {
@@ -369,6 +387,95 @@ const confirmOpenPanel = root => {
     assert.equal(open.length, 1, 'exactly one confirmation is open');
     open[0].querySelector('.confirm-panel-confirm').click();
 };
+
+test('about page holds export, import, and reset all in a backup and reset section', async () => {
+    const fixture = createAbout({withBackup: true});
+    const {container, about} = fixture;
+    about.render({effectiveState: {app: {}}});
+
+    // Settings-wide actions sit with the other settings-wide information, not after the provider list.
+    assert.deepEqual(texts(container, '.section-label'), ['ABOUT_LABEL', 'BACKUP_AND_RESET_LABEL']);
+    assert.deepEqual(backupButtons(container), [
+        ['exportSettingsBtn', 'EXPORT_SETTINGS', false],
+        ['importSettingsBtn', 'IMPORT_SETTINGS', false],
+        ['resetAllBtn', 'RESET_ALL', false],
+    ]);
+
+    // Reset All asks first: one click changes nothing.
+    container.querySelector('#resetAllBtn').click();
+    await settle();
+    assert.deepEqual(fixture.storeCalls, []);
+    const [panel] = container.querySelectorAll('.confirm-panel').filter(candidate => !candidate.hidden);
+    assert.ok(panel, 'a confirmation opens');
+    assert.equal(container.querySelector('#resetAllBtn').getAttribute('aria-controls'), panel.id);
+    assert.equal(panel.querySelector('.confirm-panel-text').textContent, 'RESET_ALL_CONFIRM');
+    assert.equal(panel.querySelector('.confirm-panel-confirm').textContent, 'RESET_ALL_CONFIRM_BUTTON');
+
+    // Confirmed, it restores every setting, says so, and lets the page render the new state.
+    panel.querySelector('.confirm-panel-confirm').click();
+    await settle();
+    assert.deepEqual(fixture.storeCalls, ['resetAll']);
+    assert.deepEqual(fixture.shown, [['TOAST_ALL_SETTINGS_RESTORED', false]]);
+    assert.equal(fixture.settingsChanged.length, 1);
+});
+
+test('the backup and reset section follows the settings policies', async () => {
+    // Before the runtime is known, or while a policy hides provider controls, the section is absent.
+    for (const runtime of [undefined, null, {effectiveState: {app: {hideProviderControls: true}}}]) {
+        const {container, about} = createAbout({withBackup: true});
+        about.render(runtime);
+        assert.deepEqual(texts(container, '.section-label'), ['ABOUT_LABEL']);
+        assert.equal(container.querySelectorAll('button').length, 0);
+    }
+
+    // Without the import and export page, About shows only itself.
+    const bare = createAbout();
+    bare.about.render({effectiveState: {app: {}}});
+    assert.deepEqual(texts(bare.container, '.section-label'), ['ABOUT_LABEL']);
+
+    // A lock keeps Export available and disables Import and Reset All, which then do nothing.
+    for (const app of [{lockProviderSettings: true}, {disableSettingsReset: true}]) {
+        const fixture = createAbout({withBackup: true});
+        fixture.about.render({effectiveState: {app}});
+        assert.deepEqual(backupButtons(fixture.container).map(([id, , disabled]) => [id, disabled]),
+            [['exportSettingsBtn', false], ['importSettingsBtn', true], ['resetAllBtn', true]]);
+        fixture.container.querySelector('#resetAllBtn').click();
+        await settle();
+        assert.deepEqual(fixture.storeCalls, []);
+    }
+});
+
+test('a failed reset all reports the error, and the focused control keeps focus across renders', async () => {
+    const fixture = createAbout({
+        withBackup: true,
+        resetAll: async () => {
+            throw new Error('nope');
+        },
+    });
+    const {container, about, document} = fixture;
+    const runtime = {effectiveState: {app: {}}};
+    about.render(runtime);
+
+    container.querySelector('#resetAllBtn').click();
+    confirmOpenPanel(container);
+    await settle();
+    assert.deepEqual(fixture.shown, [['TOAST_FAILED_TO_SAVE', true]]);
+    assert.equal(fixture.logs.error[0][0], 'ImportExportPage failed to reset all settings');
+    assert.equal(fixture.settingsChanged.length, 0);
+
+    // A reset or import renders the page again; the keyboard user stays on the same control.
+    container.querySelector('#importSettingsBtn').focus();
+    about.render(runtime);
+    assert.equal(document.activeElement, container.querySelector('#importSettingsBtn'));
+
+    // A control that is disabled after the render, and focus outside the page, are left alone.
+    about.render({effectiveState: {app: {lockProviderSettings: true}}});
+    assert.notEqual(document.activeElement, container.querySelector('#importSettingsBtn'));
+    const elsewhere = addElement(document, 'button', 'elsewhere');
+    elsewhere.focus();
+    about.render(runtime);
+    assert.equal(document.activeElement, elsewhere);
+});
 
 test('about page renders the app name, version, notices, and external links', () => {
     const {container, about} = createAbout();
@@ -1275,10 +1382,88 @@ test('importing an envelope or a bare state applies it and announces the change'
         fixture.chooseFile(jsonFile(content));
         assert.equal(fixture.fileInput.value, '', 'the input is cleared so the same file can be chosen again');
         await settle();
+        confirmOpenPanel(fixture.document.body);
+        await settle();
         assert.deepEqual(JSON.parse(JSON.stringify(fixture.imported)), [expected]);
         assert.deepEqual(fixture.shown, [['TOAST_SETTINGS_IMPORTED', false]]);
         assert.equal(fixture.settingsChanged.length, 1);
     }
+});
+
+test('import asks first, naming the chosen file, and applies it only on confirm', async () => {
+    const fixture = createImportExport();
+    fixture.build();
+    fixture.chooseFile({...jsonFile({app: {theme: 'light'}, providers: {}}), name: 'osprey-settings-2026-12-01.json'});
+    await settle();
+    assert.deepEqual(fixture.imported, [], 'choosing a file changes nothing yet');
+    const panel = fixture.document.body.querySelector('.confirm-panel');
+    assert.ok(panel, 'a confirmation opens');
+    assert.equal(panel.hidden, false);
+    assert.equal(panel.querySelector('.confirm-panel-text').textContent, 'importConfirm:osprey-settings-2026-12-01.json');
+    assert.equal(panel.querySelector('.confirm-panel-confirm').textContent, 'IMPORT_CONFIRM_BUTTON');
+
+    panel.querySelector('.confirm-panel-confirm').click();
+    await settle();
+    assert.equal(fixture.imported.length, 1);
+    assert.deepEqual(fixture.shown, [['TOAST_SETTINGS_IMPORTED', false]]);
+});
+
+test('an import file that cannot be read shows a save error and asks nothing', async () => {
+    const fixture = createImportExport();
+    fixture.build();
+    fixture.chooseFile({size: 10, text: async () => {
+        throw new Error('gone');
+    }});
+    await settle();
+    assert.deepEqual(fixture.imported, []);
+    assert.deepEqual(fixture.shown, [['TOAST_FAILED_TO_SAVE', true]]);
+    assert.equal(fixture.logs.error[0][0], 'ImportExportPage failed to read the import file');
+    assert.ok(fixture.document.body.querySelectorAll('.confirm-panel').every(panel => panel.hidden));
+});
+
+test('an import confirmed while an export runs is refused', async () => {
+    let release;
+    const fixture = createImportExport({
+        state: () => new Promise(resolve => {
+            release = () => resolve({version: 3, app: {}, providers: {}});
+        }),
+    });
+    fixture.build();
+    fixture.chooseFile(jsonFile({app: {}, providers: {}}));
+    await settle();
+    const exporting = fixture.exportButton.listeners.get('click')[0]();
+    confirmOpenPanel(fixture.document.body);
+    await settle();
+    assert.deepEqual(fixture.imported, []);
+    assert.deepEqual(fixture.shown, [['TOAST_FAILED_TO_SAVE', true]]);
+    release();
+    await exporting;
+});
+
+test('a reset all confirmed after a lock arrived does nothing', async () => {
+    const fixture = createAbout({withBackup: true});
+    const runtime = {effectiveState: {app: {}}};
+    fixture.about.render(runtime);
+    fixture.container.querySelector('#resetAllBtn').click();
+    runtime.effectiveState.app.disableSettingsReset = true;
+    confirmOpenPanel(fixture.container);
+    await settle();
+    assert.deepEqual(fixture.storeCalls, []);
+    assert.deepEqual(fixture.shown, []);
+});
+
+test('an import confirmed after a lock arrived is refused', async () => {
+    const fixture = createImportExport();
+    const runtime = {effectiveState: {app: {}}};
+    fixture.build(runtime);
+    fixture.chooseFile(jsonFile({app: {}, providers: {}}));
+    await settle();
+    runtime.effectiveState.app.lockProviderSettings = true;
+    confirmOpenPanel(fixture.document.body);
+    await settle();
+    assert.deepEqual(fixture.imported, []);
+    assert.deepEqual(fixture.shown, [['TOAST_FAILED_TO_SAVE', true]]);
+    assert.equal(fixture.settingsChanged.length, 0);
 });
 
 test('invalid, oversized, or unrecognized import files are rejected without importing', async () => {
@@ -1307,12 +1492,16 @@ test('invalid, oversized, or unrecognized import files are rejected without impo
         assert.deepEqual(fixture.imported, []);
         assert.deepEqual(fixture.shown, [['TOAST_IMPORT_INVALID', true]]);
         assert.equal(fixture.settingsChanged.length, 0);
+        // A rejected file asks nothing.
+        assert.ok(fixture.document.body.querySelectorAll('.confirm-panel').every(panel => panel.hidden));
     }
 
     // Exactly the size limit is still read.
     const fixture = createImportExport();
     fixture.build();
     fixture.chooseFile(jsonFile({app: {}, providers: {}}, 1024 * 1024));
+    await settle();
+    confirmOpenPanel(fixture.document.body);
     await settle();
     assert.equal(fixture.imported.length, 1);
 });
@@ -1345,11 +1534,15 @@ test('a failed import shows a save error and allows a retry', async () => {
     fixture.build();
     fixture.chooseFile(jsonFile({app: {}, providers: {}}));
     await settle();
+    confirmOpenPanel(fixture.document.body);
+    await settle();
     assert.deepEqual(fixture.shown, [['TOAST_FAILED_TO_SAVE', true]]);
     assert.equal(fixture.settingsChanged.length, 0);
     assert.equal(fixture.logs.error.length, 1);
 
     fixture.chooseFile(jsonFile({app: {}, providers: {}}));
+    await settle();
+    confirmOpenPanel(fixture.document.body);
     await settle();
     assert.equal(attempts, 2);
 });
@@ -1385,7 +1578,7 @@ const createController = ({
         addElement(document, 'button', 'themeToggle');
     }
 
-    const calls = {providers: [], exclusions: [], about: 0};
+    const calls = {providers: [], exclusions: [], about: 0, aboutRuntimes: []};
     const runtimes = [];
     const fixture = {document, nav, pages, calls, runtimes};
     fixture.createRuntime = createRuntime ?? (async () => {
@@ -1410,8 +1603,9 @@ const createController = ({
 
     if (withAbout) {
         extra.OspreyAboutPage = {
-            render: () => {
+            render: runtime => {
                 calls.about++;
+                calls.aboutRuntimes.push(runtime);
             },
         };
     }
@@ -1590,6 +1784,8 @@ test('navigation switches pages and renders each with the current runtime', asyn
     fixture.navButton('about').click();
     assert.deepEqual(fixture.visiblePages(), ['about']);
     assert.equal(fixture.calls.about, 1);
+    // About gets the runtime, which decides its Backup and reset section.
+    assert.deepEqual(fixture.calls.aboutRuntimes, [fixture.runtimes[0]]);
 
     fixture.navButton('providers').click();
     assert.deepEqual(fixture.visiblePages(), ['providers']);
@@ -1622,6 +1818,22 @@ test('pages that need a runtime wait for it, while About renders at once', async
     resolveRuntime(runtime);
     await settle();
     assert.deepEqual(fixture.calls.exclusions, [runtime]);
+
+    // About rendered first without a runtime (no Backup and reset yet), then with it once known.
+    fixture.navButton('about').click();
+    assert.deepEqual(fixture.calls.aboutRuntimes, [null, runtime]);
+});
+
+test('a settings change while About is open renders it again with the new runtime', async () => {
+    const fixture = createController();
+    fixture.controller.initialize();
+    await settle();
+    fixture.navButton('about').click();
+
+    // An import or Reset All on About dispatches a settings change.
+    fixture.document.dispatchEvent(new FakeCustomEvent('osprey:settings-changed'));
+    await settle();
+    assert.deepEqual(fixture.calls.aboutRuntimes, [fixture.runtimes[0], fixture.runtimes[1]]);
 });
 
 test('missing exclusions and about pages are skipped without errors', async () => {

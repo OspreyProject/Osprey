@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "모두 제거"
   },
+  "resetAllConfirm": {
+    "message": "모든 설정을 기본값으로 재설정할까요? 저장된 API 키도 삭제됩니다. 다른 설정의 사본을 남기려면 먼저 내보내세요."
+  },
+  "resetAllConfirmButton": {
+    "message": "모든 설정 재설정"
+  },
+  "importConfirm": {
+    "message": "$FILE$의 설정을 가져올까요? 파일에 포함된 각 제공업체와 옵션에 대한 현재 선택이 바뀝니다. 현재 설정의 사본을 남기려면 먼저 내보내세요.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "설정 가져오기"
+  },
   "fieldLabelApiKey": {
     "message": "API 키"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "정보"
+  },
+  "backupAndResetLabel": {
+    "message": "백업 및 재설정"
   },
   "aboutVersion": {
     "message": "버전 $ver$",

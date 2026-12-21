@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Rimuovi tutti"
   },
+  "resetAllConfirm": {
+    "message": "Ripristinare tutte le impostazioni ai valori predefiniti? Verranno eliminate anche le chiavi API salvate. Per conservare una copia delle altre impostazioni, esportale prima."
+  },
+  "resetAllConfirmButton": {
+    "message": "Reimposta tutte le impostazioni"
+  },
+  "importConfirm": {
+    "message": "Importare le impostazioni da $FILE$? Sostituiranno le tue scelte attuali per ogni provider e opzione presente nel file. Per conservare una copia delle impostazioni attuali, esportale prima.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Importa impostazioni"
+  },
   "fieldLabelApiKey": {
     "message": "Chiave API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Informazioni"
+  },
+  "backupAndResetLabel": {
+    "message": "Backup e reimpostazione"
   },
   "aboutVersion": {
     "message": "Versione $ver$",

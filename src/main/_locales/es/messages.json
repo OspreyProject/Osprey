@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Quitar todo"
   },
+  "resetAllConfirm": {
+    "message": "¿Restablecer toda la configuración a sus valores predeterminados? También se eliminarán las claves de API guardadas. Para conservar una copia del resto de tu configuración, expórtala primero."
+  },
+  "resetAllConfirmButton": {
+    "message": "Restablecer toda la configuración"
+  },
+  "importConfirm": {
+    "message": "¿Importar la configuración de $FILE$? Reemplazará tus opciones actuales para cada proveedor y opción que incluya el archivo. Para conservar una copia de tu configuración actual, expórtala primero.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Importar configuración"
+  },
   "fieldLabelApiKey": {
     "message": "Clave de API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Acerca de"
+  },
+  "backupAndResetLabel": {
+    "message": "Copia de seguridad y restablecimiento"
   },
   "aboutVersion": {
     "message": "Versión $ver$",

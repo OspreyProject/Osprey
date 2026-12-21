@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "นำออกทั้งหมด"
   },
+  "resetAllConfirm": {
+    "message": "รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นใช่ไหม การดำเนินการนี้จะลบคีย์ API ที่บันทึกไว้ด้วย หากต้องการเก็บสำเนาการตั้งค่าอื่นๆ ให้ส่งออกก่อน"
+  },
+  "resetAllConfirmButton": {
+    "message": "รีเซ็ตการตั้งค่าทั้งหมด"
+  },
+  "importConfirm": {
+    "message": "นำเข้าการตั้งค่าจาก $FILE$ ใช่ไหม การตั้งค่าเหล่านี้จะแทนที่ตัวเลือกปัจจุบันของคุณสำหรับผู้ให้บริการและตัวเลือกแต่ละรายการที่ระบุในไฟล์ หากต้องการเก็บสำเนาการตั้งค่าปัจจุบัน ให้ส่งออกก่อน",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "นำเข้าการตั้งค่า"
+  },
   "fieldLabelApiKey": {
     "message": "คีย์ API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "เกี่ยวกับ"
+  },
+  "backupAndResetLabel": {
+    "message": "สำรองข้อมูลและรีเซ็ต"
   },
   "aboutVersion": {
     "message": "เวอร์ชัน $ver$",

@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Poista kaikki"
   },
+  "resetAllConfirm": {
+    "message": "Palautetaanko kaikki asetukset oletusarvoihin? Myös tallennetut API-avaimet poistetaan. Jos haluat säilyttää kopion muista asetuksista, vie ne ensin."
+  },
+  "resetAllConfirmButton": {
+    "message": "Palauta kaikki asetukset"
+  },
+  "importConfirm": {
+    "message": "Tuodaanko asetukset tiedostosta $FILE$? Ne korvaavat nykyiset valintasi jokaiselle tiedostossa mainitulle palveluntarjoajalle ja asetukselle. Jos haluat säilyttää kopion nykyisistä asetuksista, vie ne ensin.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Tuo asetukset"
+  },
   "fieldLabelApiKey": {
     "message": "API-avain"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Tietoja"
+  },
+  "backupAndResetLabel": {
+    "message": "Varmuuskopiointi ja palautus"
   },
   "aboutVersion": {
     "message": "Versio $ver$",

@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "حذف همه"
   },
+  "resetAllConfirm": {
+    "message": "همه تنظیمات به پیش‌فرض بازنشانی شوند؟ این کار کلیدهای API ذخیره‌شده را هم حذف می‌کند. برای نگه داشتن نسخه‌ای از دیگر تنظیمات، ابتدا آن‌ها را صادر کنید."
+  },
+  "resetAllConfirmButton": {
+    "message": "بازنشانی همه تنظیمات"
+  },
+  "importConfirm": {
+    "message": "تنظیمات موجود در $FILE$ وارد شود؟ این تنظیمات جایگزین انتخاب‌های فعلی شما برای هر ارائه‌دهنده و گزینه‌ای می‌شوند که در فایل آمده است. برای نگه داشتن نسخه‌ای از تنظیمات فعلی، ابتدا آن‌ها را صادر کنید.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "وارد کردن تنظیمات"
+  },
   "fieldLabelApiKey": {
     "message": "کلید API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "درباره"
+  },
+  "backupAndResetLabel": {
+    "message": "پشتیبان‌گیری و بازنشانی"
   },
   "aboutVersion": {
     "message": "نسخهٔ $ver$",

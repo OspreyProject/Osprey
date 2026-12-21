@@ -57,12 +57,6 @@ globalThis.OspreyProviderList = (() => {
                 LangUtil.TOAST_DEFAULT_PROVIDERS_RESTORED,
                 'ProviderList failed to reset default providers',
             );
-        } else if (target.id === 'resetAllBtn') {
-            runStoreAction(
-                providerStateStore.resetAll(),
-                LangUtil.TOAST_ALL_SETTINGS_RESTORED,
-                'ProviderList failed to reset all settings',
-            );
         }
     }
 
@@ -153,6 +147,7 @@ globalThis.OspreyProviderList = (() => {
 
     // The disable-all switch and the reset that belongs to this tab. Turning off every provider is
     // rare and costly, so it comes after the list rather than as the first control on the page.
+    // Export, Import, and Reset All act on every setting, so they live on the About tab (about-page.js).
     function createResetFooter(state, runtime = null) {
         const footer = formHelpers.createElement('div', {
             className: 'reset-footer',
@@ -175,22 +170,8 @@ globalThis.OspreyProviderList = (() => {
             disabled: resetProvidersDisabled,
         });
 
-        const resetAllButton = formHelpers.createElement('button', {
-            id: 'resetAllBtn',
-            type: 'button',
-            className: 'reset-btn reset-all-btn',
-            textContent: LangUtil.RESET_ALL,
-            disabled: resetProvidersDisabled,
-        });
-
-        resetRow.append(resetProvidersButton, resetAllButton);
+        resetRow.append(resetProvidersButton);
         footer.append(resetRow);
-
-        const importExportPage = globalThis.OspreyImportExportPage;
-
-        if (importExportPage) {
-            footer.append(importExportPage.buildControls(runtime));
-        }
         return footer;
     }
 

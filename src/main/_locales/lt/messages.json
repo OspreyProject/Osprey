@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Pašalinti viską"
   },
+  "resetAllConfirm": {
+    "message": "Atkurti visus nustatymus į numatytuosius? Taip pat bus ištrinti išsaugoti API raktai. Jei norite išsaugoti kitų nustatymų kopiją, pirmiausia juos eksportuokite."
+  },
+  "resetAllConfirmButton": {
+    "message": "Atkurti visus nustatymus"
+  },
+  "importConfirm": {
+    "message": "Importuoti nustatymus iš $FILE$? Jie pakeis dabartinius jūsų pasirinkimus kiekvienam faile nurodytam tiekėjui ir parinkčiai. Jei norite išsaugoti dabartinių nustatymų kopiją, pirmiausia juos eksportuokite.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Importuoti nustatymus"
+  },
   "fieldLabelApiKey": {
     "message": "API raktas"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Apie"
+  },
+  "backupAndResetLabel": {
+    "message": "Atsarginė kopija ir atkūrimas"
   },
   "aboutVersion": {
     "message": "Versija $ver$",

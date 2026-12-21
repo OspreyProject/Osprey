@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Αφαίρεση όλων"
   },
+  "resetAllConfirm": {
+    "message": "Επαναφορά όλων των ρυθμίσεων στις προεπιλογές; Θα διαγραφούν επίσης τυχόν αποθηκευμένα κλειδιά API. Για να κρατήσετε αντίγραφο των υπόλοιπων ρυθμίσεων, εξαγάγετέ τες πρώτα."
+  },
+  "resetAllConfirmButton": {
+    "message": "Επαναφορά όλων των ρυθμίσεων"
+  },
+  "importConfirm": {
+    "message": "Εισαγωγή των ρυθμίσεων από το $FILE$; Θα αντικαταστήσουν τις τρέχουσες επιλογές σας για κάθε πάροχο και ρύθμιση που περιέχει το αρχείο. Για να κρατήσετε αντίγραφο των τρεχουσών ρυθμίσεων, εξαγάγετέ τες πρώτα.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Εισαγωγή ρυθμίσεων"
+  },
   "fieldLabelApiKey": {
     "message": "Κλειδί API"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Σχετικά"
+  },
+  "backupAndResetLabel": {
+    "message": "Αντίγραφο ασφαλείας και επαναφορά"
   },
   "aboutVersion": {
     "message": "Έκδοση $ver$",

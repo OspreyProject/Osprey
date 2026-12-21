@@ -1239,6 +1239,12 @@ html[dir="rtl"] .excl-row-host {
     gap: 10px;
 }
 
+/* A full-width hairline that puts Reset All on its own line below Export and Import. */
+.import-export-divider {
+    flex-basis: 100%;
+    margin: 4px 0;
+}
+
 .import-export-btn {
     background-color: var(--reset-btn-bg);
     color: var(--reset-btn-text);

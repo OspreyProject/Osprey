@@ -106,7 +106,47 @@ globalThis.OspreyAboutPage = (() => {
         return wrap;
     };
 
-    const render = () => {
+    // Export, Import, and Reset All act on every setting, so they live here rather than after the
+    // provider list. HideProviderControls hides them, as it hid them with the Protection page, and
+    // they wait for the runtime so Import and Reset All never show unlocked before the policy is read.
+    const buildBackupSection = runtime => {
+        const importExportPage = globalThis.OspreyImportExportPage;
+
+        if (!runtime || !importExportPage || runtime.effectiveState?.app?.hideProviderControls) {
+            return null;
+        }
+
+        return formHelpers.createElement('div', {
+                className: 'settings-section',
+            },
+
+            formHelpers.createElement('p', {
+                className: 'section-label',
+                textContent: LangUtil.BACKUP_AND_RESET_LABEL,
+            }),
+
+            formHelpers.createElement('div', {
+                    className: 'settings-card backup',
+                },
+
+                importExportPage.buildControls(runtime)));
+    };
+
+    // An import or reset renders the page again; keep a keyboard user on the control they used.
+    const focusedControlId = container => {
+        const active = document.activeElement;
+        return active?.id && container.querySelector(`#${active.id}`) === active ? active.id : null;
+    };
+
+    const restoreFocus = (container, id) => {
+        const target = id ? container.querySelector(`#${id}`) : null;
+
+        if (target && !target.disabled) {
+            target.focus();
+        }
+    };
+
+    const render = (runtime = null) => {
         const container = resolveContainer();
 
         if (!container) {
@@ -138,7 +178,16 @@ globalThis.OspreyAboutPage = (() => {
             label,
             card);
 
-        container.replaceChildren(section);
+        const focusedId = focusedControlId(container);
+        const backupSection = buildBackupSection(runtime);
+
+        if (backupSection) {
+            container.replaceChildren(section, backupSection);
+        } else {
+            container.replaceChildren(section);
+        }
+
+        restoreFocus(container, focusedId);
     };
 
     return Object.freeze({

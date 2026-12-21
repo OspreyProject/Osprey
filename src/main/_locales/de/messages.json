@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Alle entfernen"
   },
+  "resetAllConfirm": {
+    "message": "Alle Einstellungen auf die Standardwerte zurücksetzen? Dabei werden auch gespeicherte API-Schlüssel gelöscht. Wenn Sie eine Kopie Ihrer übrigen Einstellungen behalten möchten, exportieren Sie sie zuerst."
+  },
+  "resetAllConfirmButton": {
+    "message": "Alle Einstellungen zurücksetzen"
+  },
+  "importConfirm": {
+    "message": "Einstellungen aus $FILE$ importieren? Sie ersetzen Ihre aktuelle Auswahl für jeden Anbieter und jede Option, die die Datei enthält. Wenn Sie eine Kopie Ihrer aktuellen Einstellungen behalten möchten, exportieren Sie sie zuerst.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Einstellungen importieren"
+  },
   "fieldLabelApiKey": {
     "message": "API-Schlüssel"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Über"
+  },
+  "backupAndResetLabel": {
+    "message": "Sichern und zurücksetzen"
   },
   "aboutVersion": {
     "message": "Version $ver$",

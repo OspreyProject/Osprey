@@ -148,6 +148,24 @@
   "clearAllConfirmButton": {
     "message": "Tümünü kaldır"
   },
+  "resetAllConfirm": {
+    "message": "Tüm ayarlar varsayılana sıfırlansın mı? Kayıtlı API anahtarları da silinir. Diğer ayarlarınızın bir kopyasını saklamak için önce onları dışa aktarın."
+  },
+  "resetAllConfirmButton": {
+    "message": "Tüm ayarları sıfırla"
+  },
+  "importConfirm": {
+    "message": "$FILE$ dosyasındaki ayarlar içe aktarılsın mı? Dosyada yer alan her sağlayıcı ve seçenek için mevcut tercihlerinizin yerini alırlar. Mevcut ayarlarınızın bir kopyasını saklamak için önce onları dışa aktarın.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "osprey-settings-2026-12-01.json"
+      }
+    }
+  },
+  "importConfirmButton": {
+    "message": "Ayarları içe aktar"
+  },
   "fieldLabelApiKey": {
     "message": "API anahtarı"
   },
@@ -345,6 +363,9 @@
   },
   "aboutLabel": {
     "message": "Hakkında"
+  },
+  "backupAndResetLabel": {
+    "message": "Yedekleme ve sıfırlama"
   },
   "aboutVersion": {
     "message": "Sürüm $ver$",
