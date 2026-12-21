@@ -292,7 +292,8 @@ globalThis.OspreyProviderCard = (() => {
         const expandButton = formHelpers.createElement('button', {
             type: 'button',
             className: 'expand-arrow',
-            ariaLabel: providerName,
+            // Not the provider name alone: the switch beside it already has that name.
+            ariaLabel: LangUtil.format('providerOptionsLabel', [providerName]),
             attributes: {
                 'aria-expanded': 'false',
             },

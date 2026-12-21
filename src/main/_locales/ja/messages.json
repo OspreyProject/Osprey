@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "設定をインポート"
   },
+  "providerOptionsLabel": {
+    "message": "$PROVIDER$ のオプション",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API キー"
   },

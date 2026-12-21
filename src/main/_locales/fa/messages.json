@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "وارد کردن تنظیمات"
   },
+  "providerOptionsLabel": {
+    "message": "گزینه‌های $PROVIDER$",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "کلید API"
   },

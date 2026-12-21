@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "导入设置"
   },
+  "providerOptionsLabel": {
+    "message": "$PROVIDER$ 选项",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API 密钥"
   },

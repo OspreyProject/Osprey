@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Importera inställningar"
   },
+  "providerOptionsLabel": {
+    "message": "Alternativ för $PROVIDER$",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-nyckel"
   },

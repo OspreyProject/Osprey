@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Ayarları içe aktar"
   },
+  "providerOptionsLabel": {
+    "message": "$PROVIDER$ seçenekleri",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API anahtarı"
   },

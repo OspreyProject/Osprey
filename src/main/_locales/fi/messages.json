@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Tuo asetukset"
   },
+  "providerOptionsLabel": {
+    "message": "Palvelun $PROVIDER$ asetukset",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-avain"
   },

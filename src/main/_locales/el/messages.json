@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Εισαγωγή ρυθμίσεων"
   },
+  "providerOptionsLabel": {
+    "message": "Επιλογές για $PROVIDER$",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Κλειδί API"
   },

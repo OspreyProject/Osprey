@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Importer les paramètres"
   },
+  "providerOptionsLabel": {
+    "message": "Options de $PROVIDER$",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Clé API"
   },

@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Beállítások importálása"
   },
+  "providerOptionsLabel": {
+    "message": "$PROVIDER$ beállításai",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-kulcs"
   },

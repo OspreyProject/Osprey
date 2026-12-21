@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Importér indstillinger"
   },
+  "providerOptionsLabel": {
+    "message": "Indstillinger for $PROVIDER$",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-nøgle"
   },

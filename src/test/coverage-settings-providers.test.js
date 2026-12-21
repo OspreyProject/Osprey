@@ -589,6 +589,9 @@ test('built-in card renders header, indicators, website link, and bypass control
     assert.ok(toggle.classList.contains('on'));
     assert.equal(toggle.getAttribute('aria-checked'), 'true');
     assert.equal(toggle.getAttribute('aria-label'), 'Alpha Shield');
+    // The expand button is a different control from the switch, so it is not named only after the provider.
+    assert.notEqual(expand.getAttribute('aria-label'), toggle.getAttribute('aria-label'));
+    assert.equal(expand.getAttribute('aria-label'), 'providerOptionsLabel:Alpha Shield');
     assert.equal(expand.hidden, false);
     const link = body.querySelector('.provider-website-link');
     assert.equal(link.getAttribute('aria-label'), 'Alpha Shield, WEBSITE_LINK');

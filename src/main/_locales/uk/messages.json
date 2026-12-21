@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Імпортувати налаштування"
   },
+  "providerOptionsLabel": {
+    "message": "Параметри $PROVIDER$",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Ключ API"
   },

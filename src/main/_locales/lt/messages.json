@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "Importuoti nustatymus"
   },
+  "providerOptionsLabel": {
+    "message": "$PROVIDER$ parinktys",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API raktas"
   },

@@ -166,6 +166,15 @@
   "importConfirmButton": {
     "message": "설정 가져오기"
   },
+  "providerOptionsLabel": {
+    "message": "$PROVIDER$ 옵션",
+    "placeholders": {
+      "provider": {
+        "content": "$1",
+        "example": "Cloudflare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API 키"
   },
