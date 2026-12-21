@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey a bloqué l'accès à ce site web. Il n'est pas prudent de continuer."
   },
+  "precautionWarningTitle": {
+    "message": "Ce site web peut être risqué"
+  },
+  "suspiciousRecommendation": {
+    "message": "Un fournisseur de protection a signalé ce site web comme suspect, mais il n'est pas confirmé comme nuisible."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Ce site web a été enregistré récemment, ce qui est courant pour les arnaques."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Ce site web utilise un service de DNS dynamique, que les escrocs utilisent parfois."
+  },
   "supportContactLabel": {
     "message": "Besoin d'aide ?"
   },

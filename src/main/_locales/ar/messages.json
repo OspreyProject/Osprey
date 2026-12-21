@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "قام Osprey بحظر الوصول إلى هذا الموقع. من غير الآمن المتابعة."
   },
+  "precautionWarningTitle": {
+    "message": "قد يكون هذا الموقع خطيرًا"
+  },
+  "suspiciousRecommendation": {
+    "message": "أبلغ أحد مزوّدي الحماية أن هذا الموقع مشبوه، لكن لم يتأكد أنه ضار."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "سُجّل هذا الموقع مؤخرًا، وهذا شائع في عمليات الاحتيال."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "يستخدم هذا الموقع خدمة DNS ديناميكية، وهي خدمة يستخدمها المحتالون أحيانًا."
+  },
   "supportContactLabel": {
     "message": "هل تحتاج مساعدة؟"
   },

@@ -125,6 +125,18 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
     const resultName = result => LangUtil[String(protectionResult.normalize(result) || protectionResult.resultTypes.FAILED).toUpperCase()] || LangUtil.FAILED;
     const resultNameEnglish = result => protectionResult.messageKeys[protectionResult.normalize(result)] || 'failed';
     const isKnownResult = result => protectionResult.isKnown(result);
+
+    // These results flag a pattern common to scams, not a confirmed threat, so they get a milder
+    // title and a lead that says why. Phishing, malicious, and lookalike keep the strong wording.
+    const precautionLeads = {
+        [protectionResult.resultTypes.SUSPICIOUS]: LangUtil.SUSPICIOUS_RECOMMENDATION,
+        [protectionResult.resultTypes.NEWLY_REGISTERED]: LangUtil.NEWLY_REGISTERED_RECOMMENDATION,
+        [protectionResult.resultTypes.DYNAMIC_DNS]: LangUtil.DYNAMIC_DNS_RECOMMENDATION,
+    };
+
+    // A managed block can't be continued past, so it keeps the policy title and the default lead.
+    const precautionLead = () => (currentContext && !isManagedBlock() && Object.hasOwn(precautionLeads, currentContext.result) ?
+        precautionLeads[currentContext.result] : '');
     const parseOriginParam = raw => typeof raw === 'string' && /^[A-Za-z0-9_-]+$/.test(raw) ? raw : protectionResult.Origin.UNKNOWN;
 
     function setTextContent(element, value) {
@@ -586,7 +598,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
             }
         }
 
-        setTextContent(domElements.recommendation, LangUtil.getWarningMessage());
+        setTextContent(domElements.recommendation, LangUtil.getWarningMessage(precautionLead()));
 
         LangUtil.applyLogoAlt(domElements.logo);
     }
@@ -708,7 +720,16 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
         }
 
         const managedBlock = isManagedBlock();
-        setWarningTitle(managedBlock ? LangUtil.POLICY_WARNING_TITLE : LangUtil.WARNING_TITLE);
+        const lead = precautionLead();
+        setWarningTitle(managedBlock ? LangUtil.POLICY_WARNING_TITLE : lead ? LangUtil.PRECAUTION_WARNING_TITLE : LangUtil.WARNING_TITLE);
+        setTextContent(domElements.recommendation, LangUtil.getWarningMessage(lead));
+
+        // The tab title is what shows while the tab is in the background, so it matches the heading.
+        const documentTitle = lead ? LangUtil.PRECAUTION_WARNING_TITLE : LangUtil.WARNING_PROSE;
+
+        if (document.title !== documentTitle) {
+            document.title = documentTitle;
+        }
 
         if (!currentState) {
             return;
@@ -968,7 +989,7 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
 
         const customWarningMessage = typeof app.customWarningMessage === 'string' ? app.customWarningMessage.trim() : '';
         LangUtil.setWarningMessageOverride(customWarningMessage);
-        setTextContent(domElements.recommendation, LangUtil.getWarningMessage());
+        setTextContent(domElements.recommendation, LangUtil.getWarningMessage(precautionLead()));
 
         applySupportContact(app);
     }

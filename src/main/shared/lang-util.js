@@ -97,6 +97,10 @@
         DYNAMIC_DNS: 'dynamicDns',
         LOOKALIKE: 'lookalike',
         POLICY_WARNING_TITLE: 'policyWarningTitle',
+        PRECAUTION_WARNING_TITLE: 'precautionWarningTitle',
+        SUSPICIOUS_RECOMMENDATION: 'suspiciousRecommendation',
+        NEWLY_REGISTERED_RECOMMENDATION: 'newlyRegisteredRecommendation',
+        DYNAMIC_DNS_RECOMMENDATION: 'dynamicDnsRecommendation',
         SETTINGS_TITLE: 'settingsTitle',
         PROVIDERS_SECTION: 'providersSection',
         MASTER_DISABLE_ALL: 'masterDisableAll',
@@ -176,7 +180,8 @@
         setWarningMessageOverride: value => {
             warningMessageOverride = typeof value === 'string' ? value.trim() : '';
         },
-        getWarningMessage: () => warningMessageOverride || resolvedKeys.RECOMMENDATION,
+        // An organization's custom message replaces whichever lead the page would show.
+        getWarningMessage: defaultMessage => warningMessageOverride || defaultMessage || resolvedKeys.RECOMMENDATION,
         ...resolvedKeys,
     });
 

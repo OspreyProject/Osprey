@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey ได้บล็อกการเข้าถึงเว็บไซต์นี้ การดำเนินการต่อไม่ปลอดภัย"
   },
+  "precautionWarningTitle": {
+    "message": "เว็บไซต์นี้อาจมีความเสี่ยง"
+  },
+  "suspiciousRecommendation": {
+    "message": "ผู้ให้บริการป้องกันรายหนึ่งระบุว่าเว็บไซต์นี้น่าสงสัย แต่ยังไม่ได้รับการยืนยันว่าเป็นอันตราย"
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "เว็บไซต์นี้เพิ่งจดทะเบียน ซึ่งพบได้บ่อยในการหลอกลวง"
+  },
+  "dynamicDnsRecommendation": {
+    "message": "เว็บไซต์นี้ใช้บริการ DNS แบบไดนามิก ซึ่งมิจฉาชีพใช้เป็นบางครั้ง"
+  },
   "supportContactLabel": {
     "message": "ต้องการความช่วยเหลือไหม"
   },

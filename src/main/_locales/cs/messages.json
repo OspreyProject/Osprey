@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey zablokoval přístup na tento web. Není bezpečné pokračovat."
   },
+  "precautionWarningTitle": {
+    "message": "Tento web může být rizikový"
+  },
+  "suspiciousRecommendation": {
+    "message": "Poskytovatel ochrany označil tento web jako podezřelý, ale není potvrzeno, že je škodlivý."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Tento web byl zaregistrován nedávno, což je u podvodů běžné."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Tento web používá službu dynamické DNS, kterou podvodníci někdy využívají."
+  },
   "supportContactLabel": {
     "message": "Potřebujete pomoc?"
   },

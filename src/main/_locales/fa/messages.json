@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey دسترسی به این وب‌سایت را مسدود کرده است. ادامه دادن ایمن نیست."
   },
+  "precautionWarningTitle": {
+    "message": "این وب‌سایت ممکن است پرخطر باشد"
+  },
+  "suspiciousRecommendation": {
+    "message": "یک ارائه‌دهنده محافظت این وب‌سایت را مشکوک علامت زده است، اما مخرب بودن آن تأیید نشده است."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "این وب‌سایت به‌تازگی ثبت شده است که در کلاهبرداری‌ها رایج است."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "این وب‌سایت از سرویس DNS پویا استفاده می‌کند که کلاهبرداران گاهی از آن استفاده می‌کنند."
+  },
   "supportContactLabel": {
     "message": "به کمک نیاز دارید؟"
   },

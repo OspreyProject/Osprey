@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey 已拦截对此网站的访问。继续访问不安全。"
   },
+  "precautionWarningTitle": {
+    "message": "此网站可能存在风险"
+  },
+  "suspiciousRecommendation": {
+    "message": "有保护提供商将此网站标记为可疑，但尚未确认其有害。"
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "此网站是最近注册的，这在诈骗中很常见。"
+  },
+  "dynamicDnsRecommendation": {
+    "message": "此网站使用动态 DNS 服务，诈骗者有时会使用此类服务。"
+  },
   "supportContactLabel": {
     "message": "需要帮助？"
   },

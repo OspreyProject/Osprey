@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey heeft de toegang tot deze website geblokkeerd. Het is niet veilig om door te gaan."
   },
+  "precautionWarningTitle": {
+    "message": "Deze website is mogelijk riskant"
+  },
+  "suspiciousRecommendation": {
+    "message": "Een beveiligingsprovider heeft deze website als verdacht gemarkeerd, maar niet bevestigd als schadelijk."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Deze website is onlangs geregistreerd, wat vaak voorkomt bij oplichting."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Deze website gebruikt een dynamische DNS-dienst, die oplichters soms gebruiken."
+  },
   "supportContactLabel": {
     "message": "Hulp nodig?"
   },

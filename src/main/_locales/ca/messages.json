@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey ha bloquejat l'accés a aquest lloc web. No és segur continuar."
   },
+  "precautionWarningTitle": {
+    "message": "Aquest lloc web pot ser arriscat"
+  },
+  "suspiciousRecommendation": {
+    "message": "Un proveïdor de protecció ha marcat aquest lloc web com a sospitós, però no s'ha confirmat que sigui perjudicial."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Aquest lloc web s'ha registrat fa poc, cosa habitual en les estafes."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Aquest lloc web utilitza un servei de DNS dinàmic, que els estafadors de vegades fan servir."
+  },
   "supportContactLabel": {
     "message": "Necessites ajuda?"
   },

@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey has blocked access to this website. It is unsafe to continue."
   },
+  "precautionWarningTitle": {
+    "message": "This website may be risky"
+  },
+  "suspiciousRecommendation": {
+    "message": "A protection provider flagged this website as suspicious, but it isn't confirmed as harmful."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "This website was registered recently, which is common for scams."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "This website uses a dynamic DNS service, which scammers sometimes use."
+  },
   "supportContactLabel": {
     "message": "Need help?"
   },

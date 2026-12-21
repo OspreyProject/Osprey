@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Az Osprey letiltotta a hozzáférést ehhez a webhelyhez. A folytatás nem biztonságos."
   },
+  "precautionWarningTitle": {
+    "message": "Ez a webhely kockázatos lehet"
+  },
+  "suspiciousRecommendation": {
+    "message": "Egy védelmi szolgáltató gyanúsnak jelölte ezt a webhelyet, de nem igazolt, hogy káros."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Ezt a webhelyet nemrég regisztrálták, ami gyakori a csalásoknál."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Ez a webhely dinamikus DNS-szolgáltatást használ, amelyet a csalók néha használnak."
+  },
   "supportContactLabel": {
     "message": "Segítségre van szüksége?"
   },

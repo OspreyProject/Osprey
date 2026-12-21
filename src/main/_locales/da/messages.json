@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey har blokeret adgangen til dette websted. Det er ikke sikkert at fortsætte."
   },
+  "precautionWarningTitle": {
+    "message": "Dette websted kan være risikabelt"
+  },
+  "suspiciousRecommendation": {
+    "message": "En beskyttelsesudbyder har markeret dette websted som mistænkeligt, men det er ikke bekræftet som skadeligt."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Dette websted blev registreret for nylig, hvilket er almindeligt for svindel."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Dette websted bruger en dynamisk DNS-tjeneste, som svindlere nogle gange bruger."
+  },
   "supportContactLabel": {
     "message": "Brug for hjælp?"
   },

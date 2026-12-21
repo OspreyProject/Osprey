@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey a blocat accesul la acest site web. Nu este sigur să continui."
   },
+  "precautionWarningTitle": {
+    "message": "Acest site web poate fi riscant"
+  },
+  "suspiciousRecommendation": {
+    "message": "Un furnizor de protecție a marcat acest site web ca suspect, dar nu s-a confirmat că este dăunător."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Acest site web a fost înregistrat recent, lucru frecvent în cazul escrocheriilor."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Acest site web folosește un serviciu DNS dinamic, pe care escrocii îl folosesc uneori."
+  },
   "supportContactLabel": {
     "message": "Ai nevoie de ajutor?"
   },

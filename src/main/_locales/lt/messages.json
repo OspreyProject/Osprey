@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey užblokavo prieigą prie šios svetainės. Tęsti nesaugu."
   },
+  "precautionWarningTitle": {
+    "message": "Ši svetainė gali būti rizikinga"
+  },
+  "suspiciousRecommendation": {
+    "message": "Apsaugos tiekėjas pažymėjo šią svetainę kaip įtartiną, tačiau nepatvirtinta, kad ji kenksminga."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Ši svetainė užregistruota neseniai, o tai būdinga sukčiavimui."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Ši svetainė naudoja dinaminio DNS paslaugą, kuria kartais naudojasi sukčiai."
+  },
   "supportContactLabel": {
     "message": "Reikia pagalbos?"
   },

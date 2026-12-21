@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey on estänyt pääsyn tälle sivustolle. Jatkaminen ei ole turvallista."
   },
+  "precautionWarningTitle": {
+    "message": "Tämä sivusto voi olla riskialtis"
+  },
+  "suspiciousRecommendation": {
+    "message": "Suojauksen tarjoaja merkitsi tämän sivuston epäilyttäväksi, mutta sen haitallisuutta ei ole vahvistettu."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Tämä sivusto rekisteröitiin äskettäin, mikä on yleistä huijauksissa."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Tämä sivusto käyttää dynaamista DNS-palvelua, jota huijarit joskus käyttävät."
+  },
   "supportContactLabel": {
     "message": "Tarvitsetko apua?"
   },

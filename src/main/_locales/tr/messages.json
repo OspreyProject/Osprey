@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey bu web sitesine erişimi engelledi. Devam etmek güvenli değil."
   },
+  "precautionWarningTitle": {
+    "message": "Bu web sitesi riskli olabilir"
+  },
+  "suspiciousRecommendation": {
+    "message": "Bir koruma sağlayıcısı bu web sitesini şüpheli olarak işaretledi, ancak zararlı olduğu doğrulanmadı."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Bu web sitesi yakın zamanda kaydedildi; bu, dolandırıcılıklarda yaygındır."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Bu web sitesi, dolandırıcıların bazen kullandığı bir dinamik DNS hizmeti kullanıyor."
+  },
   "supportContactLabel": {
     "message": "Yardım mı gerekiyor?"
   },

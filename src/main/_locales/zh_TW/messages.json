@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey 已封鎖對此網站的存取。繼續存取並不安全。"
   },
+  "precautionWarningTitle": {
+    "message": "此網站可能有風險"
+  },
+  "suspiciousRecommendation": {
+    "message": "有保護提供者將此網站標記為可疑，但尚未確認其有害。"
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "此網站是近期註冊的，這在詐騙中很常見。"
+  },
+  "dynamicDnsRecommendation": {
+    "message": "此網站使用動態 DNS 服務，詐騙者有時會使用此類服務。"
+  },
   "supportContactLabel": {
     "message": "需要協助？"
   },

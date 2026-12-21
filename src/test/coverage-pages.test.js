@@ -117,7 +117,7 @@ const makeLang = (overrides = {}) => {
         setWarningMessageOverride: value => {
             warningOverride = value;
         },
-        getWarningMessage: () => warningOverride || 'Default recommendation',
+        getWarningMessage: defaultMessage => warningOverride || defaultMessage || 'Default recommendation',
         format: (key, value) => `${key}(${value})`,
         translate: key => `t:${key}`,
         ...overrides,
@@ -998,6 +998,52 @@ test('warning page hides proceed actions once the managed blocklist is among the
     assert.equal(fixture.isShown('backButton'), true);
     assert.equal(fixture.isShown('reportWebsite'), true);
     assert.equal(fixture.get('reportedBySuffix').title, 'Also reported by: MANAGED_BLOCKLIST_NAME');
+});
+
+test('precautionary blocks get a milder title and a lead that says why, unlike confirmed threats', async () => {
+    const leads = {
+        suspicious: 'SUSPICIOUS_RECOMMENDATION',
+        newly_registered: 'NEWLY_REGISTERED_RECOMMENDATION',
+        dynamic_dns: 'DYNAMIC_DNS_RECOMMENDATION',
+    };
+
+    for (const [result, lead] of Object.entries(leads)) {
+        const fixture = loadWarning({result});
+        await settle();
+        assert.equal(fixture.get('warningTitle').textContent, 'PRECAUTION_WARNING_TITLE', result);
+        assert.equal(fixture.get('recommendation').textContent, lead, result);
+        // The tab title says the same, since it is what shows when the tab is in the background.
+        assert.equal(fixture.document.title, 'PRECAUTION_WARNING_TITLE', result);
+    }
+
+    for (const result of ['phishing', 'malicious', 'lookalike']) {
+        const fixture = loadWarning({result});
+        await settle();
+        assert.equal(fixture.document.title, 'WARNING_PROSE', result);
+        assert.equal(fixture.get('warningTitle').textContent, 'WARNING_TITLE', result);
+        assert.equal(fixture.get('recommendation').textContent, 'Default recommendation', result);
+    }
+
+    // The wording follows the primary result when the background reports another provider's.
+    const switched = loadWarning({result: 'newly_registered'});
+    await settle();
+    switched.pong({known: true, primaryOrigin: 'other', primaryResult: 'phishing'});
+    assert.equal(switched.document.title, 'WARNING_PROSE');
+    assert.equal(switched.get('warningTitle').textContent, 'WARNING_TITLE');
+    assert.equal(switched.get('recommendation').textContent, 'Default recommendation');
+
+    // A managed block keeps the policy title and the default lead, since it cannot be continued past.
+    const managed = loadWarning({result: 'dynamic_dns'});
+    await settle();
+    managed.pong({known: true, count: 1, systems: ['managed-blocklist']});
+    assert.equal(managed.get('warningTitle').textContent, 'POLICY_WARNING_TITLE');
+    assert.equal(managed.get('recommendation').textContent, 'Default recommendation');
+
+    // An organization's custom warning message still replaces the lead.
+    const custom = loadWarning({result: 'suspicious', app: {customWarningMessage: 'Call the help desk.'}});
+    await settle();
+    assert.equal(custom.get('warningTitle').textContent, 'PRECAUTION_WARNING_TITLE');
+    assert.equal(custom.get('recommendation').textContent, 'Call the help desk.');
 });
 
 test('warning page disables Continue while the background does not know the blocked context', async () => {

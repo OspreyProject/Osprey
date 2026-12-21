@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey je blokirao pristup ovoj web-stranici. Nastavak nije siguran."
   },
+  "precautionWarningTitle": {
+    "message": "Ova web-stranica možda je rizična"
+  },
+  "suspiciousRecommendation": {
+    "message": "Pružatelj zaštite označio je ovu web-stranicu kao sumnjivu, ali nije potvrđeno da je štetna."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Ova web-stranica nedavno je registrirana, što je uobičajeno za prijevare."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Ova web-stranica koristi uslugu dinamičkog DNS-a, koju prevaranti ponekad koriste."
+  },
   "supportContactLabel": {
     "message": "Trebate pomoć?"
   },

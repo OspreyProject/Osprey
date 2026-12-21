@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey заблокировал доступ к этому сайту. Продолжать небезопасно."
   },
+  "precautionWarningTitle": {
+    "message": "Этот сайт может быть опасен"
+  },
+  "suspiciousRecommendation": {
+    "message": "Поставщик защиты отметил этот сайт как подозрительный, но его вредоносность не подтверждена."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Этот сайт зарегистрирован недавно, что часто встречается у мошеннических сайтов."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Этот сайт использует службу динамического DNS, которой иногда пользуются мошенники."
+  },
   "supportContactLabel": {
     "message": "Нужна помощь?"
   },

@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey zablokował dostęp do tej strony. Kontynuowanie nie jest bezpieczne."
   },
+  "precautionWarningTitle": {
+    "message": "Ta strona może być ryzykowna"
+  },
+  "suspiciousRecommendation": {
+    "message": "Dostawca ochrony oznaczył tę stronę jako podejrzaną, ale nie potwierdzono, że jest szkodliwa."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Ta strona została niedawno zarejestrowana, co jest częste w przypadku oszustw."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Ta strona korzysta z usługi dynamicznego DNS, której czasem używają oszuści."
+  },
   "supportContactLabel": {
     "message": "Potrzebujesz pomocy?"
   },

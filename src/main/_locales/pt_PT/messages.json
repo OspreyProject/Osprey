@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "O Osprey bloqueou o acesso a este site. Não é seguro continuar."
   },
+  "precautionWarningTitle": {
+    "message": "Este site pode ser arriscado"
+  },
+  "suspiciousRecommendation": {
+    "message": "Um fornecedor de proteção assinalou este site como suspeito, mas não foi confirmado que seja prejudicial."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Este site foi registado recentemente, o que é comum em burlas."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Este site utiliza um serviço de DNS dinâmico, que os burlões por vezes utilizam."
+  },
   "supportContactLabel": {
     "message": "Precisa de ajuda?"
   },

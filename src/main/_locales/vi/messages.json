@@ -23,6 +23,18 @@
   "recommendation": {
     "message": "Osprey đã chặn quyền truy cập vào trang web này. Tiếp tục là không an toàn."
   },
+  "precautionWarningTitle": {
+    "message": "Trang web này có thể có rủi ro"
+  },
+  "suspiciousRecommendation": {
+    "message": "Một nhà cung cấp bảo vệ đã gắn cờ trang web này là đáng ngờ, nhưng chưa xác nhận là có hại."
+  },
+  "newlyRegisteredRecommendation": {
+    "message": "Trang web này mới được đăng ký gần đây, điều thường thấy ở các trò lừa đảo."
+  },
+  "dynamicDnsRecommendation": {
+    "message": "Trang web này dùng dịch vụ DNS động, loại dịch vụ đôi khi bị kẻ lừa đảo sử dụng."
+  },
   "supportContactLabel": {
     "message": "Cần trợ giúp?"
   },
