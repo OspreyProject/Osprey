@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Vaihda vaalea/tumma tila"
   },
+  "welcomeButtonLabel": {
+    "message": "Avaa tervetulosivu"
+  },
   "unknownOrigin": {
     "message": "Tuntematon"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Järjestelmänvalvojasi on poistanut poissuljettujen sivustojen hallinnan käytöstä."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Järjestelmänvalvoja on poistanut poissuljetut sivustot käytöstä, joten alla olevat sivustot tarkistetaan edelleen."
   },
   "exclusionsLoadError": {
     "message": "Poissuljettuja sivustojasi ei voitu ladata. Yritä avata tämä sivu uudelleen."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Sulje tämä sivu napsauttamalla"
+  },
+  "policyWarningTitle": {
+    "message": "Tämä sivusto on estetty organisaatiosi käytännön perusteella"
+  },
+  "managedBlocklistName": {
+    "message": "Organisaatiosi"
+  },
+  "lookalike": {
+    "message": "Samannäköinen verkkotunnus"
   }
 }

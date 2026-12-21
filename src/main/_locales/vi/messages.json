@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Chuyển chế độ sáng/tối"
   },
+  "welcomeButtonLabel": {
+    "message": "Mở trang chào mừng"
+  },
   "unknownOrigin": {
     "message": "Không xác định"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Việc quản lý các trang web bị loại trừ đã bị quản trị viên của bạn tắt."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Quản trị viên đã tắt các trang web bị loại trừ, nên các trang web bên dưới vẫn được kiểm tra."
   },
   "exclusionsLoadError": {
     "message": "Không thể tải các trang web bị loại trừ của bạn. Hãy thử mở lại trang này."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Nhấp để đóng trang này"
+  },
+  "policyWarningTitle": {
+    "message": "Trang web này bị chặn theo chính sách của tổ chức bạn"
+  },
+  "managedBlocklistName": {
+    "message": "Tổ chức của bạn"
+  },
+  "lookalike": {
+    "message": "Tên miền tương tự"
   }
 }

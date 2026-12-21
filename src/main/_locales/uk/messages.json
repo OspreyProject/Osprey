@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Перемкнути світлу/темну тему"
   },
+  "welcomeButtonLabel": {
+    "message": "Відкрити сторінку привітання"
+  },
   "unknownOrigin": {
     "message": "Невідомо"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Керування виключеними сайтами вимкнено вашим адміністратором."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Адміністратор вимкнув виключені сайти, тому сайти нижче й надалі перевіряються."
   },
   "exclusionsLoadError": {
     "message": "Не вдалося завантажити ваші виключені сайти. Спробуйте повторно відкрити цю сторінку."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Натисніть, щоб закрити цю сторінку"
+  },
+  "policyWarningTitle": {
+    "message": "Цей сайт заблоковано політикою вашої організації"
+  },
+  "managedBlocklistName": {
+    "message": "Ваша організація"
+  },
+  "lookalike": {
+    "message": "Схожий домен"
   }
 }

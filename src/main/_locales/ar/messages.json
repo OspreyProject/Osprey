@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "تبديل الوضع الفاتح/الداكن"
   },
+  "welcomeButtonLabel": {
+    "message": "فتح صفحة الترحيب"
+  },
   "unknownOrigin": {
     "message": "غير معروف"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "إدارة المواقع المستثناة معطَّلة من قِبل المسؤول."
+  },
+  "exclusionsDisabledNote": {
+    "message": "أوقف المسؤول ميزة المواقع المستثناة، لذلك لا تزال المواقع أدناه تُفحص."
   },
   "exclusionsLoadError": {
     "message": "تعذّر تحميل المواقع المستثناة. حاول إعادة فتح هذه الصفحة."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "انقر لإغلاق هذه الصفحة"
+  },
+  "policyWarningTitle": {
+    "message": "هذا الموقع محظور بموجب سياسة مؤسستك"
+  },
+  "managedBlocklistName": {
+    "message": "مؤسستك"
+  },
+  "lookalike": {
+    "message": "نطاق مشابه"
   }
 }

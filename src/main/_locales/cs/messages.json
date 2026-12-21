@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Přepnout světlý/tmavý režim"
   },
+  "welcomeButtonLabel": {
+    "message": "Otevřít uvítací stránku"
+  },
   "unknownOrigin": {
     "message": "Neznámé"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Správu vyloučených webů vypnul váš správce."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Správce vypnul vyloučené weby, takže níže uvedené weby se stále kontrolují."
   },
   "exclusionsLoadError": {
     "message": "Vyloučené weby se nepodařilo načíst. Zkuste tuto stránku znovu otevřít."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Kliknutím tuto stránku zavřete"
+  },
+  "policyWarningTitle": {
+    "message": "Tento web je blokován zásadami vaší organizace"
+  },
+  "managedBlocklistName": {
+    "message": "Vaše organizace"
+  },
+  "lookalike": {
+    "message": "Podobná doména"
   }
 }

@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Alternar modo claro/oscuro"
   },
+  "welcomeButtonLabel": {
+    "message": "Abrir la página de bienvenida"
+  },
   "unknownOrigin": {
     "message": "Desconocido"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "La gestión de los sitios web excluidos está desactivada por tu administrador."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Tu administrador desactivó los sitios web excluidos, por lo que los sitios web siguientes se siguen comprobando."
   },
   "exclusionsLoadError": {
     "message": "No se pudieron cargar tus sitios web excluidos. Prueba a volver a abrir esta página."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Haga clic para cerrar esta página"
+  },
+  "policyWarningTitle": {
+    "message": "Este sitio está bloqueado por la política de tu organización"
+  },
+  "managedBlocklistName": {
+    "message": "Tu organización"
+  },
+  "lookalike": {
+    "message": "Dominio similar"
   }
 }

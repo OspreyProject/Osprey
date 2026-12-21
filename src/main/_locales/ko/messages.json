@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "라이트/다크 모드 전환"
   },
+  "welcomeButtonLabel": {
+    "message": "시작 페이지 열기"
+  },
   "unknownOrigin": {
     "message": "알 수 없음"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "제외된 웹사이트 관리가 관리자에 의해 꺼져 있습니다."
+  },
+  "exclusionsDisabledNote": {
+    "message": "관리자가 제외된 웹사이트를 사용 중지했으므로 아래 웹사이트는 계속 검사됩니다."
   },
   "exclusionsLoadError": {
     "message": "제외된 웹사이트를 불러올 수 없습니다. 이 페이지를 다시 열어 보세요."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "클릭하여 이 페이지 닫기"
+  },
+  "policyWarningTitle": {
+    "message": "이 사이트는 조직의 정책에 따라 차단되었습니다"
+  },
+  "managedBlocklistName": {
+    "message": "내 조직"
+  },
+  "lookalike": {
+    "message": "유사 도메인"
   }
 }

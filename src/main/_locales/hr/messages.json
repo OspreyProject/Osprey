@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Promijeni svijetli/tamni način"
   },
+  "welcomeButtonLabel": {
+    "message": "Otvori stranicu dobrodošlice"
+  },
   "unknownOrigin": {
     "message": "Nepoznato"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Upravljanje isključenim web-stranicama isključio je vaš administrator."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Administrator je isključio isključene web-stranice, pa se web-stranice u nastavku i dalje provjeravaju."
   },
   "exclusionsLoadError": {
     "message": "Nije moguće učitati vaše isključene web-stranice. Pokušajte ponovno otvoriti ovu stranicu."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Kliknite za zatvaranje ove stranice"
+  },
+  "policyWarningTitle": {
+    "message": "Ova je stranica blokirana pravilima vaše organizacije"
+  },
+  "managedBlocklistName": {
+    "message": "Vaša organizacija"
+  },
+  "lookalike": {
+    "message": "Slična domena"
   }
 }

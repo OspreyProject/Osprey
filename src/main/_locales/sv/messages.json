@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Växla ljust/mörkt läge"
   },
+  "welcomeButtonLabel": {
+    "message": "Öppna välkomstsidan"
+  },
   "unknownOrigin": {
     "message": "Okänd"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Hantering av undantagna webbplatser har inaktiverats av din administratör."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Din administratör har stängt av undantagna webbplatser, så webbplatserna nedan kontrolleras fortfarande."
   },
   "exclusionsLoadError": {
     "message": "Det gick inte att läsa in dina undantagna webbplatser. Försök att öppna den här sidan igen."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Klicka för att stänga den här sidan"
+  },
+  "policyWarningTitle": {
+    "message": "Den här webbplatsen blockeras av organisationens policy"
+  },
+  "managedBlocklistName": {
+    "message": "Din organisation"
+  },
+  "lookalike": {
+    "message": "Liknande domän"
   }
 }

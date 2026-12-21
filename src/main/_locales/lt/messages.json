@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Perjungti šviesų/tamsų režimą"
   },
+  "welcomeButtonLabel": {
+    "message": "Atidaryti pasveikinimo puslapį"
+  },
   "unknownOrigin": {
     "message": "Nežinoma"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Išskirtų svetainių valdymą išjungė jūsų administratorius."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Administratorius išjungė išskirtas svetaines, todėl toliau nurodytos svetainės vis dar tikrinamos."
   },
   "exclusionsLoadError": {
     "message": "Nepavyko įkelti jūsų išskirtų svetainių. Pabandykite iš naujo atidaryti šį puslapį."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Spustelėkite, kad uždarytumėte šį puslapį"
+  },
+  "policyWarningTitle": {
+    "message": "Ši svetainė užblokuota jūsų organizacijos politikos"
+  },
+  "managedBlocklistName": {
+    "message": "Jūsų organizacija"
+  },
+  "lookalike": {
+    "message": "Panašus domenas"
   }
 }

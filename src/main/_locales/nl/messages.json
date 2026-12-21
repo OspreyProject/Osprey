@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Lichte/donkere modus wisselen"
   },
+  "welcomeButtonLabel": {
+    "message": "Welkomstpagina openen"
+  },
   "unknownOrigin": {
     "message": "Onbekend"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Het beheer van uitgesloten websites is uitgeschakeld door je beheerder."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Je beheerder heeft uitgesloten websites uitgeschakeld, dus de websites hieronder worden nog steeds gecontroleerd."
   },
   "exclusionsLoadError": {
     "message": "Je uitgesloten websites konden niet worden geladen. Probeer deze pagina opnieuw te openen."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Klik om deze pagina te sluiten"
+  },
+  "policyWarningTitle": {
+    "message": "Deze site is geblokkeerd door het beleid van je organisatie"
+  },
+  "managedBlocklistName": {
+    "message": "Je organisatie"
+  },
+  "lookalike": {
+    "message": "Gelijkend domein"
   }
 }

@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Bytt lys/mørk modus"
   },
+  "welcomeButtonLabel": {
+    "message": "Åpne velkomstsiden"
+  },
   "unknownOrigin": {
     "message": "Ukjent"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Administrasjon av ekskluderte nettsteder er slått av av administratoren din."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Administratoren din har slått av ekskluderte nettsteder, så nettstedene nedenfor sjekkes fortsatt."
   },
   "exclusionsLoadError": {
     "message": "Kunne ikke laste inn de ekskluderte nettstedene dine. Prøv å åpne denne siden på nytt."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Klikk for å lukke denne siden"
+  },
+  "policyWarningTitle": {
+    "message": "Dette nettstedet er blokkert av organisasjonens retningslinjer"
+  },
+  "managedBlocklistName": {
+    "message": "Organisasjonen din"
+  },
+  "lookalike": {
+    "message": "Lignende domene"
   }
 }

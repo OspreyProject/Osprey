@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Skift lys/mørk tilstand"
   },
+  "welcomeButtonLabel": {
+    "message": "Åbn velkomstsiden"
+  },
   "unknownOrigin": {
     "message": "Ukendt"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Administration af udelukkede websteder er slået fra af din administrator."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Din administrator har slået udelukkede websteder fra, så webstederne nedenfor tjekkes stadig."
   },
   "exclusionsLoadError": {
     "message": "Dine udelukkede websteder kunne ikke indlæses. Prøv at åbne denne side igen."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Klik for at lukke denne side"
+  },
+  "policyWarningTitle": {
+    "message": "Dette websted er blokeret af din organisations politik"
+  },
+  "managedBlocklistName": {
+    "message": "Din organisation"
+  },
+  "lookalike": {
+    "message": "Lignende domæne"
   }
 }

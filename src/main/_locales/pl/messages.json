@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Przełącz tryb jasny/ciemny"
   },
+  "welcomeButtonLabel": {
+    "message": "Otwórz stronę powitalną"
+  },
   "unknownOrigin": {
     "message": "Nieznane"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Zarządzanie wykluczonymi stronami zostało wyłączone przez administratora."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Administrator wyłączył wykluczone strony, więc poniższe strony są nadal sprawdzane."
   },
   "exclusionsLoadError": {
     "message": "Nie udało się wczytać wykluczonych stron. Spróbuj ponownie otworzyć tę stronę."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Kliknij, aby zamknąć tę stronę"
+  },
+  "policyWarningTitle": {
+    "message": "Ta strona jest zablokowana przez zasady Twojej organizacji"
+  },
+  "managedBlocklistName": {
+    "message": "Twoja organizacja"
+  },
+  "lookalike": {
+    "message": "Podobna domena"
   }
 }

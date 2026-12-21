@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Переключить светлую/тёмную тему"
   },
+  "welcomeButtonLabel": {
+    "message": "Открыть страницу приветствия"
+  },
   "unknownOrigin": {
     "message": "Неизвестно"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Управление исключёнными сайтами отключено вашим администратором."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Администратор отключил исключённые сайты, поэтому сайты ниже по-прежнему проверяются."
   },
   "exclusionsLoadError": {
     "message": "Не удалось загрузить ваши исключённые сайты. Попробуйте снова открыть эту страницу."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Нажмите, чтобы закрыть эту страницу"
+  },
+  "policyWarningTitle": {
+    "message": "Этот сайт заблокирован политикой вашей организации"
+  },
+  "managedBlocklistName": {
+    "message": "Ваша организация"
+  },
+  "lookalike": {
+    "message": "Похожий домен"
   }
 }

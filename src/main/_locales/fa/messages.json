@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "تغییر حالت روشن/تاریک"
   },
+  "welcomeButtonLabel": {
+    "message": "باز کردن صفحه خوش‌آمدگویی"
+  },
   "unknownOrigin": {
     "message": "نامشخص"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "مدیریت وب‌سایت‌های مستثنا توسط مدیر شما غیرفعال شده است."
+  },
+  "exclusionsDisabledNote": {
+    "message": "مدیر شما وب‌سایت‌های مستثنا را خاموش کرده است، بنابراین وب‌سایت‌های زیر همچنان بررسی می‌شوند."
   },
   "exclusionsLoadError": {
     "message": "بارگیری وب‌سایت‌های مستثنای شما ممکن نشد. این صفحه را دوباره باز کنید."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "برای بستن این صفحه کلیک کنید"
+  },
+  "policyWarningTitle": {
+    "message": "این سایت طبق خط‌مشی سازمان شما مسدود شده است"
+  },
+  "managedBlocklistName": {
+    "message": "سازمان شما"
+  },
+  "lookalike": {
+    "message": "دامنه مشابه"
   }
 }

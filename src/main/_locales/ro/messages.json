@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Comută modul luminos/întunecat"
   },
+  "welcomeButtonLabel": {
+    "message": "Deschide pagina de bun venit"
+  },
   "unknownOrigin": {
     "message": "Necunoscut"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Gestionarea site-urilor web excluse a fost dezactivată de administratorul tău."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Administratorul tău a dezactivat site-urile web excluse, așa că site-urile web de mai jos sunt încă verificate."
   },
   "exclusionsLoadError": {
     "message": "Site-urile web excluse nu au putut fi încărcate. Încearcă să redeschizi această pagină."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Faceți clic pentru a închide această pagină"
+  },
+  "policyWarningTitle": {
+    "message": "Acest site este blocat de politica organizației tale"
+  },
+  "managedBlocklistName": {
+    "message": "Organizația ta"
+  },
+  "lookalike": {
+    "message": "Domeniu asemănător"
   }
 }

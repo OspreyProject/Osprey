@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Canvia el mode clar/fosc"
   },
+  "welcomeButtonLabel": {
+    "message": "Obre la pàgina de benvinguda"
+  },
   "unknownOrigin": {
     "message": "Desconegut"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "La gestió dels llocs web exclosos està desactivada per l'administrador."
+  },
+  "exclusionsDisabledNote": {
+    "message": "L'administrador ha desactivat els llocs web exclosos, de manera que els llocs web següents encara es comproven."
   },
   "exclusionsLoadError": {
     "message": "No s'han pogut carregar els llocs web exclosos. Prova de tornar a obrir aquesta pàgina."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Feu clic per tancar aquesta pàgina"
+  },
+  "policyWarningTitle": {
+    "message": "Aquest lloc està bloquejat per la política de la vostra organització"
+  },
+  "managedBlocklistName": {
+    "message": "La vostra organització"
+  },
+  "lookalike": {
+    "message": "Domini semblant"
   }
 }

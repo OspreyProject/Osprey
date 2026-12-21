@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Açık/koyu modu değiştir"
   },
+  "welcomeButtonLabel": {
+    "message": "Karşılama sayfasını aç"
+  },
   "unknownOrigin": {
     "message": "Bilinmiyor"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "Hariç tutulan web sitelerini yönetme, yöneticiniz tarafından kapatıldı."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Yöneticiniz hariç tutulan web sitelerini kapattı, bu nedenle aşağıdaki web siteleri hâlâ denetleniyor."
   },
   "exclusionsLoadError": {
     "message": "Hariç tutulan web siteleriniz yüklenemedi. Bu sayfayı yeniden açmayı deneyin."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Bu sayfayı kapatmak için tıklayın"
+  },
+  "policyWarningTitle": {
+    "message": "Bu site, kuruluşunuzun politikası tarafından engellendi"
+  },
+  "managedBlocklistName": {
+    "message": "Kuruluşunuz"
+  },
+  "lookalike": {
+    "message": "Benzer alan adı"
   }
 }

@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "ライト/ダークモードを切り替え"
   },
+  "welcomeButtonLabel": {
+    "message": "ようこそページを開く"
+  },
   "unknownOrigin": {
     "message": "不明"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "除外したウェブサイトの管理は管理者によって無効にされています。"
+  },
+  "exclusionsDisabledNote": {
+    "message": "管理者が除外したウェブサイトを無効にしているため、以下のウェブサイトは引き続きチェックされます。"
   },
   "exclusionsLoadError": {
     "message": "除外したウェブサイトを読み込めませんでした。このページを開き直してください。"
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "クリックしてこのページを閉じる"
+  },
+  "policyWarningTitle": {
+    "message": "このサイトは組織のポリシーによってブロックされています"
+  },
+  "managedBlocklistName": {
+    "message": "あなたの組織"
+  },
+  "lookalike": {
+    "message": "類似ドメイン"
   }
 }

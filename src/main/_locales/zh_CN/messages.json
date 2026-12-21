@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "切换浅色/深色模式"
   },
+  "welcomeButtonLabel": {
+    "message": "打开欢迎页面"
+  },
   "unknownOrigin": {
     "message": "未知"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "已排除网站的管理已被你的管理员关闭。"
+  },
+  "exclusionsDisabledNote": {
+    "message": "你的管理员已关闭已排除的网站，因此下面的网站仍会被检查。"
   },
   "exclusionsLoadError": {
     "message": "无法加载你已排除的网站。请尝试重新打开此页面。"
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "点击关闭此页面"
+  },
+  "policyWarningTitle": {
+    "message": "此网站已被你的组织策略拦截"
+  },
+  "managedBlocklistName": {
+    "message": "你的组织"
+  },
+  "lookalike": {
+    "message": "相似域名"
   }
 }

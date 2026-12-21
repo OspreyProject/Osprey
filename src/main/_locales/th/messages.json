@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "สลับโหมดสว่าง/มืด"
   },
+  "welcomeButtonLabel": {
+    "message": "เปิดหน้าต้อนรับ"
+  },
   "unknownOrigin": {
     "message": "ไม่ทราบ"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "การจัดการเว็บไซต์ที่ยกเว้นถูกปิดโดยผู้ดูแลระบบของคุณ"
+  },
+  "exclusionsDisabledNote": {
+    "message": "ผู้ดูแลระบบปิดเว็บไซต์ที่ยกเว้นไว้ เว็บไซต์ด้านล่างจึงยังคงถูกตรวจสอบ"
   },
   "exclusionsLoadError": {
     "message": "ไม่สามารถโหลดเว็บไซต์ที่ยกเว้นของคุณได้ ลองเปิดหน้านี้อีกครั้ง"
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "คลิกเพื่อปิดหน้านี้"
+  },
+  "policyWarningTitle": {
+    "message": "เว็บไซต์นี้ถูกบล็อกตามนโยบายขององค์กรของคุณ"
+  },
+  "managedBlocklistName": {
+    "message": "องค์กรของคุณ"
+  },
+  "lookalike": {
+    "message": "โดเมนที่คล้ายกัน"
   }
 }

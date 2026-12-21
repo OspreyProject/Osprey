@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "切換淺色/深色模式"
   },
+  "welcomeButtonLabel": {
+    "message": "開啟歡迎頁面"
+  },
   "unknownOrigin": {
     "message": "未知"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "已排除網站的管理已被你的管理員關閉。"
+  },
+  "exclusionsDisabledNote": {
+    "message": "你的管理員已關閉已排除的網站，因此下方的網站仍會受到檢查。"
   },
   "exclusionsLoadError": {
     "message": "無法載入你已排除的網站。請嘗試重新開啟此頁面。"
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "點選以關閉此頁面"
+  },
+  "policyWarningTitle": {
+    "message": "此網站已被你的組織政策封鎖"
+  },
+  "managedBlocklistName": {
+    "message": "你的組織"
+  },
+  "lookalike": {
+    "message": "相似網域"
   }
 }

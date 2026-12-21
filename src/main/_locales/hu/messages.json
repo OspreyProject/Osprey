@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Világos/sötét mód váltása"
   },
+  "welcomeButtonLabel": {
+    "message": "Az üdvözlőoldal megnyitása"
+  },
   "unknownOrigin": {
     "message": "Ismeretlen"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "A kizárt webhelyek kezelését a rendszergazdád kikapcsolta."
+  },
+  "exclusionsDisabledNote": {
+    "message": "A rendszergazdád kikapcsolta a kizárt webhelyeket, ezért az alábbi webhelyek továbbra is ellenőrzésre kerülnek."
   },
   "exclusionsLoadError": {
     "message": "Nem sikerült betölteni a kizárt webhelyeidet. Próbáld meg újra megnyitni ezt az oldalt."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Kattintson az oldal bezárásához"
+  },
+  "policyWarningTitle": {
+    "message": "Ezt a webhelyet a szervezeted házirendje letiltotta"
+  },
+  "managedBlocklistName": {
+    "message": "A szervezeted"
+  },
+  "lookalike": {
+    "message": "Hasonló domain"
   }
 }

@@ -100,6 +100,15 @@ test('every locale names its own language tag', () => {
     }
 });
 
+test('every locale translates every English message', () => {
+    const english = Object.keys(readMessages('en'));
+
+    for (const locale of locales) {
+        const messages = readMessages(locale);
+        assert.deepEqual(english.filter(key => !messages[key]?.message), [], locale);
+    }
+});
+
 test('English warning reasons use sentence case', () => {
     const english = readMessages('en');
     // The reasons the warning page shows (lang-util.js result keys), keeping the DNS acronym.

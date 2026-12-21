@@ -231,6 +231,9 @@
   "themeToggleLabel": {
     "message": "Attiva/disattiva modalità chiara/scura"
   },
+  "welcomeButtonLabel": {
+    "message": "Apri la pagina di benvenuto"
+  },
   "unknownOrigin": {
     "message": "Sconosciuto"
   },
@@ -293,6 +296,9 @@
   },
   "exclusionsLockedNote": {
     "message": "La gestione dei siti web esclusi è stata disattivata dal tuo amministratore."
+  },
+  "exclusionsDisabledNote": {
+    "message": "Il tuo amministratore ha disattivato i siti web esclusi, quindi i siti web seguenti vengono ancora controllati."
   },
   "exclusionsLoadError": {
     "message": "Impossibile caricare i tuoi siti web esclusi. Prova a riaprire questa pagina."
@@ -404,5 +410,14 @@
   },
   "welcomeDoneButton": {
     "message": "Fai clic per chiudere questa pagina"
+  },
+  "policyWarningTitle": {
+    "message": "Questo sito è bloccato dai criteri della tua organizzazione"
+  },
+  "managedBlocklistName": {
+    "message": "La tua organizzazione"
+  },
+  "lookalike": {
+    "message": "Dominio simile"
   }
 }
