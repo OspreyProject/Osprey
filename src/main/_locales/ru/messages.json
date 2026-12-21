@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "Не удалось сохранить."
   },
+  "toastDismissLabel": {
+    "message": "Закрыть"
+  },
   "toastDefaultProvidersRestored": {
     "message": "Поставщики защиты восстановлены."
   },

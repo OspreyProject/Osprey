@@ -590,13 +590,13 @@ test('toast falls back to the document element when there is no body', () => {
     assert.equal(container.parentNode, document.documentElement);
 });
 
-test('toast shows success and error messages, then hides them after five seconds', () => {
+test('toast shows success and error messages, and hides a success after five seconds', () => {
     const {toast, container, runFrames, timers} = createToast();
     toast.show('Saved');
     toast.show('Broken', true);
 
     const cards = container.children;
-    assert.deepEqual(cards.map(card => card.textContent), ['Saved', 'Broken']);
+    assert.deepEqual(cards.map(card => card.querySelector('.toast-message').textContent), ['Saved', 'Broken']);
     assert.ok(cards[0].classList.contains('toast-success'));
     assert.ok(cards[1].classList.contains('toast-error'));
     assert.ok(!cards[0].classList.contains('toast-visible'));
@@ -606,11 +606,48 @@ test('toast shows success and error messages, then hides them after five seconds
     assert.ok(cards[0].classList.contains('toast-visible'));
     assert.ok(cards[1].classList.contains('toast-visible'));
 
+    // Only the success has a timer; the error stays.
+    assert.equal(timers.size, 1);
     const [first] = timers.values();
     assert.equal(first.delay, 5000);
     first.callback();
     assert.ok(!cards[0].classList.contains('toast-visible'));
     assert.ok(cards[1].classList.contains('toast-visible'));
+});
+
+test('an error toast stays until it is dismissed, with a close button keyboards can reach', () => {
+    const {toast, container, runFrames, timers} = createToast();
+    toast.show('Failed to save', true);
+    runFrames();
+    const [card] = container.children;
+
+    // No timer hides it; it is still showing after any amount of time.
+    assert.equal(timers.size, 0);
+    assert.ok(card.classList.contains('toast-visible'));
+    assert.equal(card.querySelector('.toast-message').textContent, 'Failed to save');
+
+    const close = card.querySelector('button.toast-close');
+    assert.ok(close);
+    assert.equal(close.getAttribute('type'), 'button');
+    assert.equal(close.getAttribute('aria-label'), 'TOAST_DISMISS_LABEL');
+    close.click();
+    assert.ok(!card.classList.contains('toast-visible'));
+
+    // A success toast in the same slot has no close button and keeps its five-second timer.
+    toast.show('Saved');
+    assert.equal(card.querySelector('button.toast-close'), null);
+    assert.equal(card.querySelector('.toast-message').textContent, 'Saved');
+    assert.deepEqual([...timers.values()].map(timer => timer.delay), [5000]);
+});
+
+test('a later success clears error toasts it supersedes', () => {
+    const {toast, container, runFrames} = createToast();
+    toast.show('Failed to save', true);
+    toast.show('Saved');
+    runFrames();
+    const [error, success] = container.children;
+    assert.ok(!error.classList.contains('toast-visible'));
+    assert.ok(success.classList.contains('toast-visible'));
 });
 
 test('toast does not reveal a card that was dismissed before its animation frame', () => {

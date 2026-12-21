@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "저장하지 못했습니다."
   },
+  "toastDismissLabel": {
+    "message": "닫기"
+  },
   "toastDefaultProvidersRestored": {
     "message": "보호 공급자가 복원되었습니다."
   },

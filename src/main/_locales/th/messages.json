@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "บันทึกไม่สำเร็จ"
   },
+  "toastDismissLabel": {
+    "message": "ปิด"
+  },
   "toastDefaultProvidersRestored": {
     "message": "กู้คืนผู้ให้บริการป้องกันแล้ว"
   },

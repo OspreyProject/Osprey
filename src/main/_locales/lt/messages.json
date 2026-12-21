@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "Nepavyko įrašyti."
   },
+  "toastDismissLabel": {
+    "message": "Uždaryti"
+  },
   "toastDefaultProvidersRestored": {
     "message": "Apsaugos tiekėjai atkurti."
   },

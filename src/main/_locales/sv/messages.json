@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "Det gick inte att spara."
   },
+  "toastDismissLabel": {
+    "message": "Stäng"
+  },
   "toastDefaultProvidersRestored": {
     "message": "Skyddsleverantörer återställda."
   },

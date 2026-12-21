@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "Nie udało się zapisać."
   },
+  "toastDismissLabel": {
+    "message": "Zamknij"
+  },
   "toastDefaultProvidersRestored": {
     "message": "Przywrócono dostawców ochrony."
   },

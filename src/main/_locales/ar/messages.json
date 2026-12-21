@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "فشل الحفظ."
   },
+  "toastDismissLabel": {
+    "message": "إغلاق"
+  },
   "toastDefaultProvidersRestored": {
     "message": "تمت استعادة مزوّدي الحماية."
   },

@@ -131,6 +131,7 @@
         GET_API_KEY: 'getApiKey',
         TOAST_SAVED: 'toastSaved',
         TOAST_FAILED_TO_SAVE: 'toastFailedToSave',
+        TOAST_DISMISS_LABEL: 'toastDismissLabel',
         TOAST_DEFAULT_PROVIDERS_RESTORED: 'toastDefaultProvidersRestored',
         TOAST_ALL_SETTINGS_RESTORED: 'toastAllSettingsRestored',
         TOAST_SAVE_API_KEY_FIRST: 'toastSaveApiKeyFirst',

@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "Η αποθήκευση απέτυχε."
   },
+  "toastDismissLabel": {
+    "message": "Παράβλεψη"
+  },
   "toastDefaultProvidersRestored": {
     "message": "Οι πάροχοι προστασίας αποκαταστάθηκαν."
   },

@@ -28,6 +28,7 @@ globalThis.OspreyToast = (() => {
     const timers = new Int32Array(maxToasts);
     const sequenceIds = new Float64Array(maxToasts);
     const activeStates = new Uint8Array(maxToasts);
+    const errorStates = new Uint8Array(maxToasts);
     let sequenceCounter = 0;
 
     function getContainer() {
@@ -122,8 +123,30 @@ globalThis.OspreyToast = (() => {
 
         sequenceIds[targetIndex] = ++sequenceCounter;
         activeStates[targetIndex] = 1;
+        errorStates[targetIndex] = isError ? 1 : 0;
 
-        card.textContent = message;
+        // An error stays until the person dismisses it, so it gets a close button a keyboard can
+        // reach; clicking anywhere on a card still dismisses it too.
+        const text = formHelpers.createElement('span', {className: 'toast-message', textContent: message});
+
+        if (isError) {
+            card.replaceChildren(text, formHelpers.createElement('button', {
+                className: 'toast-close',
+                ariaLabel: LangUtil.TOAST_DISMISS_LABEL,
+                attributes: {type: 'button'},
+                textContent: '\u00D7',
+            }));
+        } else {
+            card.replaceChildren(text);
+
+            // A success means the latest action worked, so an earlier failure no longer applies.
+            for (let i = 0; i < maxToasts; i++) {
+                if (i !== targetIndex && activeStates[i] === 1 && errorStates[i] === 1) {
+                    dismiss(i);
+                }
+            }
+        }
+
         card.className = `toast-notification ${isError ? 'toast-error' : 'toast-success'}`;
         card.style.display = '';
         card.style.pointerEvents = 'auto';
@@ -136,7 +159,9 @@ globalThis.OspreyToast = (() => {
             });
         });
 
-        timers[targetIndex] = globalThis.setTimeout(() => dismiss(targetIndex), durationMs);
+        if (!isError) {
+            timers[targetIndex] = globalThis.setTimeout(() => dismiss(targetIndex), durationMs);
+        }
     }
 
     // Screen readers ignore live regions inserted together with their content, so create it up front.

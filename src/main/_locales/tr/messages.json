@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "Kaydedilemedi."
   },
+  "toastDismissLabel": {
+    "message": "Kapat"
+  },
   "toastDefaultProvidersRestored": {
     "message": "Koruma sağlayıcıları geri yüklendi."
   },

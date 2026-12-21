@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "Kunne ikke lagre."
   },
+  "toastDismissLabel": {
+    "message": "Lukk"
+  },
   "toastDefaultProvidersRestored": {
     "message": "Beskyttelsesleverandører gjenopprettet."
   },

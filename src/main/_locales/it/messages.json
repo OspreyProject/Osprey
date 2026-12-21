@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "Salvataggio non riuscito."
   },
+  "toastDismissLabel": {
+    "message": "Ignora"
+  },
   "toastDefaultProvidersRestored": {
     "message": "Fornitori di protezione ripristinati."
   },

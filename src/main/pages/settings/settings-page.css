@@ -637,9 +637,11 @@ html, body {
 /* --------------------------------------------------
    Toast notifications
 -------------------------------------------------- */
+/* Below the 64px header, so a toast never covers its help and theme buttons; error toasts stay
+   until dismissed. */
 .toast-container {
     position: fixed;
-    top: 16px;
+    top: 76px;
     inset-inline-end: 16px;
     z-index: 9999;
     display: flex;
@@ -684,6 +686,36 @@ html[dir="rtl"] .toast-notification:not(.toast-visible) {
     background-color: var(--toast-error-bg);
     color: var(--toast-error-text);
     border: 1px solid var(--toast-error-border);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-inline-end: 6px;
+}
+
+/* Error toasts stay until dismissed, so they carry their own close button (24px target). */
+.toast-close {
+    flex-shrink: 0;
+    min-width: 24px;
+    min-height: 24px;
+    margin-block: -3px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.125rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.toast-close:hover {
+    background-color: var(--toast-error-border);
+}
+
+.toast-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
 }
 
 /* --------------------------------------------------

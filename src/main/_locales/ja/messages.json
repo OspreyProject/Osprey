@@ -226,6 +226,9 @@
   "toastFailedToSave": {
     "message": "保存に失敗しました。"
   },
+  "toastDismissLabel": {
+    "message": "閉じる"
+  },
   "toastDefaultProvidersRestored": {
     "message": "保護プロバイダーを復元しました。"
   },
