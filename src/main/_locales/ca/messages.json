@@ -409,7 +409,7 @@
     "message": "Exemple de la pàgina d'avís"
   },
   "welcomeDoneButton": {
-    "message": "Feu clic per tancar aquesta pàgina"
+    "message": "Tanca"
   },
   "policyWarningTitle": {
     "message": "Aquest lloc està bloquejat per la política de la vostra organització"

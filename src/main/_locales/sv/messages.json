@@ -409,7 +409,7 @@
     "message": "Exempel på varningssidan"
   },
   "welcomeDoneButton": {
-    "message": "Klicka för att stänga den här sidan"
+    "message": "Stäng"
   },
   "policyWarningTitle": {
     "message": "Den här webbplatsen blockeras av organisationens policy"

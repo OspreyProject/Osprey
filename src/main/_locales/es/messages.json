@@ -409,7 +409,7 @@
     "message": "Ejemplo de la página de aviso"
   },
   "welcomeDoneButton": {
-    "message": "Haga clic para cerrar esta página"
+    "message": "Cerrar"
   },
   "policyWarningTitle": {
     "message": "Este sitio está bloqueado por la política de tu organización"

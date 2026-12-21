@@ -409,7 +409,7 @@
     "message": "警告頁面範例"
   },
   "welcomeDoneButton": {
-    "message": "點選以關閉此頁面"
+    "message": "關閉"
   },
   "policyWarningTitle": {
     "message": "此網站已被你的組織政策封鎖"

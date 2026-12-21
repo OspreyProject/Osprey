@@ -409,7 +409,7 @@
     "message": "Exemple de la page d'avertissement"
   },
   "welcomeDoneButton": {
-    "message": "Cliquez pour fermer cette page"
+    "message": "Fermer"
   },
   "policyWarningTitle": {
     "message": "Ce site est bloqué par la politique de votre organisation"

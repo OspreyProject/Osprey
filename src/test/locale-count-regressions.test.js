@@ -120,6 +120,10 @@ test('English warning reasons use sentence case', () => {
     }
 });
 
+test('the welcome page closes with a plain verb', () => {
+    assert.equal(readMessages('en').welcomeDoneButton.message, 'Close');
+});
+
 test('every locale fills both provider-count numbers exactly once', async () => {
     for (const locale of locales) {
         const text = await renderPopupCount(locale, 3, 20);

@@ -409,7 +409,7 @@
     "message": "警告ページの例"
   },
   "welcomeDoneButton": {
-    "message": "クリックしてこのページを閉じる"
+    "message": "閉じる"
   },
   "policyWarningTitle": {
     "message": "このサイトは組織のポリシーによってブロックされています"

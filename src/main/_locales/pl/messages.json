@@ -409,7 +409,7 @@
     "message": "Przykład strony z ostrzeżeniem"
   },
   "welcomeDoneButton": {
-    "message": "Kliknij, aby zamknąć tę stronę"
+    "message": "Zamknij"
   },
   "policyWarningTitle": {
     "message": "Ta strona jest zablokowana przez zasady Twojej organizacji"

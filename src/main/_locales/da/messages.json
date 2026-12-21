@@ -409,7 +409,7 @@
     "message": "Eksempel på advarselssiden"
   },
   "welcomeDoneButton": {
-    "message": "Klik for at lukke denne side"
+    "message": "Luk"
   },
   "policyWarningTitle": {
     "message": "Dette websted er blokeret af din organisations politik"

@@ -409,7 +409,7 @@
     "message": "ตัวอย่างหน้าคำเตือน"
   },
   "welcomeDoneButton": {
-    "message": "คลิกเพื่อปิดหน้านี้"
+    "message": "ปิด"
   },
   "policyWarningTitle": {
     "message": "เว็บไซต์นี้ถูกบล็อกตามนโยบายขององค์กรของคุณ"

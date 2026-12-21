@@ -409,7 +409,7 @@
     "message": "警告页面示例"
   },
   "welcomeDoneButton": {
-    "message": "点击关闭此页面"
+    "message": "关闭"
   },
   "policyWarningTitle": {
     "message": "此网站已被你的组织策略拦截"
