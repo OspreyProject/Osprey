@@ -317,10 +317,12 @@ html[dir="rtl"] #url {
 /* --------------------------------------------------
    Buttons
 -------------------------------------------------- */
+/* Back to safety first, with the bypass below it rather than beside it. */
 .button-row {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
-    flex-wrap: wrap;
     margin-top: 22px;
 }
 
@@ -363,6 +365,21 @@ html[dir="rtl"] #url {
 
 .secondary-btn:active {
     background-color: var(--accent-faint-strong);
+}
+
+/* Continue anyway is the rare, costly choice here, so it is the quietest action: grey underlined
+   text, with no fill or border to make it look like a second option of equal weight. */
+.quiet-btn {
+    background-color: transparent;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 6px 2px;
+    cursor: pointer;
+}
+
+.quiet-btn:hover {
+    color: var(--text);
 }
 
 /* --------------------------------------------------
@@ -431,7 +448,10 @@ html[dir="rtl"] #url {
         text-align: center;
     }
 
-    .button-row,
+    .button-row {
+        align-items: center;
+    }
+
     .allow-confirm-actions {
         justify-content: center;
     }
@@ -443,11 +463,16 @@ html[dir="rtl"] #url {
         padding-right: 14px;
     }
 
+    /* Only the safe action fills the width; Continue anyway stays a short text button. */
     .button-row {
-        flex-direction: column;
+        align-items: stretch;
     }
 
-    .action-btn {
+    .quiet-btn {
+        align-self: center;
+    }
+
+    .allow-confirm-actions .action-btn {
         width: 100%;
     }
 }
