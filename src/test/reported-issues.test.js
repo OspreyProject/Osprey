@@ -674,6 +674,10 @@ test('warning support link omits sensitive fields and approval watch resumes thr
             appendChild(child) {
                 this.children.push(child);
             },
+            replaceChildren(...nodes) {
+                this.children = nodes;
+                this.textContent = nodes.map(node => node.textContent).join('');
+            },
             listeners,
         };
     };

@@ -710,7 +710,50 @@ globalThis.WarningSingleton = globalThis.WarningSingleton || (() => {
 
     function showContext(context) {
         setTextContent(domElements.reason, context.resultText);
-        setTextContent(domElements.url, context.blockedUrl || LangUtil.URL_UNAVAILABLE);
+        showBlockedUrl(context.blockedUrl);
+    }
+
+    /**
+     * Shows the blocked address with its hostname in bold, so a look-alike such as
+     * "paypa1-account-verify.com" stands out from the path and any user name before an "@".
+     * The whole hostname is bolded rather than a guessed registrable domain: without a public
+     * suffix list, "evil.github.io" would wrongly highlight "github.io".
+     *
+     * @param {string} blockedUrl The normalized http(s) address, or an empty string.
+     */
+    function showBlockedUrl(blockedUrl) {
+        const element = domElements.url;
+
+        if (!element || element.textContent === (blockedUrl || LangUtil.URL_UNAVAILABLE)) {
+            return;
+        }
+
+        if (!blockedUrl) {
+            element.textContent = LangUtil.URL_UNAVAILABLE;
+            return;
+        }
+
+        // blockedUrl is URL.toString() output, so the hostname follows "scheme://" and the last
+        // "@" of the authority (an "@" inside the user name part is percent-encoded).
+        const {protocol, hostname} = new URL(blockedUrl);
+        const authorityStart = protocol.length + 2;
+        const authority = blockedUrl.slice(authorityStart).split(/[/?#]/, 1)[0];
+        const hostStart = authorityStart + authority.lastIndexOf('@') + 1;
+        const hostEnd = hostStart + hostname.length;
+
+        /* c8 ignore next 4 -- URL.toString() always writes the hostname at that position */
+        if (blockedUrl.slice(hostStart, hostEnd) !== hostname) {
+            element.textContent = blockedUrl;
+            return;
+        }
+
+        const host = document.createElement('strong');
+        host.textContent = hostname;
+        element.replaceChildren(
+            document.createTextNode(blockedUrl.slice(0, hostStart)),
+            host,
+            document.createTextNode(blockedUrl.slice(hostEnd)),
+        );
     }
 
     function syncActionVisibility() {

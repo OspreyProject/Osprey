@@ -93,6 +93,11 @@ const makeElement = (tagName = 'div') => {
             this.children.push(child);
             return child;
         },
+        // Like the DOM: the element's text becomes the joined text of its new nodes.
+        replaceChildren(...nodes) {
+            text = nodes.map(node => node.textContent).join('');
+            this.children = nodes;
+        },
         fire: (name, event) => Promise.all((listeners.get(name) || []).map(fn => fn(event))),
         listeners,
         focusCount: 0,
@@ -1207,6 +1212,36 @@ test('warning page adopts the authoritative blocked URL from the background', as
 
     await fixture.click('backButton');
     assert.equal(fixture.sent[0].blockedUrl, 'https://bad.example/real?next=/');
+});
+
+test('warning page sets the blocked hostname apart from the rest of the address', async () => {
+    const parts = element => element.children.map(node => [node.tagName ?? '#text', node.textContent]);
+
+    const fixture = loadWarning({blockedUrl: 'https://secure-login.paypa1-account-verify.com/signin'});
+    await settle();
+    const url = fixture.get('url');
+    assert.equal(url.textContent, 'https://secure-login.paypa1-account-verify.com/signin');
+    assert.deepEqual(parts(url), [
+        ['#text', 'https://'],
+        ['strong', 'secure-login.paypa1-account-verify.com'],
+        ['#text', '/signin'],
+    ]);
+
+    // A look-alike in the user name part is not the host; the port stays plain.
+    fixture.pong({known: true, blockedUrl: 'https://bank.example@evil.example:8443/x?y=1'});
+    assert.deepEqual(parts(url), [
+        ['#text', 'https://bank.example@'],
+        ['strong', 'evil.example'],
+        ['#text', ':8443/x?y=1'],
+    ]);
+
+    fixture.pong({known: true, blockedUrl: 'http://[2001:db8::1]/'});
+    assert.deepEqual(parts(url), [['#text', 'http://'], ['strong', '[2001:db8::1]'], ['#text', '/']]);
+
+    const unavailable = loadWarning({blockedUrl: null});
+    await settle();
+    assert.equal(unavailable.get('url').textContent, 'URL_UNAVAILABLE');
+    assert.deepEqual(unavailable.get('url').children, []);
 });
 
 test('warning page switches its primary provider when the background reports a different one', async () => {

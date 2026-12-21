@@ -231,6 +231,11 @@ html[dir="rtl"] #url {
     text-align: right;
 }
 
+/* The hostname is bolded so a look-alike domain stands out from the path. */
+#url strong {
+    font-weight: 700;
+}
+
 .provider-detail {
     display: flex;
     align-items: center;
