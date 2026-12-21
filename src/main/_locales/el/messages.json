@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Εφαρμογή"
   },
-  "officialPartnerTitle": {
-    "message": "Επίσημος συνεργάτης"
+  "indicatorPartner": {
+    "message": "Επίσημος συνεργάτης του Osprey."
   },
-  "indicatorIpProtected": {
-    "message": "Η διεύθυνση IP προστατεύεται"
+  "indicatorIpHidden": {
+    "message": "Ελέγχεται μέσω του διακομιστή του Osprey, ώστε ο πάροχος να μη βλέπει τη διεύθυνση IP σας."
   },
   "showApiKey": {
     "message": "Εμφάνιση κλειδιού API"

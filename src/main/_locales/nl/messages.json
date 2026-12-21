@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Toepassen"
   },
-  "officialPartnerTitle": {
-    "message": "Officiële partner"
+  "indicatorPartner": {
+    "message": "Officiële partner van Osprey."
   },
-  "indicatorIpProtected": {
-    "message": "IP-adres beschermd"
+  "indicatorIpHidden": {
+    "message": "Gecontroleerd via de server van Osprey, dus de provider ziet je IP-adres niet."
   },
   "showApiKey": {
     "message": "API-sleutel tonen"

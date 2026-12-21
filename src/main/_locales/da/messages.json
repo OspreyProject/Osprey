@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Anvend"
   },
-  "officialPartnerTitle": {
-    "message": "Officiel partner"
+  "indicatorPartner": {
+    "message": "Officiel Osprey-partner."
   },
-  "indicatorIpProtected": {
-    "message": "IP-adresse beskyttet"
+  "indicatorIpHidden": {
+    "message": "Tjekkes via Ospreys server, så udbyderen ikke ser din IP-adresse."
   },
   "showApiKey": {
     "message": "Vis API-nøgle"

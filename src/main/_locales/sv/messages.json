@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Tillämpa"
   },
-  "officialPartnerTitle": {
-    "message": "Officiell partner"
+  "indicatorPartner": {
+    "message": "Officiell Osprey-partner."
   },
-  "indicatorIpProtected": {
-    "message": "IP-adress skyddad"
+  "indicatorIpHidden": {
+    "message": "Kontrolleras via Ospreys server, så leverantören ser inte din IP-adress."
   },
   "showApiKey": {
     "message": "Visa API-nyckel"

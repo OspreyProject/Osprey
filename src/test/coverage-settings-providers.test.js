@@ -584,8 +584,11 @@ test('built-in card renders header, indicators, website link, and bypass control
     assert.equal(logo.alt, 'providerLogoAlt:Alpha Shield');
     assert.equal(logo.getAttribute('referrerpolicy'), 'no-referrer');
     assert.equal(header.querySelector('.provider-name').textContent, 'Alpha Shield');
-    assert.equal(header.querySelector('.proxy-badge').getAttribute('aria-label'), 'INDICATOR_IP_PROTECTED');
-    assert.equal(header.querySelector('.partner-badge').getAttribute('data-tooltip'), 'OFFICIAL_PARTNER_TITLE');
+    // Each badge's name and tooltip say what it means, in the same words as the list's legend.
+    for (const [selector, text] of [['.proxy-badge', 'INDICATOR_IP_HIDDEN'], ['.partner-badge', 'INDICATOR_PARTNER']]) {
+        assert.equal(header.querySelector(selector).getAttribute('aria-label'), text);
+        assert.equal(header.querySelector(selector).getAttribute('data-tooltip'), text);
+    }
     assert.ok(toggle.classList.contains('on'));
     assert.equal(toggle.getAttribute('aria-checked'), 'true');
     assert.equal(toggle.getAttribute('aria-label'), 'Alpha Shield');
@@ -1319,6 +1322,29 @@ test('the provider list explains the blocking threshold under its label', () => 
     assert.deepEqual(section.children.slice(0, 2).map(child => [child.classList.contains('section-label'), child.textContent]),
         [[true, 'PROVIDERS_SECTION'], [false, 'PROVIDERS_THRESHOLD_NOTE']]);
     assert.ok(section.children[1].classList.contains('section-description'));
+});
+
+test('the provider list explains its badges in a visible legend, for the badges its cards show', () => {
+    const legendOf = definitions => {
+        const {list, container} = createListFixture({definitions});
+        list.render({providers: {}, app: {}}, {effectiveState: {app: {}}});
+        const legend = container.querySelector('.badge-legend');
+        return legend && legend.children.map(item => {
+            const icon = item.children[0];
+            return [['proxy-badge', 'partner-badge'].find(name => icon.classList.contains(name)),
+                icon.getAttribute('aria-hidden'), item.children[1].textContent];
+        });
+    };
+
+    // Without hovering or focusing a badge, the list says what the shield and the star mean.
+    assert.deepEqual(legendOf([builtIn({tags: ['proxy', 'partner']}), direct()]), [
+        ['proxy-badge', 'true', 'INDICATOR_IP_HIDDEN'],
+        ['partner-badge', 'true', 'INDICATOR_PARTNER'],
+    ]);
+    // A badge no card shows is not explained.
+    assert.deepEqual(legendOf([builtIn({tags: ['proxy']}), direct({tags: ['proxy']})]),
+        [['proxy-badge', 'true', 'INDICATOR_IP_HIDDEN']]);
+    assert.equal(legendOf([builtIn({tags: 'proxy'}), direct()]), null);
 });
 
 test('render marks providers locked under disable-all and without provider state', () => {

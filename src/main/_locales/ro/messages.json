@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Aplică"
   },
-  "officialPartnerTitle": {
-    "message": "Partener oficial"
+  "indicatorPartner": {
+    "message": "Partener oficial Osprey."
   },
-  "indicatorIpProtected": {
-    "message": "Adresă IP protejată"
+  "indicatorIpHidden": {
+    "message": "Verificat prin serverul Osprey, așa că furnizorul nu îți vede adresa IP."
   },
   "showApiKey": {
     "message": "Afișează cheia API"

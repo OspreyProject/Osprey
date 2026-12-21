@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Anwenden"
   },
-  "officialPartnerTitle": {
-    "message": "Offizieller Partner"
+  "indicatorPartner": {
+    "message": "Offizieller Osprey-Partner."
   },
-  "indicatorIpProtected": {
-    "message": "IP-Adresse geschützt"
+  "indicatorIpHidden": {
+    "message": "Wird über den Osprey-Server geprüft, sodass der Anbieter Ihre IP-Adresse nicht sieht."
   },
   "showApiKey": {
     "message": "API-Schlüssel anzeigen"

@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Uygula"
   },
-  "officialPartnerTitle": {
-    "message": "Resmi ortak"
+  "indicatorPartner": {
+    "message": "Resmi Osprey ortağı."
   },
-  "indicatorIpProtected": {
-    "message": "IP adresi korunuyor"
+  "indicatorIpHidden": {
+    "message": "Osprey sunucusu üzerinden kontrol edilir, bu yüzden sağlayıcı IP adresinizi görmez."
   },
   "showApiKey": {
     "message": "API anahtarını göster"

@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Bruk"
   },
-  "officialPartnerTitle": {
-    "message": "Offisiell partner"
+  "indicatorPartner": {
+    "message": "Offisiell Osprey-partner."
   },
-  "indicatorIpProtected": {
-    "message": "IP-adresse beskyttet"
+  "indicatorIpHidden": {
+    "message": "Sjekkes via Ospreys server, så leverandøren ser ikke IP-adressen din."
   },
   "showApiKey": {
     "message": "Vis API-nøkkel"

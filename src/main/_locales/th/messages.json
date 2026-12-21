@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "นำไปใช้"
   },
-  "officialPartnerTitle": {
-    "message": "พันธมิตรอย่างเป็นทางการ"
+  "indicatorPartner": {
+    "message": "พาร์ทเนอร์อย่างเป็นทางการของ Osprey"
   },
-  "indicatorIpProtected": {
-    "message": "ที่อยู่ IP ได้รับการป้องกัน"
+  "indicatorIpHidden": {
+    "message": "ตรวจสอบผ่านเซิร์ฟเวอร์ของ Osprey ผู้ให้บริการจึงไม่เห็นที่อยู่ IP ของคุณ"
   },
   "showApiKey": {
     "message": "แสดงคีย์ API"

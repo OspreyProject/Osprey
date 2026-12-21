@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "اعمال"
   },
-  "officialPartnerTitle": {
-    "message": "شریک رسمی"
+  "indicatorPartner": {
+    "message": "شریک رسمی Osprey."
   },
-  "indicatorIpProtected": {
-    "message": "نشانی IP محافظت‌شده"
+  "indicatorIpHidden": {
+    "message": "از طریق سرور Osprey بررسی می‌شود، بنابراین ارائه‌دهنده نشانی IP شما را نمی‌بیند."
   },
   "showApiKey": {
     "message": "نمایش کلید API"

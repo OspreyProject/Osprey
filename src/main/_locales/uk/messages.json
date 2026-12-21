@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Застосувати"
   },
-  "officialPartnerTitle": {
-    "message": "Офіційний партнер"
+  "indicatorPartner": {
+    "message": "Офіційний партнер Osprey."
   },
-  "indicatorIpProtected": {
-    "message": "IP-адресу захищено"
+  "indicatorIpHidden": {
+    "message": "Перевіряється через сервер Osprey, тому постачальник не бачить вашу IP-адресу."
   },
   "showApiKey": {
     "message": "Показати ключ API"

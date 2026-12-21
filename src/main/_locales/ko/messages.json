@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "적용"
   },
-  "officialPartnerTitle": {
-    "message": "공식 파트너"
+  "indicatorPartner": {
+    "message": "Osprey 공식 파트너."
   },
-  "indicatorIpProtected": {
-    "message": "IP 주소 보호됨"
+  "indicatorIpHidden": {
+    "message": "Osprey 서버를 통해 확인하므로 제공업체에는 사용자의 IP 주소가 보이지 않습니다."
   },
   "showApiKey": {
     "message": "API 키 표시"

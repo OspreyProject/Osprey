@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Primijeni"
   },
-  "officialPartnerTitle": {
-    "message": "Službeni partner"
+  "indicatorPartner": {
+    "message": "Službeni partner Ospreyja."
   },
-  "indicatorIpProtected": {
-    "message": "IP adresa zaštićena"
+  "indicatorIpHidden": {
+    "message": "Provjerava se preko Ospreyjeva poslužitelja, pa pružatelj ne vidi vašu IP adresu."
   },
   "showApiKey": {
     "message": "Prikaži API ključ"

@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Použít"
   },
-  "officialPartnerTitle": {
-    "message": "Oficiální partner"
+  "indicatorPartner": {
+    "message": "Oficiální partner Osprey."
   },
-  "indicatorIpProtected": {
-    "message": "IP adresa chráněna"
+  "indicatorIpHidden": {
+    "message": "Kontroluje se přes server Osprey, takže poskytovatel nevidí vaši IP adresu."
   },
   "showApiKey": {
     "message": "Zobrazit klíč API"

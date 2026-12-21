@@ -260,6 +260,8 @@ html, body {
 }
 
 .provider-header {
+    /* Anchors the badge tooltips, so they line up with the card rather than with one badge. */
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -304,7 +306,6 @@ html, body {
 }
 
 .partner-badge {
-    position: relative;
     width: 18px;
     height: 18px;
     padding: 0;
@@ -337,7 +338,6 @@ html, body {
 }
 
 .proxy-badge {
-    position: relative;
     width: 18px;
     height: 18px;
     flex-shrink: 0;
@@ -370,10 +370,13 @@ html, body {
 .proxy-badge::after {
     content: attr(data-tooltip);
     position: absolute;
-    right: 50%;
-    bottom: calc(100% + 8px);
-    transform: translateX(50%);
-    white-space: nowrap;
+    /* Above the card header (.provider-header), from its end edge back into the card, so a full
+       sentence wraps within the card: on a narrow screen it neither runs off the screen when shown
+       nor widens the page while hidden. */
+    inset-inline-end: 12px;
+    bottom: calc(100% - 4px);
+    width: max-content;
+    max-width: min(240px, calc(100% - 24px));
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.15s ease;
@@ -394,6 +397,34 @@ html, body {
 .proxy-badge:hover::after,
 .proxy-badge:focus-visible::after {
     opacity: 1;
+}
+
+/* The legend above the list: each badge beside what it means, visible without hover or focus. */
+.badge-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-block: 0 12px;
+    margin-inline: 2px 0;
+}
+
+.badge-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+/* The legend's copy of a badge is a picture, not a control: no tooltip, no help cursor. */
+.legend-icon {
+    cursor: default;
+}
+
+.legend-icon::after {
+    content: none;
 }
 
 /* --------------------------------------------------

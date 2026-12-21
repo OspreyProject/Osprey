@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "適用"
   },
-  "officialPartnerTitle": {
-    "message": "公式パートナー"
+  "indicatorPartner": {
+    "message": "Osprey の公式パートナー。"
   },
-  "indicatorIpProtected": {
-    "message": "IP アドレス保護済み"
+  "indicatorIpHidden": {
+    "message": "Osprey のサーバー経由でチェックされるため、プロバイダーにはあなたの IP アドレスが見えません。"
   },
   "showApiKey": {
     "message": "API キーを表示"

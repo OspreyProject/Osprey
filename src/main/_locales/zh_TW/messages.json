@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "套用"
   },
-  "officialPartnerTitle": {
-    "message": "官方合作夥伴"
+  "indicatorPartner": {
+    "message": "Osprey 官方合作夥伴。"
   },
-  "indicatorIpProtected": {
-    "message": "IP 位址受保護"
+  "indicatorIpHidden": {
+    "message": "透過 Osprey 的伺服器檢查，因此提供者看不到你的 IP 位址。"
   },
   "showApiKey": {
     "message": "顯示 API 金鑰"

@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "تطبيق"
   },
-  "officialPartnerTitle": {
-    "message": "شريك رسمي"
+  "indicatorPartner": {
+    "message": "شريك رسمي لـ Osprey."
   },
-  "indicatorIpProtected": {
-    "message": "عنوان IP محمي"
+  "indicatorIpHidden": {
+    "message": "يُفحص عبر خادم Osprey، لذا لا يرى المزوّد عنوان IP الخاص بك."
   },
   "showApiKey": {
     "message": "إظهار مفتاح API"

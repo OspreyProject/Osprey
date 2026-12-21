@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Áp dụng"
   },
-  "officialPartnerTitle": {
-    "message": "Đối tác chính thức"
+  "indicatorPartner": {
+    "message": "Đối tác chính thức của Osprey."
   },
-  "indicatorIpProtected": {
-    "message": "Địa chỉ IP được bảo vệ"
+  "indicatorIpHidden": {
+    "message": "Được kiểm tra qua máy chủ của Osprey, nên nhà cung cấp không thấy địa chỉ IP của bạn."
   },
   "showApiKey": {
     "message": "Hiển thị khóa API"

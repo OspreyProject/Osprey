@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Alkalmaz"
   },
-  "officialPartnerTitle": {
-    "message": "Hivatalos partner"
+  "indicatorPartner": {
+    "message": "Az Osprey hivatalos partnere."
   },
-  "indicatorIpProtected": {
-    "message": "IP-cím védve"
+  "indicatorIpHidden": {
+    "message": "Az Osprey szerverén keresztül ellenőrizve, így a szolgáltató nem látja az ön IP-címét."
   },
   "showApiKey": {
     "message": "API-kulcs megjelenítése"

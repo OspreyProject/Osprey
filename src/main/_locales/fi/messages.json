@@ -205,11 +205,11 @@
   "applyButton": {
     "message": "Käytä"
   },
-  "officialPartnerTitle": {
-    "message": "Virallinen kumppani"
+  "indicatorPartner": {
+    "message": "Ospreyn virallinen kumppani."
   },
-  "indicatorIpProtected": {
-    "message": "IP-osoite suojattu"
+  "indicatorIpHidden": {
+    "message": "Tarkistetaan Ospreyn palvelimen kautta, joten palveluntarjoaja ei näe IP-osoitettasi."
   },
   "showApiKey": {
     "message": "Näytä API-avain"
