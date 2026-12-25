@@ -707,6 +707,8 @@ test('popup heading says protection is on, not that the user is secure, in every
         const messages = JSON.parse(readFileSync(path.join(localesDir, locale, 'messages.json'), 'utf8'));
         assert.equal(messages.statusHeadingSecure, undefined, locale);
         assert.equal(typeof messages.statusHeadingOn?.message, 'string', locale);
+        // A site Osprey checks as usual gets no line, so the string is gone.
+        assert.equal(messages.siteStatusChecked, undefined, locale);
     }
 
     const english = JSON.parse(readFileSync(path.join(localesDir, 'en', 'messages.json'), 'utf8'));
@@ -719,8 +721,9 @@ test('popup says how Osprey treats the site in the current tab', async () => {
     const line = fixture.elements.get('siteStatus');
     assert.deepEqual(fixture.queries, [{active: true, currentWindow: true}]);
     assert.deepEqual(fixture.sentMessages, [{messageType: 'getSiteStatus', url: 'https://news.example/'}]);
-    assert.equal(line.textContent, 'SITE_STATUS_CHECKED');
-    assert.equal(line.hidden, false);
+    // A site Osprey checks as usual needs no line: the heading already says protection is on.
+    assert.equal(line.hidden, true);
+    assert.equal(line.textContent, '');
 
     for (const [status, text] of [
         ['excluded', 'SITE_STATUS_EXCLUDED'],

@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Προστατευμένος"
   },
-  "siteStatusChecked": {
-    "message": "Το Osprey ελέγχει αυτόν τον ιστότοπο."
-  },
   "siteStatusExcluded": {
     "message": "Εξαιρέσατε αυτόν τον ιστότοπο, οπότε το Osprey δεν τον ελέγχει."
   },

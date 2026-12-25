@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Apsaugota"
   },
-  "siteStatusChecked": {
-    "message": "Osprey tikrina šią svetainę."
-  },
   "siteStatusExcluded": {
     "message": "Šią svetainę išskyrėte, todėl Osprey jos netikrina."
   },

@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Suojattu"
   },
-  "siteStatusChecked": {
-    "message": "Osprey tarkistaa tämän sivuston."
-  },
   "siteStatusExcluded": {
     "message": "Olet sulkenut tämän sivuston pois, joten Osprey ei tarkista sitä."
   },

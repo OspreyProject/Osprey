@@ -68,7 +68,6 @@
         STATUS_HEADING_ON: 'statusHeadingOn',
         STATUS_HEADING_NO_PROVIDERS: 'statusHeadingNoProviders',
         STATUS_ICON_ALT_PROTECTED: 'statusIconAltProtected',
-        SITE_STATUS_CHECKED: 'siteStatusChecked',
         SITE_STATUS_EXCLUDED: 'siteStatusExcluded',
         SITE_STATUS_ADMIN_ALLOWED: 'siteStatusAdminAllowed',
         SITE_STATUS_INTERNAL: 'siteStatusInternal',

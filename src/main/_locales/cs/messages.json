@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Chráněno"
   },
-  "siteStatusChecked": {
-    "message": "Osprey tento web kontroluje."
-  },
   "siteStatusExcluded": {
     "message": "Tento web jste vyloučili, takže ho Osprey nekontroluje."
   },

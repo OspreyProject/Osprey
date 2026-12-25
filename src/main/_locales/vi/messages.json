@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Được bảo vệ"
   },
-  "siteStatusChecked": {
-    "message": "Osprey kiểm tra trang web này."
-  },
   "siteStatusExcluded": {
     "message": "Bạn đã loại trừ trang web này nên Osprey không kiểm tra."
   },

@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "受保护"
   },
-  "siteStatusChecked": {
-    "message": "Osprey 会检查此网站。"
-  },
   "siteStatusExcluded": {
     "message": "你已排除此网站，因此 Osprey 不会检查它。"
   },

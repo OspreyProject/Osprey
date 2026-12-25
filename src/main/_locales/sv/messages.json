@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Skyddad"
   },
-  "siteStatusChecked": {
-    "message": "Osprey kontrollerar den här webbplatsen."
-  },
   "siteStatusExcluded": {
     "message": "Du har undantagit den här webbplatsen, så Osprey kontrollerar den inte."
   },

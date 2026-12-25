@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Protégé"
   },
-  "siteStatusChecked": {
-    "message": "Osprey vérifie ce site web."
-  },
   "siteStatusExcluded": {
     "message": "Vous avez exclu ce site web, donc Osprey ne le vérifie pas."
   },

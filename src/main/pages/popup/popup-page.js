@@ -127,8 +127,9 @@ globalThis.PopupSingleton = globalThis.PopupSingleton || (() => {
         }
     };
 
+    // A site Osprey checks as usual ('checked') gets no line, since the heading already says
+    // protection is on; only the exceptions are worth a line.
     const siteStatusText = Object.freeze({
-        'checked': () => LangUtil.SITE_STATUS_CHECKED,
         'excluded': () => LangUtil.SITE_STATUS_EXCLUDED,
         'admin-allowed': () => LangUtil.SITE_STATUS_ADMIN_ALLOWED,
         'internal': () => LangUtil.SITE_STATUS_INTERNAL,

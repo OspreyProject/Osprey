@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Захищено"
   },
-  "siteStatusChecked": {
-    "message": "Osprey перевіряє цей сайт."
-  },
   "siteStatusExcluded": {
     "message": "Ви виключили цей сайт, тому Osprey його не перевіряє."
   },

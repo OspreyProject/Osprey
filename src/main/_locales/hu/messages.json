@@ -259,9 +259,6 @@
   "statusIconAltProtected": {
     "message": "Védve"
   },
-  "siteStatusChecked": {
-    "message": "Az Osprey ellenőrzi ezt a webhelyet."
-  },
   "siteStatusExcluded": {
     "message": "Ezt a webhelyet kizárta, ezért az Osprey nem ellenőrzi."
   },
