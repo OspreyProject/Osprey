@@ -326,12 +326,12 @@ html[dir="rtl"] #url {
 /* --------------------------------------------------
    Buttons
 -------------------------------------------------- */
-/* Back to safety first, with the bypass below it rather than beside it. */
+/* Back to safety first, with the smaller bypass after it; they wrap when a translation is long. */
 .button-row {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
     margin-top: 22px;
 }
 
@@ -376,19 +376,27 @@ html[dir="rtl"] #url {
     background-color: var(--accent-faint-strong);
 }
 
-/* Continue anyway is the rare, costly choice here, so it is the quietest action: grey underlined
-   text, with no fill or border to make it look like a second option of equal weight. */
-.quiet-btn {
-    background-color: transparent;
-    color: var(--text-muted);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    padding: 6px 2px;
+/* Continue anyway is the rare, costly choice here, so it is the smaller grey button, drawn like
+   the settings page's Remove button, beside the accent-filled Back to safety. */
+.muted-btn {
+    font-size: 0.75rem;
+    padding: 6px 16px;
+    border-radius: 4px;
+    background-color: var(--reset-btn-bg);
+    color: var(--reset-btn-text);
+    border: 1px solid var(--reset-btn-border);
     cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.quiet-btn:hover {
-    color: var(--text);
+.muted-btn:not(:disabled):hover {
+    background-color: var(--reset-btn-hover-bg);
+    color: var(--reset-btn-hover-text);
+}
+
+.muted-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
 }
 
 /* --------------------------------------------------
@@ -458,7 +466,7 @@ html[dir="rtl"] #url {
     }
 
     .button-row {
-        align-items: center;
+        justify-content: center;
     }
 
     .allow-confirm-actions {
@@ -472,13 +480,18 @@ html[dir="rtl"] #url {
         padding-right: 14px;
     }
 
-    /* Only the safe action fills the width; Continue anyway stays a short text button. */
+    /* Tighter, so Continue anyway still fits beside Back to safety on a 375px phone; on a narrower
+       screen, or with a longer translation, it wraps below. */
     .button-row {
-        align-items: stretch;
+        column-gap: 8px;
     }
 
-    .quiet-btn {
-        align-self: center;
+    .button-row .primary-btn {
+        padding-inline: 14px;
+    }
+
+    .button-row .muted-btn {
+        padding-inline: 12px;
     }
 
     .allow-confirm-actions .action-btn {
