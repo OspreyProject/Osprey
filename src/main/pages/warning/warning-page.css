@@ -506,14 +506,15 @@ html[dir="rtl"] #url {
     -webkit-user-select: none;
 }
 
-/* Report is the path for a block that looks wrong, so it takes the page's link color (as the
-   support link does); Always allow stays the quieter grey. */
-#reportWebsite {
+/* Report and Always allow take the page's link color, as the support link does. */
+#reportWebsite,
+#allowWebsite {
     color: var(--accent-ink);
     text-decoration-color: var(--accent-border);
 }
 
-#reportWebsite:hover:not(:disabled) {
+#reportWebsite:hover:not(:disabled),
+#allowWebsite:hover:not(:disabled) {
     color: var(--accent-ink-hover);
     text-decoration-color: currentColor;
 }
