@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Išimtis pašalinta."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Nepaisytas įspėjimas pašalintas."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Nepaisyti įspėjimai pašalinti."
+  },
   "toastSettingsImported": {
     "message": "Nustatymai importuoti."
   },

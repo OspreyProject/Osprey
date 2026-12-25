@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Výjimka byla odebrána."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Ignorované varování bylo odebráno."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Ignorovaná varování byla odebrána."
+  },
   "toastSettingsImported": {
     "message": "Nastavení importováno."
   },

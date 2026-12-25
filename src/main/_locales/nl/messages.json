@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Uitzondering verwijderd."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Genegeerde waarschuwing verwijderd."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Genegeerde waarschuwingen verwijderd."
+  },
   "toastSettingsImported": {
     "message": "Instellingen geïmporteerd."
   },

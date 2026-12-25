@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "除外を削除しました。"
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "無視した警告を削除しました。"
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "無視した警告を削除しました。"
+  },
   "toastSettingsImported": {
     "message": "設定をインポートしました。"
   },

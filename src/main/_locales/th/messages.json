@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "นำการยกเว้นออกแล้ว"
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "นำคำเตือนที่ถูกเพิกเฉยออกแล้ว"
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "นำคำเตือนที่ถูกเพิกเฉยออกแล้ว"
+  },
   "toastSettingsImported": {
     "message": "นำเข้าการตั้งค่าแล้ว"
   },

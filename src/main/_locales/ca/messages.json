@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "S'ha eliminat l'exclusió."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "S'ha eliminat l'advertiment ignorat."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "S'han eliminat els advertiments ignorats."
+  },
   "toastSettingsImported": {
     "message": "Configuració importada."
   },

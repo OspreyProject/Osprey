@@ -1233,7 +1233,8 @@ test('removing one bypass sends only that entry; remove-all sends every entry fo
     await settle();
     assert.deepEqual(fixture.sentOf('REMOVE_PROVIDER_EXCLUSION').map(({providerId, lookupKey}) => [providerId, lookupKey]),
         [['alpha', 'https://site.example/a']]);
-    assert.deepEqual(fixture.shown, [['TOAST_EXCLUSION_REMOVED', false]]);
+    // An ignored warning is not an exclusion, so the toast names what was removed.
+    assert.deepEqual(fixture.shown, [['TOAST_IGNORED_WARNING_REMOVED', false]]);
 
     fixture.sent.length = 0;
     fixture.container.querySelector('.excl-item').querySelector('.excl-remove-all').click();
@@ -1241,6 +1242,7 @@ test('removing one bypass sends only that entry; remove-all sends every entry fo
     assert.deepEqual(fixture.sentOf('REMOVE_PROVIDER_EXCLUSION').map(({providerId}) => providerId).sort(),
         ['alpha', 'beta']);
     assert.equal(fixture.sentOf('GET_EXCLUSIONS').length, 1);
+    assert.deepEqual(fixture.shown[1], ['TOAST_IGNORED_WARNINGS_REMOVED', false]);
 });
 
 test('a partly failed bypass removal reports the failure and still re-renders', async () => {

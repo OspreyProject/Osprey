@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "제외 항목을 제거했습니다."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "무시한 경고를 제거했습니다."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "무시한 경고를 제거했습니다."
+  },
   "toastSettingsImported": {
     "message": "설정을 가져왔습니다."
   },

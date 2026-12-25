@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Η εξαίρεση αφαιρέθηκε."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Η αγνοημένη προειδοποίηση αφαιρέθηκε."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Οι αγνοημένες προειδοποιήσεις αφαιρέθηκαν."
+  },
   "toastSettingsImported": {
     "message": "Οι ρυθμίσεις εισήχθησαν."
   },

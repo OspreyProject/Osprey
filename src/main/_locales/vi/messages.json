@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Đã xóa mục loại trừ."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Đã xóa cảnh báo đã bỏ qua."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Đã xóa cảnh báo đã bỏ qua."
+  },
   "toastSettingsImported": {
     "message": "Đã nhập cài đặt."
   },

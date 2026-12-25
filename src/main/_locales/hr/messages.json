@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Iznimka uklonjena."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Zanemareno upozorenje uklonjeno."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Zanemarena upozorenja uklonjena."
+  },
   "toastSettingsImported": {
     "message": "Postavke uvezene."
   },

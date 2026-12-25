@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Виняток видалено."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Проігнороване попередження видалено."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Проігноровані попередження видалено."
+  },
   "toastSettingsImported": {
     "message": "Налаштування імпортовано."
   },

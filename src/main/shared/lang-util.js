@@ -168,6 +168,8 @@
         MANAGED_BLOCKLIST_NAME: 'managedBlocklistName',
         EXCLUSIONS_LOAD_ERROR: 'exclusionsLoadError',
         TOAST_EXCLUSION_REMOVED: 'toastExclusionRemoved',
+        TOAST_IGNORED_WARNING_REMOVED: 'toastIgnoredWarningRemoved',
+        TOAST_IGNORED_WARNINGS_REMOVED: 'toastIgnoredWarningsRemoved',
         TOAST_EXCLUSION_INVALID: 'toastExclusionInvalid',
     };
 

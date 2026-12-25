@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "İstisna kaldırıldı."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Yoksayılan uyarı kaldırıldı."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Yoksayılan uyarılar kaldırıldı."
+  },
   "toastSettingsImported": {
     "message": "Ayarlar içe aktarıldı."
   },

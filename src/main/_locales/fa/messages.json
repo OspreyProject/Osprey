@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "استثنا حذف شد."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "هشدار نادیده‌گرفته‌شده حذف شد."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "هشدارهای نادیده‌گرفته‌شده حذف شدند."
+  },
   "toastSettingsImported": {
     "message": "تنظیمات وارد شد."
   },

@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Poikkeus poistettu."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Ohitettu varoitus poistettu."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Ohitetut varoitukset poistettu."
+  },
   "toastSettingsImported": {
     "message": "Asetukset tuotu."
   },

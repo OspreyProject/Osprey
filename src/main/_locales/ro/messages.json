@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Excepție eliminată."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Avertisment ignorat eliminat."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Avertismente ignorate eliminate."
+  },
   "toastSettingsImported": {
     "message": "Setări importate."
   },

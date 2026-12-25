@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Kivétel eltávolítva."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Figyelmen kívül hagyott figyelmeztetés eltávolítva."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Figyelmen kívül hagyott figyelmeztetések eltávolítva."
+  },
   "toastSettingsImported": {
     "message": "Beállítások importálva."
   },

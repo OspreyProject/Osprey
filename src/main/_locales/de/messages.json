@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Ausnahme entfernt."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Ignorierte Warnung entfernt."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Ignorierte Warnungen entfernt."
+  },
   "toastSettingsImported": {
     "message": "Einstellungen importiert."
   },

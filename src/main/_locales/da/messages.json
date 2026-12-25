@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Undtagelse fjernet."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Ignoreret advarsel fjernet."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Ignorerede advarsler fjernet."
+  },
   "toastSettingsImported": {
     "message": "Indstillinger importeret."
   },

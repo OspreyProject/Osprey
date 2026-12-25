@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Исключение удалено."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Проигнорированное предупреждение удалено."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Проигнорированные предупреждения удалены."
+  },
   "toastSettingsImported": {
     "message": "Настройки импортированы."
   },

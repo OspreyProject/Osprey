@@ -160,7 +160,7 @@ globalThis.OspreyExclusionsPage = (() => {
         })));
 
         if (results.every(result => result.status === 'fulfilled' && result.value?.ok)) {
-            toast.show(LangUtil.TOAST_EXCLUSION_REMOVED);
+            toast.show(entries.length === 1 ? LangUtil.TOAST_IGNORED_WARNING_REMOVED : LangUtil.TOAST_IGNORED_WARNINGS_REMOVED);
         } else {
             const refused = results.find(result => result.status === 'fulfilled' && result.value?.reason === 'managed');
             showFailure(refused?.value);

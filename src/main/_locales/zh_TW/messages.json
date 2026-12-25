@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "已移除排除項目。"
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "已移除已忽略的警告。"
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "已移除已忽略的警告。"
+  },
   "toastSettingsImported": {
     "message": "設定已匯入。"
   },

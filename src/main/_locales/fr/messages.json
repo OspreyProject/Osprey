@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "Exclusion retirée."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "Avertissement ignoré retiré."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "Avertissements ignorés retirés."
+  },
   "toastSettingsImported": {
     "message": "Paramètres importés."
   },

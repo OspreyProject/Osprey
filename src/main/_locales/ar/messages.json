@@ -379,6 +379,12 @@
   "toastExclusionRemoved": {
     "message": "تمت إزالة الاستثناء."
   },
+  "toastIgnoredWarningRemoved": {
+    "message": "تمت إزالة التحذير المتجاهَل."
+  },
+  "toastIgnoredWarningsRemoved": {
+    "message": "تمت إزالة التحذيرات المتجاهَلة."
+  },
   "toastSettingsImported": {
     "message": "تم استيراد الإعدادات."
   },
