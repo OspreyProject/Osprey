@@ -84,7 +84,9 @@ globalThis.OspreyToast = (() => {
         activeStates[index] = 0;
     }
 
-    function show(message, isError = false) {
+    // isError colors the toast red. A failure also persists until dismissed; a red notice of a change
+    // that worked (turning every provider off) passes persist = false so it fades like a success.
+    function show(message, isError = false, persist = isError) {
         const toastContainer = getContainer();
 
         let targetIndex = -1;
@@ -123,13 +125,13 @@ globalThis.OspreyToast = (() => {
 
         sequenceIds[targetIndex] = ++sequenceCounter;
         activeStates[targetIndex] = 1;
-        errorStates[targetIndex] = isError ? 1 : 0;
+        errorStates[targetIndex] = persist ? 1 : 0;
 
-        // An error stays until the person dismisses it, so it gets a close button a keyboard can
+        // A failure stays until the person dismisses it, so it gets a close button a keyboard can
         // reach; clicking anywhere on a card still dismisses it too.
         const text = formHelpers.createElement('span', {className: 'toast-message', textContent: message});
 
-        if (isError) {
+        if (persist) {
             card.replaceChildren(text, formHelpers.createElement('button', {
                 className: 'toast-close',
                 ariaLabel: LangUtil.TOAST_DISMISS_LABEL,
@@ -147,7 +149,7 @@ globalThis.OspreyToast = (() => {
             }
         }
 
-        card.className = `toast-notification ${isError ? 'toast-error' : 'toast-success'}`;
+        card.className = `toast-notification ${isError ? 'toast-error' : 'toast-success'}${persist ? ' toast-persist' : ''}`;
         card.style.display = '';
         card.style.pointerEvents = 'auto';
 
@@ -159,7 +161,7 @@ globalThis.OspreyToast = (() => {
             });
         });
 
-        if (!isError) {
+        if (!persist) {
             timers[targetIndex] = globalThis.setTimeout(() => dismiss(targetIndex), durationMs);
         }
     }

@@ -36,7 +36,8 @@ globalThis.OspreyProviderList = (() => {
 
     function runStoreAction(promise, successMessage, errorMessage, successIsError = false) {
         return promise.then(() => {
-            toast.show(successMessage, successIsError);
+            // The action worked, so even a red notice fades on its own.
+            toast.show(successMessage, successIsError, false);
             emitSettingsChanged();
         }).catch(error => {
             console.error(errorMessage, error);

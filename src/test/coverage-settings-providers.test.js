@@ -361,7 +361,11 @@ const createCardFixture = ({
             getAllDefinitions: () => definitions,
         },
         OspreyProviderStateStore: store,
-        OspreyToast: {show: (message, isError = false) => toasts.push([message, isError])},
+        // Records whether a toast persists only when that differs from the default (errors persist).
+        OspreyToast: {
+            show: (message, isError = false, persist = isError) => toasts.push(persist === isError ?
+                [message, isError] : [message, isError, persist]),
+        },
     };
     if (withLangUtil) {
         globals.LangUtil = createLangUtil();
@@ -1507,7 +1511,8 @@ test('master toggle enables and disables all providers by click and keyboard', a
     toggle.fire('click');
     await settle();
     assert.deepEqual(store.calls, [['setDisableAllProviders', true]]);
-    assert.deepEqual(toasts, [['TOAST_ALL_PROVIDERS_DISABLED', true]]);
+    // Red, since protection is now off, but it reports a change that worked, so it fades on its own.
+    assert.deepEqual(toasts, [['TOAST_ALL_PROVIDERS_DISABLED', true, false]]);
     assert.deepEqual(document.dispatched, ['osprey:settings-changed']);
 
     toggle.classList.add('on');

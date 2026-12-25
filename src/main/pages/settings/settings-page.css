@@ -820,18 +820,25 @@ html[dir="rtl"] .toast-notification:not(.toast-visible) {
     background-color: var(--toast-error-bg);
     color: var(--toast-error-text);
     border: 1px solid var(--toast-error-border);
+}
+
+/* Failures stay until dismissed, so they carry their own close button (24px target), centered
+   on the message beside it. */
+.toast-notification.toast-persist {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
+    padding-block: 7px;
     padding-inline-end: 6px;
 }
 
-/* Error toasts stay until dismissed, so they carry their own close button (24px target). */
 .toast-close {
     flex-shrink: 0;
-    min-width: 24px;
-    min-height: 24px;
-    margin-block: -3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
     padding: 0;
     border: none;
     border-radius: 4px;
