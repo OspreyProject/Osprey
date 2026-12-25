@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Over $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Blokkeerdrempel negeren"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-sleutel"
   },

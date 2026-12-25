@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Про параметр «$OPTION$»",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ігнорувати поріг блокування"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Ключ API"
   },

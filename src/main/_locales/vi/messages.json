@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Về $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Bỏ qua ngưỡng chặn"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Khóa API"
   },

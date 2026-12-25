@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "À propos de $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ignorer le seuil de blocage"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Clé API"
   },

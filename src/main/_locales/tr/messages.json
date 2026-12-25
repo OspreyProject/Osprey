@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "$OPTION$ hakkında",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Engelleme eşiğini yoksay"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API anahtarı"
   },

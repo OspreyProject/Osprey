@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Info zu $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Blockierschwelle ignorieren"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-Schlüssel"
   },

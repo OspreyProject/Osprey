@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "درباره $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "نادیده گرفتن آستانه مسدودسازی"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "کلید API"
   },

@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Quant a $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ignora el llindar de bloqueig"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Clau API"
   },

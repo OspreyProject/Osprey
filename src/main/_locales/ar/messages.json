@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "حول $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "تجاهل حد الحظر"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "مفتاح API"
   },

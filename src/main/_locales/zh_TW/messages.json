@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "關於$OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "忽略封鎖門檻"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API 金鑰"
   },

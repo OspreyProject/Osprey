@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Tudnivalók: $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Blokkolási küszöb figyelmen kívül hagyása"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-kulcs"
   },

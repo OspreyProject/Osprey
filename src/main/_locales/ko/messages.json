@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "$OPTION$ 정보",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "차단 임계값 무시"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API 키"
   },

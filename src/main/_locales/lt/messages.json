@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Apie parinktį „$OPTION$“",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Nepaisyti blokavimo slenksčio"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API raktas"
   },

@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "O opciji $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Zanemari prag blokiranja"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API ključ"
   },

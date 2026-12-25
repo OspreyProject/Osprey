@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Acerca de $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ignorar el umbral de bloqueo"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Clave de API"
   },

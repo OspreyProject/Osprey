@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "关于$OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "忽略拦截阈值"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API 密钥"
   },

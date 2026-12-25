@@ -393,29 +393,124 @@ globalThis.OspreyProviderCard = (() => {
         }, captureListenerOptions);
     }
 
-    // Each option's explanation stays visible under it, since a title tooltip never shows on touch or
-    // keyboard focus, and the checkbox names it as its description.
+    // Option help, as in the Osprey console's field help (ConsoleLayout.astro): a "?" button beside the
+    // option's label opens its explanation in a tooltip under the row. The tooltip opens once the
+    // pointer rests on the button, or at once when the button is focused or clicked; stays open while
+    // the pointer moves onto it; and closes on Escape, on the pointer leaving the button and tooltip,
+    // or when the button loses focus.
+    const HELP_HOVER_OPEN_MS = 300;
+    const openHelp = new Map();
+    let helpEscapeInstalled = false;
+
+    function showHelp(help, tip, open) {
+        tip.hidden = !open;
+
+        // The tooltip's arrow points at the button's center, measured from inside the open
+        // tooltip's left border, which is where the arrow's left offset starts.
+        if (open) {
+            const helpBox = help.getBoundingClientRect();
+            const inner = tip.getBoundingClientRect().left + (Number.parseFloat(getComputedStyle(tip).borderLeftWidth) || 0);
+            tip.style.setProperty('--tip-arrow-x', `${helpBox.left + helpBox.width / 2 - inner}px`);
+            openHelp.set(help, tip);
+        } else {
+            openHelp.delete(help);
+        }
+        help.setAttribute('aria-expanded', String(open));
+    }
+
+    // One listener for every card: Escape closes whichever tooltips are open.
+    function installHelpEscape() {
+        if (helpEscapeInstalled) {
+            return;
+        }
+
+        helpEscapeInstalled = true;
+        document.addEventListener(keydownString, event => {
+            if (event.key === 'Escape') {
+                for (const [help, tip] of [...openHelp]) {
+                    showHelp(help, tip, false);
+                }
+            }
+        });
+    }
+
+    function createOptionHelp(labelText, tip) {
+        const help = formHelpers.createElement('button', {
+            type: 'button',
+            className: 'field-help',
+            ariaLabel: LangUtil.format('optionHelpLabel', [labelText.textContent]),
+            attributes: {'aria-controls': tip.id, 'aria-expanded': 'false'},
+        });
+
+        // A pointer has to rest on the button before its tooltip opens, so one that only passes
+        // over it on the way somewhere else never flashes the tooltip open.
+        let hoverTimer = 0;
+
+        const cancelHover = () => {
+            clearTimeout(hoverTimer);
+            hoverTimer = 0;
+        };
+
+        const open = () => {
+            cancelHover();
+            showHelp(help, tip, true);
+        };
+
+        // Only the button and its open tooltip keep it open: moving onto the label beside the
+        // button closes it, unless the button has focus.
+        const leave = event => {
+            const to = event.relatedTarget;
+
+            if (to && (help.contains(to) || tip.contains(to))) {
+                return;
+            }
+
+            cancelHover();
+
+            if (document.activeElement !== help) {
+                showHelp(help, tip, false);
+            }
+        };
+
+        help.addEventListener('mouseenter', () => {
+            if (help.getAttribute('aria-expanded') !== 'true') {
+                cancelHover();
+                hoverTimer = setTimeout(open, HELP_HOVER_OPEN_MS);
+            }
+        });
+        help.addEventListener('mouseleave', leave);
+        tip.addEventListener('mouseleave', leave);
+        help.addEventListener(clickString, open);
+        help.addEventListener('focus', open);
+        help.addEventListener('blur', () => showHelp(help, tip, false));
+        installHelpEscape();
+        return help;
+    }
+
+    // Each option's explanation is a tooltip behind a help button after its label. The checkbox
+    // names the tooltip as its description, so a screen reader reads it with the option. A locked
+    // option keeps its help button, so its explanation stays reachable.
     function createOptionRow(checkbox, labelText, hintText, disabled) {
-        const hint = formHelpers.createElement('p', {
-            id: `${checkbox.id}-hint`,
-            className: 'provider-option-hint',
+        const tip = formHelpers.createElement('div', {
+            id: `${checkbox.id}-help`,
+            className: 'field-tip',
+            role: 'tooltip',
+            hidden: true,
             textContent: hintText,
         });
 
-        checkbox.setAttribute('aria-describedby', hint.id);
+        checkbox.setAttribute('aria-describedby', tip.id);
 
         const row = formHelpers.createElement('label', {
             className: 'provider-bypass-row',
             attributes: {for: checkbox.id},
         }, checkbox, labelText);
 
-        const option = formHelpers.createElement('div', {className: 'provider-option'}, row, hint);
-
         if (disabled) {
             row.classList.add('disabled');
-            option.classList.add('disabled');
         }
-        return option;
+        return formHelpers.createElement('div', {className: 'provider-option'},
+            row, createOptionHelp(labelText, tip), tip);
     }
 
     function createBypassThresholdControl(definition, providerState, disabled) {

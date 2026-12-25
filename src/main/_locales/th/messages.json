@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "เกี่ยวกับ $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "ละเว้นเกณฑ์การบล็อก"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "คีย์ API"
   },

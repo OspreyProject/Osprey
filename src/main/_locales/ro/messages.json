@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Despre $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ignoră pragul de blocare"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Cheie API"
   },

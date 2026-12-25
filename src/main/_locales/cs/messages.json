@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "O možnosti $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ignorovat práh blokování"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Klíč API"
   },

@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Informacje o opcji $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ignoruj próg blokowania"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Klucz API"
   },

@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Om $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ignorer blokkeringsterskel"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-nøkkel"
   },

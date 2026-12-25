@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "$OPTION$ について",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "ブロックしきい値を無視"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API キー"
   },

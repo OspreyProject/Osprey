@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Tietoja: $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ohita estokynnys"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API-avain"
   },

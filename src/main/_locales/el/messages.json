@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "Σχετικά με $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Παράβλεψη ορίου αποκλεισμού"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "Κλειδί API"
   },

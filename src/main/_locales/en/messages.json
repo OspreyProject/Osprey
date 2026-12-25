@@ -175,6 +175,15 @@
       }
     }
   },
+  "optionHelpLabel": {
+    "message": "About $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1",
+        "example": "Ignore blocking threshold"
+      }
+    }
+  },
   "fieldLabelApiKey": {
     "message": "API Key"
   },
