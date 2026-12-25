@@ -400,34 +400,6 @@ html, body {
     opacity: 1;
 }
 
-/* The legend above the list: each badge beside what it means, visible without hover or focus. */
-.badge-legend {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-block: 0 12px;
-    margin-inline: 2px 0;
-}
-
-.badge-legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    color: var(--text-muted);
-}
-
-/* The legend's copy of a badge is a picture, not a control: no tooltip, no help cursor. */
-.legend-icon {
-    cursor: default;
-}
-
-.legend-icon::after {
-    content: none;
-}
-
 /* --------------------------------------------------
    Provider body links
 -------------------------------------------------- */

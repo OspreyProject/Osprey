@@ -261,7 +261,6 @@ globalThis.OspreyProviderCard = (() => {
         const tags = definition.tags;
 
         if (Array.isArray(tags)) {
-            // The same words as the provider list's legend (provider-list.js createBadgeLegend).
             if (tags.includes('proxy')) {
                 indicators.push(createIndicator('proxy-badge',
                     LangUtil.INDICATOR_IP_HIDDEN, LangUtil.INDICATOR_IP_HIDDEN));

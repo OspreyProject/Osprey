@@ -114,7 +114,7 @@ globalThis.OspreyProviderList = (() => {
         return row;
     }
 
-    function createSection(title, description, items, extraHeaderControl = null, legend = null) {
+    function createSection(title, description, items, extraHeaderControl = null) {
         const section = formHelpers.createElement('div', {
             className: 'provider-section',
         });
@@ -128,10 +128,6 @@ globalThis.OspreyProviderList = (() => {
             className: 'section-description',
             textContent: description,
         }));
-
-        if (legend) {
-            section.appendChild(legend);
-        }
 
         const inner = formHelpers.createElement('div', {
             className: 'provider-list-inner',
@@ -147,29 +143,6 @@ globalThis.OspreyProviderList = (() => {
             section,
             inner,
         };
-    }
-
-    // Says what the shield and star badges mean without hovering or focusing one (touch has neither),
-    // in the same words as their tooltips (provider-card.js buildIndicators). Only badges a card shows.
-    const legendBadges = [
-        {tag: 'proxy', className: 'proxy-badge', text: () => LangUtil.INDICATOR_IP_HIDDEN},
-        {tag: 'partner', className: 'partner-badge', text: () => LangUtil.INDICATOR_PARTNER},
-    ];
-
-    function createBadgeLegend(definitions) {
-        const items = [];
-
-        for (const badge of legendBadges) {
-            if (definitions.some(def => Array.isArray(def.tags) && def.tags.includes(badge.tag))) {
-                items.push(formHelpers.createElement('p', {className: 'badge-legend-item'},
-                    formHelpers.createElement('span', {
-                        className: `legend-icon ${badge.className}`,
-                        attributes: {'aria-hidden': 'true'},
-                    }),
-                    formHelpers.createElement('span', {textContent: badge.text()})));
-            }
-        }
-        return items.length > 0 ? formHelpers.createElement('div', {className: 'badge-legend'}, items) : null;
     }
 
     // The disable-all switch and the reset that belongs to this tab. Turning off every provider is
@@ -336,8 +309,6 @@ globalThis.OspreyProviderList = (() => {
             // blocking-service.js getBlockingThreshold: two flags, or one when fewer than four enabled providers check that threat.
             LangUtil.PROVIDERS_THRESHOLD_NOTE,
             builtInItems,
-            null,
-            createBadgeLegend(builtIns),
         );
 
         if (masterDisabled) {

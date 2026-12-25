@@ -584,7 +584,7 @@ test('built-in card renders header, indicators, website link, and bypass control
     assert.equal(logo.alt, 'providerLogoAlt:Alpha Shield');
     assert.equal(logo.getAttribute('referrerpolicy'), 'no-referrer');
     assert.equal(header.querySelector('.provider-name').textContent, 'Alpha Shield');
-    // Each badge's name and tooltip say what it means, in the same words as the list's legend.
+    // Each badge's name and tooltip say what it means.
     for (const [selector, text] of [['.proxy-badge', 'INDICATOR_IP_HIDDEN'], ['.partner-badge', 'INDICATOR_PARTNER']]) {
         assert.equal(header.querySelector(selector).getAttribute('aria-label'), text);
         assert.equal(header.querySelector(selector).getAttribute('data-tooltip'), text);
@@ -1326,27 +1326,13 @@ test('the provider list explains the blocking threshold under its label', () => 
     assert.equal(section.children[0].tagName, 'H2');
 });
 
-test('the provider list explains its badges in a visible legend, for the badges its cards show', () => {
-    const legendOf = definitions => {
-        const {list, container} = createListFixture({definitions});
-        list.render({providers: {}, app: {}}, {effectiveState: {app: {}}});
-        const legend = container.querySelector('.badge-legend');
-        return legend && legend.children.map(item => {
-            const icon = item.children[0];
-            return [['proxy-badge', 'partner-badge'].find(name => icon.classList.contains(name)),
-                icon.getAttribute('aria-hidden'), item.children[1].textContent];
-        });
-    };
+test('the provider list has no badge legend; each badge explains itself on hover or focus', () => {
+    const {list, container} = createListFixture({definitions: [builtIn({tags: ['proxy', 'partner']}), direct()]});
+    list.render({providers: {}, app: {}}, {effectiveState: {app: {}}});
 
-    // Without hovering or focusing a badge, the list says what the shield and the star mean.
-    assert.deepEqual(legendOf([builtIn({tags: ['proxy', 'partner']}), direct()]), [
-        ['proxy-badge', 'true', 'INDICATOR_IP_HIDDEN'],
-        ['partner-badge', 'true', 'INDICATOR_PARTNER'],
-    ]);
-    // A badge no card shows is not explained.
-    assert.deepEqual(legendOf([builtIn({tags: ['proxy']}), direct({tags: ['proxy']})]),
-        [['proxy-badge', 'true', 'INDICATOR_IP_HIDDEN']]);
-    assert.equal(legendOf([builtIn({tags: 'proxy'}), direct()]), null);
+    assert.equal(container.querySelector('.badge-legend'), null);
+    assert.equal(container.querySelector('.legend-icon'), null);
+    // Each card's badges keep their name and tooltip ('built-in card renders header, indicators, ...').
 });
 
 test('render marks providers locked under disable-all and without provider state', () => {
