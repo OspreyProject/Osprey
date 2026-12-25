@@ -215,7 +215,7 @@
     "message": "Uygula"
   },
   "indicatorPartner": {
-    "message": "Resmi Osprey ortağı."
+    "message": "Resmi Osprey ortağı"
   },
   "indicatorIpHidden": {
     "message": "Osprey sunucusu üzerinden kontrol edilir, bu yüzden sağlayıcı IP adresinizi görmez."

@@ -215,7 +215,7 @@
     "message": "適用"
   },
   "indicatorPartner": {
-    "message": "Osprey の公式パートナー。"
+    "message": "Osprey の公式パートナー"
   },
   "indicatorIpHidden": {
     "message": "Osprey のサーバー経由でチェックされるため、プロバイダーにはあなたの IP アドレスが見えません。"

@@ -215,7 +215,7 @@
     "message": "Εφαρμογή"
   },
   "indicatorPartner": {
-    "message": "Επίσημος συνεργάτης του Osprey."
+    "message": "Επίσημος συνεργάτης του Osprey"
   },
   "indicatorIpHidden": {
     "message": "Ελέγχεται μέσω του διακομιστή του Osprey, ώστε ο πάροχος να μη βλέπει τη διεύθυνση IP σας."

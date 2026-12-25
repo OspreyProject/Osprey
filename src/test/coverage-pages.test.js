@@ -713,11 +713,14 @@ test('popup heading says protection is on, not that the user is secure, in every
         assert.equal(messages.statusHeadingNoProviders, undefined, locale);
         // A site Osprey checks as usual gets no line, so the string is gone.
         assert.equal(messages.siteStatusChecked, undefined, locale);
+        // The partner badge's tooltip is a title, not a sentence.
+        assert.doesNotMatch(messages.indicatorPartner.message, /[.。]$/u, locale);
     }
 
     const english = JSON.parse(readFileSync(path.join(localesDir, 'en', 'messages.json'), 'utf8'));
     assert.equal(english.statusHeadingOn.message, 'Protection is on');
     assert.equal(english.statusHeadingOff.message, 'Protection is off');
+    assert.equal(english.indicatorPartner.message, 'Official Osprey Partner');
 });
 
 test('popup says how Osprey treats the site in the current tab', async () => {

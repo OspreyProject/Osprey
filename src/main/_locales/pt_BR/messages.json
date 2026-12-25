@@ -215,7 +215,7 @@
     "message": "Aplicar"
   },
   "indicatorPartner": {
-    "message": "Parceiro oficial do Osprey."
+    "message": "Parceiro oficial do Osprey"
   },
   "indicatorIpHidden": {
     "message": "Verificado pelo servidor do Osprey, então o provedor não vê seu endereço IP."

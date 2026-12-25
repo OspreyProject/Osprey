@@ -215,7 +215,7 @@
     "message": "应用"
   },
   "indicatorPartner": {
-    "message": "Osprey 官方合作伙伴。"
+    "message": "Osprey 官方合作伙伴"
   },
   "indicatorIpHidden": {
     "message": "通过 Osprey 的服务器检查，因此提供商看不到你的 IP 地址。"
