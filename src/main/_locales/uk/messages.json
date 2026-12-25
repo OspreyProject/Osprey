@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Видалити все"
   },
-  "temporaryBadge": {
-    "message": "Тимчасовий"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Цей виняток спливає автоматично."
-  },
   "noTrustedSites": {
     "message": "Виключених сайтів поки немає."
   },

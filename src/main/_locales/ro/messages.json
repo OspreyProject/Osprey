@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Elimină tot"
   },
-  "temporaryBadge": {
-    "message": "Temporar"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Această excepție expiră de la sine."
-  },
   "noTrustedSites": {
     "message": "Încă niciun site web exclus."
   },

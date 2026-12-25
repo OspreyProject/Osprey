@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Odebrat vše"
   },
-  "temporaryBadge": {
-    "message": "Dočasné"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Tato výjimka vyprší sama."
-  },
   "noTrustedSites": {
     "message": "Zatím žádné vyloučené weby."
   },

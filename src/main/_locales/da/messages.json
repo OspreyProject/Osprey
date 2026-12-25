@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Fjern alle"
   },
-  "temporaryBadge": {
-    "message": "Midlertidig"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Denne undtagelse udløber af sig selv."
-  },
   "noTrustedSites": {
     "message": "Ingen udelukkede websteder endnu."
   },

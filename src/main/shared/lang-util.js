@@ -161,8 +161,6 @@
         ADD_SITE_ARIA_LABEL: 'addSiteAriaLabel',
         REMOVE_EXCLUSION_LABEL: 'removeExclusionLabel',
         REMOVE_ALL_FOR_SITE: 'removeAllForSite',
-        TEMPORARY_BADGE: 'temporaryBadge',
-        TEMPORARY_BADGE_TOOLTIP: 'temporaryBadgeTooltip',
         NO_TRUSTED_SITES: 'noTrustedSites',
         NO_BYPASSES: 'noBypasses',
         EXCLUSIONS_LOCKED_NOTE: 'exclusionsLockedNote',

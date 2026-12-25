@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "إزالة الكل"
   },
-  "temporaryBadge": {
-    "message": "مؤقت"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "ينتهي هذا الاستثناء تلقائيًا."
-  },
   "noTrustedSites": {
     "message": "لا توجد مواقع مستثناة بعد."
   },

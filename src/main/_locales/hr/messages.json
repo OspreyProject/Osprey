@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Ukloni sve"
   },
-  "temporaryBadge": {
-    "message": "Privremeno"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Ova iznimka istječe sama od sebe."
-  },
   "noTrustedSites": {
     "message": "Još nema isključenih web-stranica."
   },

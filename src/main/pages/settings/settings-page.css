@@ -1251,20 +1251,6 @@ html[dir="rtl"] .excl-row-host {
     margin-inline-start: auto;
 }
 
-.excl-temp-badge {
-    flex-shrink: 0;
-    font-size: 0.5625rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    background-color: var(--surface-raised);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 1px 7px;
-    cursor: help;
-}
-
 /* Empty and error states */
 .excl-empty {
     font-size: 0.75rem;

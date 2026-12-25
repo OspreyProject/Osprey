@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "นำออกทั้งหมด"
   },
-  "temporaryBadge": {
-    "message": "ชั่วคราว"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "การยกเว้นนี้จะหมดอายุเอง"
-  },
   "noTrustedSites": {
     "message": "ยังไม่มีเว็บไซต์ที่ยกเว้น"
   },

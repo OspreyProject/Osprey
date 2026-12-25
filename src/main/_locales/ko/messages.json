@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "모두 제거"
   },
-  "temporaryBadge": {
-    "message": "임시"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "이 제외 항목은 자동으로 만료됩니다."
-  },
   "noTrustedSites": {
     "message": "아직 제외된 웹사이트가 없습니다."
   },

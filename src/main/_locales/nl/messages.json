@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Alles verwijderen"
   },
-  "temporaryBadge": {
-    "message": "Tijdelijk"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Deze uitzondering verloopt vanzelf."
-  },
   "noTrustedSites": {
     "message": "Nog geen uitgesloten websites."
   },

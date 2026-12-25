@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Elimina-ho tot"
   },
-  "temporaryBadge": {
-    "message": "Temporal"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Aquesta exclusió caduca automàticament."
-  },
   "noTrustedSites": {
     "message": "Encara no hi ha cap lloc web exclòs."
   },

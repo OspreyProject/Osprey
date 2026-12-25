@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Xóa tất cả"
   },
-  "temporaryBadge": {
-    "message": "Tạm thời"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Mục loại trừ này sẽ tự hết hạn."
-  },
   "noTrustedSites": {
     "message": "Chưa có trang web nào bị loại trừ."
   },

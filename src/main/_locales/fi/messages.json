@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Poista kaikki"
   },
-  "temporaryBadge": {
-    "message": "Väliaikainen"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Tämä poikkeus vanhenee itsestään."
-  },
   "noTrustedSites": {
     "message": "Ei vielä poissuljettuja sivustoja."
   },

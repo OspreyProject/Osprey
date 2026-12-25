@@ -1223,6 +1223,12 @@ test('removing one bypass sends only that entry; remove-all sends every entry fo
     const fixture = createExclusions({data: bypassData()});
     await fixture.page.render(runtimeWith());
     const card = fixture.container.querySelector('.excl-item');
+
+    // The card already says each entry expires, so a row carries no Temporary label, only Remove.
+    const trailing = card.querySelector('.excl-entry-trailing');
+    assert.equal(trailing.querySelector('.excl-temp-badge'), null);
+    assert.deepEqual(trailing.children.map(child => child.className), ['reset-btn reset-providers-btn excl-row-remove']);
+
     card.querySelector('.excl-row-remove').click();
     await settle();
     assert.deepEqual(fixture.sentOf('REMOVE_PROVIDER_EXCLUSION').map(({providerId, lookupKey}) => [providerId, lookupKey]),

@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "全部移除"
   },
-  "temporaryBadge": {
-    "message": "暫時"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "此排除項目會自動到期。"
-  },
   "noTrustedSites": {
     "message": "尚無已排除的網站。"
   },

@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Tümünü kaldır"
   },
-  "temporaryBadge": {
-    "message": "Geçici"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Bu istisna kendiliğinden sona erer."
-  },
   "noTrustedSites": {
     "message": "Henüz hariç tutulan web sitesi yok."
   },

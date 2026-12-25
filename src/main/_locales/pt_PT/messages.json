@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Remover tudo"
   },
-  "temporaryBadge": {
-    "message": "Temporário"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Esta exclusão expira por si própria."
-  },
   "noTrustedSites": {
     "message": "Ainda não há sites excluídos."
   },

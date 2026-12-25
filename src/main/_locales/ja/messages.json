@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "すべて削除"
   },
-  "temporaryBadge": {
-    "message": "一時的"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "この除外は自動的に期限切れになります。"
-  },
   "noTrustedSites": {
     "message": "除外したウェブサイトはまだありません。"
   },

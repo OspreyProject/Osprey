@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Összes eltávolítása"
   },
-  "temporaryBadge": {
-    "message": "Ideiglenes"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Ez a kivétel magától lejár."
-  },
   "noTrustedSites": {
     "message": "Még nincsenek kizárt webhelyek."
   },

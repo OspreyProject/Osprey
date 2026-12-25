@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Ta bort alla"
   },
-  "temporaryBadge": {
-    "message": "Tillfällig"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Det här undantaget upphör att gälla av sig självt."
-  },
   "noTrustedSites": {
     "message": "Inga undantagna webbplatser ännu."
   },

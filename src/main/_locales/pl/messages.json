@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Usuń wszystko"
   },
-  "temporaryBadge": {
-    "message": "Tymczasowe"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "To wykluczenie wygasa samoczynnie."
-  },
   "noTrustedSites": {
     "message": "Brak wykluczonych stron."
   },

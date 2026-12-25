@@ -342,12 +342,6 @@
   "removeAllForSite": {
     "message": "Αφαίρεση όλων"
   },
-  "temporaryBadge": {
-    "message": "Προσωρινό"
-  },
-  "temporaryBadgeTooltip": {
-    "message": "Αυτή η εξαίρεση λήγει από μόνη της."
-  },
   "noTrustedSites": {
     "message": "Δεν υπάρχουν ακόμη εξαιρούμενοι ιστότοποι."
   },
