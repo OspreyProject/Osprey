@@ -707,12 +707,17 @@ test('popup heading says protection is on, not that the user is secure, in every
         const messages = JSON.parse(readFileSync(path.join(localesDir, locale, 'messages.json'), 'utf8'));
         assert.equal(messages.statusHeadingSecure, undefined, locale);
         assert.equal(typeof messages.statusHeadingOn?.message, 'string', locale);
+        // With every provider off, the heading is the plain opposite of "Protection is on".
+        assert.equal(typeof messages.statusHeadingOff?.message, 'string', locale);
+        assert.notEqual(messages.statusHeadingOff.message, messages.statusHeadingOn.message, locale);
+        assert.equal(messages.statusHeadingNoProviders, undefined, locale);
         // A site Osprey checks as usual gets no line, so the string is gone.
         assert.equal(messages.siteStatusChecked, undefined, locale);
     }
 
     const english = JSON.parse(readFileSync(path.join(localesDir, 'en', 'messages.json'), 'utf8'));
     assert.equal(english.statusHeadingOn.message, 'Protection is on');
+    assert.equal(english.statusHeadingOff.message, 'Protection is off');
 });
 
 test('popup says how Osprey treats the site in the current tab', async () => {
@@ -831,8 +836,8 @@ test('popup warns when no providers are enabled and ignores unsafe branding valu
     const get = id => fixture.elements.get(id);
 
     assert.equal(get('statusIcon').src, '../../assets/misc/warning.avif');
-    assert.equal(get('statusIcon').alt, 'STATUS_HEADING_NO_PROVIDERS');
-    assert.equal(get('statusHeading').textContent, 'STATUS_HEADING_NO_PROVIDERS');
+    assert.equal(get('statusIcon').alt, 'STATUS_HEADING_OFF');
+    assert.equal(get('statusHeading').textContent, 'STATUS_HEADING_OFF');
     assert.equal(get('providerCount').textContent, 'providersEnabledCount(0,20)');
     assert.equal(get('.bannerText').textContent, 'TITLE');
     assert.equal(get('logo').alt, 'logo-alt');

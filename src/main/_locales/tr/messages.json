@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Koruma açık"
   },
-  "statusHeadingNoProviders": {
-    "message": "Etkin sağlayıcı yok"
+  "statusHeadingOff": {
+    "message": "Koruma kapalı"
   },
   "statusIconAltProtected": {
     "message": "Korunuyor"

@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "الحماية مفعّلة"
   },
-  "statusHeadingNoProviders": {
-    "message": "لا يوجد مزوّدون مفعّلون"
+  "statusHeadingOff": {
+    "message": "الحماية متوقفة"
   },
   "statusIconAltProtected": {
     "message": "محمي"

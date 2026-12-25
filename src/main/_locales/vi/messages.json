@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Đã bật bảo vệ"
   },
-  "statusHeadingNoProviders": {
-    "message": "Không có nhà cung cấp nào được bật"
+  "statusHeadingOff": {
+    "message": "Đã tắt bảo vệ"
   },
   "statusIconAltProtected": {
     "message": "Được bảo vệ"

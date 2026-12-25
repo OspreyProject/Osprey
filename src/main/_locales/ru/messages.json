@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Защита включена"
   },
-  "statusHeadingNoProviders": {
-    "message": "Нет включённых поставщиков"
+  "statusHeadingOff": {
+    "message": "Защита выключена"
   },
   "statusIconAltProtected": {
     "message": "Защищено"

@@ -66,7 +66,7 @@
         VERSION: 'version',
         PRIVACY_POLICY: 'privacyPolicy',
         STATUS_HEADING_ON: 'statusHeadingOn',
-        STATUS_HEADING_NO_PROVIDERS: 'statusHeadingNoProviders',
+        STATUS_HEADING_OFF: 'statusHeadingOff',
         STATUS_ICON_ALT_PROTECTED: 'statusIconAltProtected',
         SITE_STATUS_EXCLUDED: 'siteStatusExcluded',
         SITE_STATUS_ADMIN_ALLOWED: 'siteStatusAdminAllowed',

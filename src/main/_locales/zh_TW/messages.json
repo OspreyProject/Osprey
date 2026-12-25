@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "保護已開啟"
   },
-  "statusHeadingNoProviders": {
-    "message": "未啟用任何提供者"
+  "statusHeadingOff": {
+    "message": "保護已關閉"
   },
   "statusIconAltProtected": {
     "message": "受保護"

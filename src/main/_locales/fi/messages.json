@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Suojaus on käytössä"
   },
-  "statusHeadingNoProviders": {
-    "message": "Ei käytössä olevia tarjoajia"
+  "statusHeadingOff": {
+    "message": "Suojaus ei ole käytössä"
   },
   "statusIconAltProtected": {
     "message": "Suojattu"

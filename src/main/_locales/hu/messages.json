@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "A védelem be van kapcsolva"
   },
-  "statusHeadingNoProviders": {
-    "message": "Nincs engedélyezett szolgáltató"
+  "statusHeadingOff": {
+    "message": "A védelem ki van kapcsolva"
   },
   "statusIconAltProtected": {
     "message": "Védve"

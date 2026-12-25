@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Bescherming staat aan"
   },
-  "statusHeadingNoProviders": {
-    "message": "Geen providers ingeschakeld"
+  "statusHeadingOff": {
+    "message": "Bescherming staat uit"
   },
   "statusIconAltProtected": {
     "message": "Beschermd"

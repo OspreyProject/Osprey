@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Protection is on"
   },
-  "statusHeadingNoProviders": {
-    "message": "No providers enabled"
+  "statusHeadingOff": {
+    "message": "Protection is off"
   },
   "statusIconAltProtected": {
     "message": "Protected"

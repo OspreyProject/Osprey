@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "保護はオンです"
   },
-  "statusHeadingNoProviders": {
-    "message": "有効なプロバイダーがありません"
+  "statusHeadingOff": {
+    "message": "保護はオフです"
   },
   "statusIconAltProtected": {
     "message": "保護済み"

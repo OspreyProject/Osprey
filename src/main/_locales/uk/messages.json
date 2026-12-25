@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Захист увімкнено"
   },
-  "statusHeadingNoProviders": {
-    "message": "Немає ввімкнених постачальників"
+  "statusHeadingOff": {
+    "message": "Захист вимкнено"
   },
   "statusIconAltProtected": {
     "message": "Захищено"

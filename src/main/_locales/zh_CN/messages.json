@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "保护已开启"
   },
-  "statusHeadingNoProviders": {
-    "message": "未启用任何提供商"
+  "statusHeadingOff": {
+    "message": "保护已关闭"
   },
   "statusIconAltProtected": {
     "message": "受保护"

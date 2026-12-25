@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Beskyttelse er slået til"
   },
-  "statusHeadingNoProviders": {
-    "message": "Ingen udbydere aktiveret"
+  "statusHeadingOff": {
+    "message": "Beskyttelse er slået fra"
   },
   "statusIconAltProtected": {
     "message": "Beskyttet"

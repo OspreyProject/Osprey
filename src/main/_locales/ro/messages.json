@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Protecția este activată"
   },
-  "statusHeadingNoProviders": {
-    "message": "Niciun furnizor activat"
+  "statusHeadingOff": {
+    "message": "Protecția este dezactivată"
   },
   "statusIconAltProtected": {
     "message": "Protejat"

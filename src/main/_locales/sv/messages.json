@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Skyddet är på"
   },
-  "statusHeadingNoProviders": {
-    "message": "Inga leverantörer aktiverade"
+  "statusHeadingOff": {
+    "message": "Skyddet är av"
   },
   "statusIconAltProtected": {
     "message": "Skyddad"

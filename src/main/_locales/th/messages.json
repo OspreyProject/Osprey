@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "การป้องกันเปิดอยู่"
   },
-  "statusHeadingNoProviders": {
-    "message": "ไม่มีผู้ให้บริการที่เปิดใช้งาน"
+  "statusHeadingOff": {
+    "message": "การป้องกันปิดอยู่"
   },
   "statusIconAltProtected": {
     "message": "ได้รับการป้องกัน"

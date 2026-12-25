@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "보호 기능이 켜져 있음"
   },
-  "statusHeadingNoProviders": {
-    "message": "활성화된 공급자 없음"
+  "statusHeadingOff": {
+    "message": "보호 기능이 꺼져 있음"
   },
   "statusIconAltProtected": {
     "message": "보호됨"

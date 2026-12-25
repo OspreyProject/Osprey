@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Η προστασία είναι ενεργή"
   },
-  "statusHeadingNoProviders": {
-    "message": "Δεν έχει ενεργοποιηθεί κανένας πάροχος"
+  "statusHeadingOff": {
+    "message": "Η προστασία είναι ανενεργή"
   },
   "statusIconAltProtected": {
     "message": "Προστατευμένος"

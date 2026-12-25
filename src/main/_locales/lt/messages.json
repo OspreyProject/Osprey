@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Apsauga įjungta"
   },
-  "statusHeadingNoProviders": {
-    "message": "Nėra įjungtų tiekėjų"
+  "statusHeadingOff": {
+    "message": "Apsauga išjungta"
   },
   "statusIconAltProtected": {
     "message": "Apsaugota"

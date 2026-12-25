@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Zaštita je uključena"
   },
-  "statusHeadingNoProviders": {
-    "message": "Nijedan pružatelj nije omogućen"
+  "statusHeadingOff": {
+    "message": "Zaštita je isključena"
   },
   "statusIconAltProtected": {
     "message": "Zaštićeno"

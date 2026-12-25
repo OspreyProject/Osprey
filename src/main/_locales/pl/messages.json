@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Ochrona jest włączona"
   },
-  "statusHeadingNoProviders": {
-    "message": "Nie włączono żadnych dostawców"
+  "statusHeadingOff": {
+    "message": "Ochrona jest wyłączona"
   },
   "statusIconAltProtected": {
     "message": "Chroniony"

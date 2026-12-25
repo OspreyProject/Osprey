@@ -106,7 +106,7 @@ globalThis.PopupSingleton = globalThis.PopupSingleton || (() => {
             settingsButton.onclick = onSettingsButtonClick;
         }
 
-        const noProvidersText = LangUtil.STATUS_HEADING_NO_PROVIDERS;
+        const noProvidersText = LangUtil.STATUS_HEADING_OFF;
         const enabledCount = providerStateStore.countEnabledProviders(state);
         const total = providerStateStore.countTotalProviders();
         const noProviders = enabledCount === 0;

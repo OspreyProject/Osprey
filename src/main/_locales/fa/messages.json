@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "محافظت روشن است"
   },
-  "statusHeadingNoProviders": {
-    "message": "هیچ ارائه‌دهنده‌ای فعال نیست"
+  "statusHeadingOff": {
+    "message": "محافظت خاموش است"
   },
   "statusIconAltProtected": {
     "message": "محافظت‌شده"

@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "La protection est activée"
   },
-  "statusHeadingNoProviders": {
-    "message": "Aucun fournisseur activé"
+  "statusHeadingOff": {
+    "message": "La protection est désactivée"
   },
   "statusIconAltProtected": {
     "message": "Protégé"

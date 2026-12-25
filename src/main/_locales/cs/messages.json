@@ -253,8 +253,8 @@
   "statusHeadingOn": {
     "message": "Ochrana je zapnutá"
   },
-  "statusHeadingNoProviders": {
-    "message": "Žádní poskytovatelé nejsou zapnuti"
+  "statusHeadingOff": {
+    "message": "Ochrana je vypnutá"
   },
   "statusIconAltProtected": {
     "message": "Chráněno"
